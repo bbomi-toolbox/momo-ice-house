@@ -1,0 +1,14 @@
+Moon Pond English voice demo
+
+Only the static model files and runtime are delivered over HTTPS. The inference runs on this device. Parent supervision is required. Small models may misrecognize speech and generate unreliable or inappropriate answers.
+
+Transformers.js 3.8.1 by Hugging Face, Apache License 2.0. See Transformers.txt.
+https://www.npmjs.com/package/@huggingface/transformers/v/3.8.1
+
+ONNX Runtime Web 1.22.0-dev.20250409-89f8206ba4 by Microsoft, MIT. See ORT.txt and ORT-third-party.txt.
+
+Whisper tiny.en, OpenAI. See Whisper.txt, Whisper-model.txt and Transformers.txt for the Apache 2.0 license text for the ONNX distribution.
+https://huggingface.co/onnx-community/whisper-tiny.en/tree/794207fec2761281fe63a23a94b7e9f53a4efbc1
+
+SmolLM2 135M Instruct, Hugging Face, Apache License 2.0. See SmolLM2-model.txt and Transformers.txt. The original quantized ONNX file is split into seven pieces for static delivery, then reassembled unchanged.
+https://huggingface.co/HuggingFaceTB/SmolLM2-135M-Instruct/tree/12fd25f77366fa6b3b4b768ec3050bf629380bac
