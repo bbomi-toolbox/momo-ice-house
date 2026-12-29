@@ -12,3 +12,6 @@ https://huggingface.co/onnx-community/whisper-tiny.en/tree/794207fec2761281fe63a
 
 SmolLM2 135M Instruct, Hugging Face, Apache License 2.0. See SmolLM2-model.txt and Transformers.txt. The original quantized ONNX file is split into seven pieces for static delivery, then reassembled unchanged.
 https://huggingface.co/HuggingFaceTB/SmolLM2-135M-Instruct/tree/12fd25f77366fa6b3b4b768ec3050bf629380bac
+
+Whisper base multilingual (active model), OpenAI. MIT original license in Whisper.txt and ONNX model card in Whisper-base.txt with Apache 2.0 terms in Transformers.txt. Decoder split into 3 parts and reassembled unchanged on the device. The English-only model is retained for older cached pages only.
+https://huggingface.co/onnx-community/whisper-base/tree/27a07b4b52b3a4c5886134bb4320e93e1a4bbc7c
