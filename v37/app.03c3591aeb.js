@@ -156,9 +156,13 @@ const Study={t0:0,
    '새 목소리' = 문장마다 미리 합성해 둔 파일(VOICE: 문장→주소)을 이어 튼다. 한쪽을 못 쓰면 다른 쪽으로 말한다. */
 const voiceFiles=()=>!!(S&&S.settings.voiceKind==='file');
 /* 한 글자(음절) 목표음은 목소리 선택과 상관없이 미리 만든 파일로 말한다. 기기 읽어주기는 한 글자를 다른 소리로 읽을 때가 있다(실기기에서 '도'가 '투').
-   받아쓰기로 확인하지 못한 글자(V3.5 보고 8절)는 파일을 믿을 수 없어 기기 읽어주기에 둔다. 글자 파일은 그 말을 할 때 받는다(첫 화면에서는 받지 않음). */
+   받아쓰기로 확인하지 못한 글자(V3.5 보고 8절)는 파일을 믿을 수 없어 '새 목소리'에서도 기기 읽어주기로 말한다(기기 읽어주기를 못 쓸 때만 파일). 글자 파일은 그 말을 할 때 받는다(첫 화면에서는 받지 않음). */
 const LETTER_DEVICE='버빵보티누투규뻥';
-const isLetter=x=>{const m=/^([가-힣])[.?!…]*$/.exec(x);return!!m&&!LETTER_DEVICE.includes(m[1])};
+const oneLetter=x=>(/^([가-힣])[.?!…]*$/.exec(x)||[])[1]||'';
+const isLetter=x=>!!oneLetter(x)&&!LETTER_DEVICE.includes(oneLetter(x));
+const deviceLetter=x=>!!oneLetter(x)&&LETTER_DEVICE.includes(oneLetter(x));
+/* 이 조각을 파일로 말하나: '새 목소리'는 8글자만 빼고 모두, 다른 목소리는 확인된 글자만 */
+const byFile=x=>voiceFiles()?!deviceLetter(x):isLetter(x);
 const Voice=(()=>{
   const synth=window.speechSynthesis;let voice=null,token=0,pending=null,nodes=[];
   const V=()=>window.VOICE||{},bufs=new Map(),miss=new Set();
@@ -219,11 +223,11 @@ const Voice=(()=>{
         }).catch(()=>{clearTimeout(t4);if(late)return;if(!tried.device)device();else silent()});
       };
       /* 기기 읽어주기 사이에 글자 파일을 이어 붙인다. 파일을 못 받거나 소리를 낼 수 없으면 말 전체를 기기 읽어주기로 */
-      const letters=segs.filter(x=>isLetter(x)&&map[x]);
+      const picked=segs.filter(x=>map[x]&&byFile(x));
       const mixed=()=>{
-        const chunks=[];parts(text).forEach((t,i)=>{const k=segs[i];if(isLetter(k)&&map[k])chunks.push({k});else{const p=chunks[chunks.length-1];if(p&&p.t)p.t+=' '+t;else chunks.push({t})}});
+        const chunks=[];parts(text).forEach((t,i)=>{const k=segs[i];if(map[k]&&byFile(k))chunks.push({k});else{const p=chunks[chunks.length-1];if(p&&p.t)p.t+=' '+t;else chunks.push({t})}});
         let late=false;const t4=setTimeout(()=>{late=true;if(my===token)device()},4000);
-        Promise.all(letters.map(x=>load(map[x]))).then(async list=>{
+        Promise.all(picked.map(x=>load(map[x]))).then(async list=>{
           if(c.state!=='running')await Promise.race([c.resume(),new Promise(r=>setTimeout(r,400))]);
           clearTimeout(t4);if(late||my!==token)return;
           if(c.state!=='running'){device();return}
@@ -235,19 +239,20 @@ const Voice=(()=>{
             if(ch.t){ft=setTimeout(()=>next(0),est(ch.t)+1500);
               try{const u=new SpeechSynthesisUtterance(ch.t);u.lang='ko-KR';if(voice)u.voice=voice;u.rate=opt.rate||.88;u.pitch=opt.pitch||pitch();
                 u.onend=()=>next(120);u.onerror=e=>{const why=e&&e.error;if(why==='interrupted'||why==='canceled'){if(my===token)done(false)}else next(0)};synth.speak(u)}catch(e){next(0)}}
-            else{const b=list[letters.indexOf(ch.k)],n=c.createBufferSource();n.buffer=b;n.connect(c.destination);nodes.push(n);
+            else{const b=list[picked.indexOf(ch.k)],n=c.createBufferSource();n.buffer=b;n.connect(c.destination);nodes.push(n);
               ft=setTimeout(()=>next(0),b.duration*1000+800);n.onended=()=>next(160);n.start()}
           };
           if(had)setTimeout(step,55);else step();
         }).catch(()=>{clearTimeout(t4);if(!late&&my===token)device()});
       };
-      if(voiceFiles()&&canFile)files();
-      else if(!window.__NOVOICEFILES&&c&&letters.length&&deviceOk())mixed();
+      const whole=voiceFiles()&&canFile;                                       // '새 목소리'로 말할 수 있는 말
+      if(whole&&(picked.length===segs.length||!deviceOk()))files();
+      else if(!window.__NOVOICEFILES&&c&&picked.length&&deviceOk()&&(!voiceFiles()||canFile))mixed();
       else device();
     });
   }
   /* 곧 쓸 문장을 미리 받아 둔다 */
-  function prime(text){const map=V(),all=voiceFiles();parts(text).map(x=>keyOf(map,x)).forEach(x=>{if(map[x]&&(all||isLetter(x)))load(map[x]).catch(()=>{})})}
+  function prime(text){const map=V();parts(text).map(x=>keyOf(map,x)).forEach(x=>{if(map[x]&&byFile(x))load(map[x]).catch(()=>{})})}
   function warm(){try{if(synth&&!warm.done){warm.done=1;const u=new SpeechSynthesisUtterance(' ');u.volume=0;synth.speak(u)}}catch(e){}}
   return{say,stop,warm,prime,parts,miss,seq:()=>token};
 })();
