@@ -1,0 +1,23 @@
+#fest{display:flex;gap:6px;margin:8px 0 12px}
+#launch{background:linear-gradient(115deg,#463067,#8154a1);color:#fff7d9;border:2px solid #dfbd7b;box-shadow:0 4px 12px #70479630}
+#fest button,#chap button{font-size:16px;min-height:46px}
+#chap{display:grid;grid-template-columns:1fr 1fr}
+#ink:not([hidden]){pointer-events:auto;touch-action:none;cursor:crosshair}
+.fair #magic{font-size:clamp(22px,3vw,36px);bottom:2%;padding:2px 12px}
+.fair #acts,.fair #craft{clear:both}
+.fair #acts button{font-size:17px;line-height:1.25}
+.fair #guide{font-size:16px;margin:8px 0;white-space:pre-line}
+.fair #part{color:#864719;font-weight:700}
+.fair #extras button{font-size:14px}
+.fair #cameo{width:min(34%,175px)}
+.fair #line{font-size:22px}
+.fair #craft button{background:#fff6db}
+.fair #stage{align-self:start;position:sticky;top:12px}
+@media(orientation:portrait){.fair #stage{position:relative;top:0;width:min(100%,34vh)}}
+@media(orientation:landscape){.fair section{padding:14px 20px}.fair nav{margin:6px 0}}
+.fair #acts.pairs{display:grid;grid-template-columns:repeat(4,1fr)}
+.fair #acts.pairs button{font-size:24px;min-height:54px}
+.fair #acts.pairs button:disabled{opacity:1;background:#fff2c3}
+.fair #acts.pairs button:last-child{grid-column:1/-1;font-size:16px}
+.fair #ink.award{pointer-events:none}
+#festTip{display:block;font-size:13px;margin:-5px 0 10px}
