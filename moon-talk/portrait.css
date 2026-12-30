@@ -1,0 +1,30 @@
+#cameo{position:relative;float:left;width:min(44%,244px);aspect-ratio:1;margin:0 18px 10px 0;border-radius:50%;overflow:hidden;box-shadow:0 0 0 2px #fff,0 0 0 4px #e1be81,0 8px 20px #693b711c;background:#fceacf}
+#acts,#choices,#composer,#sounds{clear:both}
+#classic h1{font-size:22px}
+#intro p{font-size:15px}
+section{display:flow-root}
+#story #line,#chat #answer{font-size:clamp(22px,2.1vw,27px)}
+@media(orientation:portrait){
+ #cameo{width:clamp(145px,26vw,245px)}
+ #stage{width:min(100%,41vh)}
+ #shelf{width:min(100%,44vh)}
+ #old{width:min(100%,40vh)}
+}
+@media(max-height:850px) and (orientation:landscape){
+ section{padding:15px 18px}
+ #cameo{width:min(40%,190px)}
+ section nav{margin:6px 0}
+ #story button,#story~nav button{min-height:44px;padding:5px 8px}
+ #guide{font-size:16px}
+}
+@media(max-width:550px){#cameo{width:42%;margin-right:12px}#part{font-size:12px}#story #line{font-size:20px}#stage{width:85%}}
+@media(orientation:portrait) and (min-width:740px){
+ #acts{clear:none}
+ #extras{clear:both}
+ #stage{width:min(100%,40vh)}
+ section nav{margin:5px 0}
+ #guide{margin:7px 0;font-size:16px}
+ #story button,#sounds button{padding:5px 7px;min-height:44px}
+ #part{font-size:14px}
+}
+#story:not([hidden])~#sounds{clear:both}
