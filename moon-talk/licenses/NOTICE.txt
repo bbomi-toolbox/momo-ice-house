@@ -15,3 +15,5 @@ https://huggingface.co/HuggingFaceTB/SmolLM2-135M-Instruct/tree/12fd25f77366fa6b
 
 Whisper base multilingual (active model), OpenAI. MIT original license in Whisper.txt and ONNX model card in Whisper-base.txt with Apache 2.0 terms in Transformers.txt. Decoder split into 3 parts and reassembled unchanged on the device. The English-only model is retained for older cached pages only.
 https://huggingface.co/onnx-community/whisper-base/tree/27a07b4b52b3a4c5886134bb4320e93e1a4bbc7c
+
+Modification for v8: encoder-v8.onnx uses the Whisper base multilingual encoder and original quantized weights above. A dynamic slice limits positional embeddings to the current input length, with variable-length output.
