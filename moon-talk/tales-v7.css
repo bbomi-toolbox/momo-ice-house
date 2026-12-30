@@ -1,0 +1,30 @@
+#shelf{text-align:center}header h1{margin:6px 0 14px;font-size:clamp(24px,3vw,36px)}
+#covers{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+#covers button{padding:0;overflow:hidden;border:3px solid ivory;box-shadow:0 5px 16px #4f335529;background:#fffaf2;font-weight:700;font-size:clamp(15px,1.7vw,20px);line-height:2}
+#covers button:first-child{border-color:#d7ac62}
+.tile,#page{display:block;aspect-ratio:561/701;width:100%;background-image:url(tales.png);background-size:200% 200%;background-repeat:no-repeat}
+.q0{background-position:0 0}.q1{background-position:100% 0}.q2{background-position:0 100%}.q3{background-position:100% 100%}
+#stage{position:relative;overflow:hidden;box-shadow:0 12px 40px #4c316d33;border-radius:18px}
+#magic{position:absolute;bottom:4%;left:50%;transform:translateX(-50%);background:#fff9eacf;border:2px solid #fff1ba;border-radius:60px;white-space:nowrap;padding:4px 18px;font-size:clamp(28px,4vw,50px);pointer-events:none}
+#magic:empty{display:none}#story nav,section nav{flex-wrap:wrap}
+#story button{font-size:16px;min-height:45px}
+#acts button,#next{background:#644b91;color:white;font-weight:700}
+#acts button{font-size:19px}#story h2{margin:8px 0;line-height:1.22;font-size:clamp(24px,2.4vw,32px)}#guide{font-weight:600}
+#extras button{background:#fff6e8;color:#7e4333;border-color:#f7d8ae}#words{width:100%;height:46px;font-size:18px}
+#story:not([hidden])~#classic{display:none}#story:not([hidden])~#switch #pond{display:none}
+#echo:empty,#switch:has(#shelves[hidden]):has(+ #classic[hidden]){display:none}
+#story~nav button{font-size:15px;min-height:44px}
+#classic h1{font-size:25px}#classic p{font-size:16px}
+@media(orientation:portrait){#shelf,#stage{margin:auto;width:min(100%,46vh)}#shelf{width:min(100%,52vh)}#covers{gap:8px}#classic h1{font-size:22px}#classic p{margin:5px 0}}
+@media(orientation:landscape){#shelf,#stage{margin:auto;width:min(100%,75vh)}#shelf{width:min(100%,64vh)}}
+@media(prefers-reduced-motion:no-preference){#magic{animation:twinkle 2s alternate infinite}@keyframes twinkle{to{transform:translate(-50%,-8%);box-shadow:0 0 30px white}}}
+#page{background:none;cursor:pointer;aspect-ratio:450/564}
+#page.cakeTop{aspect-ratio:450/550}
+#page.cakeBottom{aspect-ratio:450/579}
+#layer{display:block}
+#magic{bottom:2%;font-size:24px}
+#acts button{display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.25}
+#acts small{color:#fff0cf;font-size:15px}
+#page:focus-visible{outline:5px solid #70418d;outline-offset:-5px}
+#stage{align-self:center}
+#page{display:grid;place-items:center;text-align:center;background-color:#fff9f2}
