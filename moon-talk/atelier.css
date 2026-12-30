@@ -1,0 +1,62 @@
+#newRooms{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:10px 0}
+#newRooms button{padding:4px 6px;display:flex;align-items:center;justify-content:center;gap:4px;font-size:clamp(16px,2vw,21px);background:linear-gradient(130deg,#fff9de,#ffe4ef);box-shadow:0 3px 9px #95699928;border-color:#edbd97}
+#newRooms #huntRoom{background:linear-gradient(130deg,#dcf7ff,#f6e6ff);border-color:#baa9e9}
+#newRooms canvas{position:static;width:min(7vw,76px);height:auto}
+body.playRoom main{display:none}
+#atelier{display:flex;align-items:center;justify-content:center;gap:18px;width:98vw;min-height:100dvh;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#toolsRoom,#paper,#look,#warning{box-shadow:0 9px 30px #6f46902b;border-radius:23px;border:2px solid #fff;background:#fffaf7;overflow:hidden}
+#toolsRoom{width:clamp(290px,32vw,400px);padding:14px}
+#roomHead{align-items:center;justify-content:space-between;margin-top:0}
+#roomHead button{flex:none;width:56px;font-size:24px}
+#roomHead b{font-size:22px;color:#513674}
+#paper,#look{position:relative;touch-action:none;background:white;order:-1}
+#paper{width:min(96dvh,62vw);aspect-ratio:1}
+#look{width:min(78dvh,62vw);aspect-ratio:900/1110}
+#dream,#sketch{pointer-events:auto;touch-action:none;cursor:crosshair}
+#atelier button{position:relative;min-height:48px;padding:5px}
+#atelier nav{gap:6px}
+#atelier button.on{box-shadow:inset 0 0 0 3px #71369c;background:#f3e6ff}
+#atelier button canvas{position:static;width:48px;height:48px;margin:auto;display:block}
+#colors,#utensils,#papers,#sizes,#clues{display:grid;grid-template-columns:repeat(4,1fr)}
+#colors,#clues{grid-template-columns:repeat(3,1fr)}
+#colors{grid-template-columns:repeat(6,1fr)}
+#colors button canvas{width:min(4vw,39px);height:auto}
+#atelier #colors button{padding:0}
+#atelier #papers button,#atelier #utensils button{padding:2px;font-size:14px}
+#utensils{grid-template-columns:repeat(5,1fr)}
+#sizes button{font-size:22px}
+#roomSeat #cameo{float:none;width:min(24vh,180px);margin:14px auto}
+#praise{display:block;text-align:center;min-height:32px;color:#70439b}
+#atelier #clues button{background:linear-gradient(#fffef8,#f8ead8)}
+#clues button:disabled:after{content:'✓';position:absolute;right:0;bottom:-2px;background:#32674a;color:white;border-radius:50%;width:28px}
+#forward,#keep{background:#644386;color:white}
+#warning{padding:25px;color:#613b83}
+#warning::backdrop{background:#36254775}
+@media(orientation:portrait){
+ #atelier{flex-direction:column;gap:12px;padding:10px 0}
+ #toolsRoom{width:min(96vw,880px);padding:10px 15px}
+ #paper{width:min(96vw,69dvh)}
+ #look{width:min(94vw,60dvh)}
+ #roomHead{margin:0}
+ #paintTools,#huntTools{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;align-items:center}
+ #atelier nav{margin:0}
+ #atelier #colors button canvas{width:min(5.4vw,43px)}
+ #roomSeat{grid-row:1/4}
+ #roomSeat #cameo{width:min(23vw,180px)}
+ #huntTools{grid-template-columns:1fr 2fr}
+ #atelier #clues{grid-template-columns:repeat(3,1fr)}
+}
+@media(max-width:650px){
+ #paintTools{display:block}
+ #atelier #colors button canvas{width:36px}
+ #atelier nav{margin:5px 0}
+ #atelier button canvas{width:38px;height:38px}
+}
+#base{z-index:1;pointer-events:none}
+#atelier button:active{transform:scale(.97)}
+#light{color:#66429a}
+@media(orientation:portrait) and (min-width:651px){
+ #look{width:min(94vw,calc((100dvh - 345px)*.81))}
+ #paper{width:min(96vw,calc(100dvh - 335px))}
+}
+#atelier #papers button canvas{width:54px;height:54px;max-width:100%}

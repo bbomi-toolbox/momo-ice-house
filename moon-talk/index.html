@@ -3,10 +3,10 @@
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; connect-src 'self'; style-src 'self'; img-src 'self'; media-src data:; form-action 'none'; base-uri 'none'; object-src 'none'">
 <title>달연못 영어 이야기방</title>
-<link rel="stylesheet" href="./moon-v2.css"><link rel="stylesheet" href="tales-v7.css"><link rel="stylesheet" href="pearl.css"><link rel="stylesheet" href="festival.css"><link rel="stylesheet" href="solo.css"><main>
+<link rel="stylesheet" href="./moon-v2.css"><link rel="stylesheet" href="tales-v7.css"><link rel="stylesheet" href="pearl.css"><link rel="stylesheet" href="festival.css"><link rel="stylesheet" href="solo.css"><link rel="stylesheet" href="atelier.css"><main>
 <div id="shelf">
 <header><small>☾　MOON POND　✦　네 편의 그림책 · 그림 24장</small><h1>어떤 이야기를 펼칠까?</h1></header>
-<button id="solo"><img src="pearl.png" alt="">🌙 혼자 놀기 <span>▶</span></button><div id="fest"><button id="launch">☾ 달빛 축제 대모험　시작 ›</button><button id="chapters">장 선택</button></div><small id="festTip">6장 · 함께 말하고 그려요. 진행·선택 번호만 이 기기에 저장해요.</small><nav hidden id="chap"></nav><div id="covers"></div></div>
+<button id="solo"><img src="pearl.png" alt="">🌙 혼자 놀기 <span>▶</span></button><div id="newRooms"><button id="drawRoom"><canvas width="144" height="144"></canvas>그림방</button><button id="huntRoom"><canvas width="144" height="144"></canvas>숨은그림찾기</button></div><div id="fest"><button id="launch">☾ 달빛 축제 대모험　시작 ›</button><button id="chapters">장 선택</button></div><small id="festTip">6장 · 함께 말하고 그려요. 진행·선택 번호만 이 기기에 저장해요.</small><nav hidden id="chap"></nav><div id="covers"></div></div>
 <div id="stage" hidden><div id="page" role="img"></div><canvas width="1122" height="1402" id="layer"></canvas><canvas id="ink" width="450" height="560" hidden></canvas><div id="magic"></div></div>
 <figure id="old" hidden><img id="photo" width="1122" height="1402" src="pond.webp" alt="달빛 아래 연못에서 개구리와 이야기하는 공주"><canvas id="art" width="1122" height="1402"></canvas><figcaption id="caption">Moon Pond</figcaption></figure>
 <section><div id="cameo" role="img" aria-label="달연못 공주"><img id="portrait" src="pearl.png" alt=""><canvas id="expression" width="1254" height="1254"></canvas></div>
@@ -33,4 +33,14 @@
 <div id="desk"><div id="host"><div id="seat"></div><div><small id="chapter"></small><div id="steps"></div><strong id="tell"></strong></div></div>
 <div id="cue"></div><div id="tiles"></div>
 <nav id="remote"><button id="rest" aria-label="쉬기">⏸</button><button id="volume" aria-label="소리">🔊</button><button id="againSolo" aria-label="다시 듣기">🔁</button><button id="helpSolo" aria-label="시범">💡</button><button id="skipSolo" aria-label="건너뛰기">⏭</button></nav></div></div>
-<script src="solo.js"></script></html>
+<script src="solo.js"></script><div id="atelier" hidden>
+<div id="toolsRoom"><nav id="roomHead"><button id="roomExit" aria-label="처음으로">🏠</button><b id="roomName"></b><button id="roomSound" aria-label="소리">🔊</button></nav>
+<div id="paintTools"><nav id="papers"></nav><nav id="colors"></nav><nav id="sizes"></nav><nav id="utensils"></nav>
+<nav><button id="undo">↶ 되돌리기</button><button id="wipe">🗑 비우기</button></nav>
+<small>도안마다 따로 그려요. 새로고침하거나 탭을 닫으면 사라져요.</small></div>
+<div id="huntTools" hidden><div id="roomSeat"></div><strong id="praise"></strong><nav id="clues"></nav><nav><button id="light">💡 힌트</button><button id="forward">다음 그림 ▶</button></nav></div>
+</div>
+<div id="paper"><canvas id="base" width="1200" height="1200"></canvas><canvas id="sketch" width="1200" height="1200"></canvas></div>
+<div id="look" hidden><canvas id="dream" width="900" height="1110"></canvas></div></div>
+<dialog id="warning"><p>이 도화지를 비울까요?</p><button id="keep">↩ 그대로 두기</button> <button id="eraseAll">비우기</button></dialog>
+<script src="atelier.js"></script></html>
