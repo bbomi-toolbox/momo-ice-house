@@ -1,0 +1,62 @@
+#silk{width:100%;display:flex;align-items:center;justify-content:space-between;margin:9px auto;padding:0 12px 0 0;overflow:hidden;color:#73345a;background:linear-gradient(120deg,#ffe9ec,#fff4d7,#f8d8ed);font:700 clamp(19px,2vw,24px) serif;border:2px solid #efbc81;box-shadow:0 3px 15px #da7c8126}
+#silk img{width:72px;height:70px;object-fit:cover}
+body.styling main{display:none}
+#studio{width:min(1220px,98vw);margin:auto;display:flex;align-items:center;justify-content:center;gap:17px;padding:10px 0;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#mirror,#salon,#sDelete{border-radius:26px;border:3px solid ivory;box-shadow:0 7px 30px #683a7829;background:#fffafa}
+#mirror{position:relative;overflow:hidden;aspect-ratio:1320/2080;width:min(55vw,61dvh);flex:none;touch-action:none}
+#doll{touch-action:none;pointer-events:auto}
+#salon{flex:1;max-width:600px;min-width:0;padding:15px}
+#salon b{margin:auto;font:700 21px serif;color:#783d67}
+#studio button{padding:5px;min-height:49px;font-size:16px;line-height:1.1}
+#studio button:active{transform:scale(.96)}
+#studio #magnify{position:absolute;right:9px;bottom:9px;border-radius:50%;width:50px;background:#fffc;font-size:22px}
+#studio nav{align-items:center;margin:0 0 9px;gap:6px}
+#studio #sUndo,#studio #sHome{font-size:23px;flex:0 0 48px}
+#sSave{flex:none;color:white;background:#864978}
+#studio #rack{display:grid;grid-template-columns:repeat(6,1fr);padding:7px;background:#f6e6f0;border-radius:18px}
+#rack span{display:block;font-size:28px;padding-bottom:5px}
+#studio #rack button{font-size:14px}
+#studio button.chosen{background:#fce4d3;border-color:#d39755;box-shadow:inset 0 0 0 2px #c58346}
+#studio #rack .chosen{background:#724771;color:white;border-color:#724771;box-shadow:none}
+#fittings>div{display:flex;align-items:stretch;margin:9px 0;gap:6px}
+#fittings button{flex:1;min-width:0;position:relative}
+#fittings canvas{position:static;width:100%;height:clamp(48px,8dvh,82px);object-fit:contain;display:block}
+#fittings .swatch canvas{height:40px}
+#studio #fittings .swatch button{padding:1px}
+#fittings .tag{font-size:14px;align-self:center;flex:0 0 36px}
+#studio #fittings .looks{display:grid;grid-template-columns:repeat(3,1fr);overflow:auto;max-height:43dvh}
+.looks div{display:grid;gap:3px}
+#fittings .looks canvas{height:150px}
+#studio #fittings .looks button:first-child{background:#fff1dc}
+#sNotice{min-height:26px;color:#813e63;text-align:center;font-size:15px}
+#sDelete::backdrop{background:#2d183779}
+#glow{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+#glow.show:before,#glow.show:after{content:"✧　　 ✦　　✧　 ✦　　✧　　 ✧　　 ✦　　　 ✧　　 ✧";position:absolute;color:#fffadb;text-shadow:0 0 9px gold;font-size:29px;line-height:4;animation:parade 6s infinite alternate ease-in-out}
+#glow.show:after{animation-delay:-3s;right:5%;top:26%;font-size:19px}
+@keyframes parade{from{opacity:.24;transform:translateY(15%)}to{opacity:1;transform:translateY(-12%)}}
+@media(orientation:portrait){
+ #studio{flex-direction:column;gap:10px}
+ #mirror{width:min(93vw,36dvh)}
+ #salon{width:96%;max-width:810px;padding:10px 14px}
+ #studio nav{margin:0 0 6px}
+ #fittings canvas{height:56px}
+ #fittings>div{margin:5px 0}
+ #fittings .swatch canvas{height:38px}
+ #studio #fittings .looks{max-height:26dvh}
+ #studio #rack button{font-size:15px}
+ #studio #rack span{display:inline;margin-right:5px;font-size:24px}
+}
+@media(max-width:620px){#studio #rack span{display:block}#studio #rack button{padding:2px;font-size:12px}#studio #fittings button{font-size:13px}#studio #salon b{font-size:17px}#studio #salon{padding:7px}}
+body.parading #salon{display:none}
+body.parading #mirror{width:min(98vw,62dvh)}
+#studio #sUndo,#studio #sHome{font-size:21px}
+@media(orientation:portrait){
+ #mirror{width:min(92vw,calc((100dvh - 548px)*.634));min-width:260px}
+ #studio:has(#glow.show) #mirror{width:min(94vw,calc((100dvh - 340px)*.634))}
+ #fittings canvas{height:48px}
+ #studio #fittings button{padding:2px}
+ #studio #fittings .swatch button{min-height:44px}
+ #sNotice:empty{display:none}
+ #studio #fittings .looks{max-height:22dvh}
+ body.parading #studio #mirror{width:min(98vw,62dvh)}
+}
