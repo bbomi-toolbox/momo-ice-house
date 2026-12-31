@@ -1,0 +1,1187 @@
+{
+ "version": 1,
+ "date": "2026-12-31",
+ "author": "별이 (놀이 선생님 봇)",
+ "lang": "en-US + ko-KR",
+ "usage": {
+  "howToPick": "오늘 연 놀이(room)에서 lessonIds가 맞는 사건 하나를 고른다. 하루 1~2개, 같은 사건은 3일 안에 다시 내지 않는다",
+  "flow": "setup → childLead에서 기다림(4초) → targetChild 응답 판정(엄마 버튼 또는 그림 고르기) → branches 중 하나 → done.action → next",
+  "noMic": "마이크를 쓰지 않는다. 아이가 말했는지는 엄마가 '영어로 말함' '한국어로 말함' '말 없음' 버튼으로 고른다. 그림을 고르면 english.target과 같은 흐름으로 간다",
+  "record": "말하기는 점수에 넣지 않는다. silent.afterSec2에서 캐릭터가 대신 한 판은 기록하지 않는다. 소리가 재생되지 않은 판도 기록에서 뺀다",
+  "childLeadTypes": {
+   "child_asks_first": "아이가 먼저 질문하도록 캐릭터가 말을 멈추고 기다린다",
+   "child_fixes_line": "캐릭터가 일부러 틀린 말(wrongLineEn)을 하고 아이가 고치면 fixedLineEn으로 바꿔 말한다",
+   "child_leads_order": "아이가 지시·주문·결말을 정하고 캐릭터가 따른다"
+  }
+ },
+ "events": [
+  {
+   "id": "E01",
+   "room": "drawing",
+   "roomName": "초대장 · 그림방",
+   "lessonIds": [
+    "W1L1",
+    "W1L2",
+    "W1L3"
+   ],
+   "words": [
+    "star",
+    "moon",
+    "card"
+   ],
+   "title": "초대장에 붙일 도장이 사라졌어요",
+   "setup": {
+    "ko": "모모가 초대장을 만들다가 도장 상자를 열었는데 텅 비어 있어요.",
+    "en": "Oh no! My stamps are gone!"
+   },
+   "childLead": {
+    "type": "child_asks_first",
+    "cueKo": "음… 어디 갔지?",
+    "characterLineEn": "Hmm… where are they?",
+    "characterLineKo": "아이가 먼저 물어보게 기다린다. 4초 동안 모모는 빈 상자만 바라본다"
+   },
+   "targetChild": {
+    "full": "Where is the star?",
+    "partial": "Star?"
+   },
+   "branches": {
+    "silent": {
+     "afterSec": 8,
+     "hintEn": "Look! Something is shining.",
+     "hintKo": "저기 뭔가 반짝여요.",
+     "showHint": "후보 그림 2개를 살짝 흔든다",
+     "afterSec2": 15,
+     "modelEn": "Is the star under the moon? Yes! Here it is!",
+     "modelAction": "캐릭터가 대신 고르고 장면을 끝까지 진행한다. 기록하지 않는다"
+    },
+    "korean": {
+     "examplesKo": [
+      "별 어디 있어?",
+      "별 찾아 줘",
+      "저기!"
+     ],
+     "replyEn": "The star? Let’s look. Here it is!",
+     "replyKo": "별? 같이 찾아보자. 여기 있다!",
+     "note": "한국어 대답도 정답으로 받고 영어로 한 번만 되받아 말한다. 따라 말하라고 시키지 않는다"
+    },
+    "english": {
+     "target": {
+      "replyEn": "Good question! Here it is. Put the star on the card."
+     },
+     "partial": {
+      "replyEn": "Star! Yes, the star. Here it is!",
+      "note": "한 단어만 말해도 받아 주고 전체 문장으로 되받는다"
+     },
+     "other": {
+      "replyEn": "A banana? Ha ha, no bananas here. Is it the star or the moon?",
+      "note": "엉뚱한 답은 웃으며 받아 주고 다시 고르게 한다"
+     }
+    }
+   },
+   "done": {
+    "action": "별 도장이 초대장에 쿵 찍히고 반짝인다"
+   },
+   "next": {
+    "room": "bakery",
+    "roomName": "빵집 · 가족 역할극",
+    "lineEn": "The card is ready. Let’s take it to the bakery!",
+    "lineKo": "초대장 완성! 빵집에 가져가자."
+   }
+  },
+  {
+   "id": "E02",
+   "room": "drawing",
+   "roomName": "초대장 · 그림방",
+   "lessonIds": [
+    "W1L2",
+    "W1L3"
+   ],
+   "words": [
+    "star",
+    "moon",
+    "card"
+   ],
+   "title": "모모가 색을 거꾸로 말해요",
+   "setup": {
+    "ko": "모모가 초대장에 달을 붙이며 일부러 틀린 말을 해요.",
+    "en": "I put the star on the card!"
+   },
+   "childLead": {
+    "type": "child_fixes_line",
+    "cueKo": "맞지?",
+    "characterLineEn": "Right?",
+    "characterLineKo": "화면에는 달이 붙어 있다. 아이가 '아니야'라고 고쳐 주기를 기다린다",
+    "wrongLineEn": "I put the star on the card!",
+    "fixedLineEn": "I put the moon on the card."
+   },
+   "targetChild": {
+    "full": "No, the moon!",
+    "partial": "Moon!"
+   },
+   "branches": {
+    "silent": {
+     "afterSec": 8,
+     "hintEn": "Look again. Is it a star?",
+     "hintKo": "다시 봐요. 별이에요?",
+     "showHint": "후보 그림 2개를 살짝 흔든다",
+     "afterSec2": 15,
+     "modelEn": "Oops! It’s the moon. Silly me!",
+     "modelAction": "캐릭터가 대신 고르고 장면을 끝까지 진행한다. 기록하지 않는다"
+    },
+    "korean": {
+     "examplesKo": [
+      "아니야 달이야",
+      "달!",
+      "틀렸어"
+     ],
+     "replyEn": "The moon! You’re right. Silly me!",
+     "replyKo": "달! 네 말이 맞아. 내가 헷갈렸네.",
+     "note": "한국어 대답도 정답으로 받고 영어로 한 번만 되받아 말한다. 따라 말하라고 시키지 않는다"
+    },
+    "english": {
+     "target": {
+      "replyEn": "Yes! The moon. Thank you, teacher!"
+     },
+     "partial": {
+      "replyEn": "The moon! Thank you!",
+      "note": "한 단어만 말해도 받아 주고 전체 문장으로 되받는다"
+     },
+     "other": {
+      "replyEn": "Hmm, a cat? No… Look. Star or moon?",
+      "note": "엉뚱한 답은 웃으며 받아 주고 다시 고르게 한다"
+     }
+    }
+   },
+   "done": {
+    "action": "달 도장이 웃는 얼굴로 바뀐다"
+   },
+   "next": {
+    "room": "bakery",
+    "roomName": "빵집 · 가족 역할극",
+    "lineEn": "Now the card is right. To the bakery!",
+    "lineKo": "이제 초대장이 맞았어. 빵집으로!"
+   }
+  },
+  {
+   "id": "E03",
+   "room": "bakery",
+   "roomName": "빵집 · 가족 역할극",
+   "lessonIds": [
+    "W2L1",
+    "W2L2",
+    "W2L3"
+   ],
+   "words": [
+    "pear",
+    "bun",
+    "plate"
+   ],
+   "title": "배고픈 곰 손님",
+   "setup": {
+    "ko": "빵집 문이 딸랑 열리고 곰이 배를 쓰다듬어요. 아이는 점원이에요.",
+    "en": "Ding-dong! (곰이 배를 쓰다듬는다)"
+   },
+   "childLead": {
+    "type": "child_asks_first",
+    "cueKo": "…",
+    "characterLineEn": "…",
+    "characterLineKo": "점원인 아이가 먼저 주문을 묻게 기다린다. 곰은 말없이 진열대를 본다"
+   },
+   "targetChild": {
+    "full": "What would you like?",
+    "partial": "Like?"
+   },
+   "branches": {
+    "silent": {
+     "afterSec": 8,
+     "hintEn": "The bear is looking at the food.",
+     "hintKo": "곰이 음식을 보고 있어요.",
+     "showHint": "후보 그림 2개를 살짝 흔든다",
+     "afterSec2": 15,
+     "modelEn": "What would you like? A bun, please!",
+     "modelAction": "캐릭터가 대신 고르고 장면을 끝까지 진행한다. 기록하지 않는다"
+    },
+    "korean": {
+     "examplesKo": [
+      "뭐 먹을래?",
+      "뭐 줄까?",
+      "배고파?"
+     ],
+     "replyEn": "What would you like? A pear, please!",
+     "replyKo": "뭐 줄까요? 배 주세요!",
+     "note": "한국어 대답도 정답으로 받고 영어로 한 번만 되받아 말한다. 따라 말하라고 시키지 않는다"
+    },
+    "english": {
+     "target": {
+      "replyEn": "A pear, please! Put the pear on the plate."
+     },
+     "partial": {
+      "replyEn": "A pear, please!",
+      "note": "한 단어만 말해도 받아 주고 전체 문장으로 되받는다"
+     },
+     "other": {
+      "replyEn": "Socks? Ha ha, I can’t eat socks! A pear or a bun?",
+      "note": "엉뚱한 답은 웃으며 받아 주고 다시 고르게 한다"
+     }
+    }
+   },
+   "done": {
+    "action": "쟁반이 곰 앞으로 미끄러지고 곰이 냠냠 먹는다"
+   },
+   "next": {
+    "room": "closet",
+    "roomName": "숲 의상실",
+    "lineEn": "Yum! The bear needs a hat for the party. Let’s go to the closet!",
+    "lineKo": "곰이 파티 모자가 필요하대. 의상실로 가자!"
+   }
+  },
+  {
+   "id": "E04",
+   "room": "bakery",
+   "roomName": "빵집 · 가족 역할극",
+   "lessonIds": [
+    "W2L2",
+    "W2L3"
+   ],
+   "words": [
+    "pear",
+    "bun",
+    "plate"
+   ],
+   "title": "쟁반이 엉망이 됐어요",
+   "setup": {
+    "ko": "여우 손님이 빵을 시켰는데 모모가 배를 올렸어요.",
+    "en": "Here you go! A pear for you!"
+   },
+   "childLead": {
+    "type": "child_fixes_line",
+    "cueKo": "여우는 빵을 원했는데…",
+    "characterLineEn": "Fox wanted a bun…",
+    "characterLineKo": "여우는 고개를 갸웃한다. 아이가 '빵이야'라고 고쳐 주기를 기다린다",
+    "wrongLineEn": "A pear for you!",
+    "fixedLineEn": "A bun for you!"
+   },
+   "targetChild": {
+    "full": "No, a bun, please.",
+    "partial": "Bun!"
+   },
+   "branches": {
+    "silent": {
+     "afterSec": 8,
+     "hintEn": "What did the fox want?",
+     "hintKo": "여우가 뭘 원했지?",
+     "showHint": "후보 그림 2개를 살짝 흔든다",
+     "afterSec2": 15,
+     "modelEn": "Oops! A bun, please. Here you go!",
+     "modelAction": "캐릭터가 대신 고르고 장면을 끝까지 진행한다. 기록하지 않는다"
+    },
+    "korean": {
+     "examplesKo": [
+      "빵이야",
+      "배 말고 빵",
+      "틀렸어"
+     ],
+     "replyEn": "A bun! Thank you. Here you go!",
+     "replyKo": "빵! 고마워. 여기 있어요!",
+     "note": "한국어 대답도 정답으로 받고 영어로 한 번만 되받아 말한다. 따라 말하라고 시키지 않는다"
+    },
+    "english": {
+     "target": {
+      "replyEn": "A bun! Sorry, fox. Here you go!"
+     },
+     "partial": {
+      "replyEn": "Bun! Yes, a bun.",
+      "note": "한 단어만 말해도 받아 주고 전체 문장으로 되받는다"
+     },
+     "other": {
+      "replyEn": "A rock? No rocks in a bakery! A pear or a bun?",
+      "note": "엉뚱한 답은 웃으며 받아 주고 다시 고르게 한다"
+     }
+    }
+   },
+   "done": {
+    "action": "빵이 쟁반에 올라가고 여우 꼬리가 살랑인다"
+   },
+   "next": {
+    "room": "hide",
+    "roomName": "동물 손님 · 숨은그림",
+    "lineEn": "The fox wants to play hide-and-seek!",
+    "lineKo": "여우가 숨바꼭질하재!"
+   }
+  },
+  {
+   "id": "E05",
+   "room": "closet",
+   "roomName": "숲 의상실",
+   "lessonIds": [
+    "W3L1",
+    "W3L2",
+    "W3L3"
+   ],
+   "words": [
+    "hat",
+    "bow",
+    "star"
+   ],
+   "title": "리본이 날아갔어요",
+   "setup": {
+    "ko": "의상실 창문으로 바람이 휙! 리본이 모자에서 날아가 옷걸이에 걸렸어요.",
+    "en": "Whoosh! My bow!"
+   },
+   "childLead": {
+    "type": "child_asks_first",
+    "cueKo": "모자가 슬퍼 보여.",
+    "characterLineEn": "My hat looks sad.",
+    "characterLineKo": "아이가 리본이 어디 갔는지 먼저 묻거나 가리키게 기다린다"
+   },
+   "targetChild": {
+    "full": "Where is the bow?",
+    "partial": "Bow!"
+   },
+   "branches": {
+    "silent": {
+     "afterSec": 8,
+     "hintEn": "Look up high!",
+     "hintKo": "위를 봐요!",
+     "showHint": "후보 그림 2개를 살짝 흔든다",
+     "afterSec2": 15,
+     "modelEn": "There! The bow is on the hanger.",
+     "modelAction": "캐릭터가 대신 고르고 장면을 끝까지 진행한다. 기록하지 않는다"
+    },
+    "korean": {
+     "examplesKo": [
+      "리본 어디?",
+      "저기 걸렸어",
+      "리본!"
+     ],
+     "replyEn": "The bow! It’s on the hanger.",
+     "replyKo": "리본! 옷걸이에 있네.",
+     "note": "한국어 대답도 정답으로 받고 영어로 한 번만 되받아 말한다. 따라 말하라고 시키지 않는다"
+    },
+    "english": {
+     "target": {
+      "replyEn": "There it is! Put the bow on the hat."
+     },
+     "partial": {
+      "replyEn": "Bow! Yes, the bow.",
+      "note": "한 단어만 말해도 받아 주고 전체 문장으로 되받는다"
+     },
+     "other": {
+      "replyEn": "A dinosaur? Ha ha! Hat, bow or star?",
+      "note": "엉뚱한 답은 웃으며 받아 주고 다시 고르게 한다"
+     }
+    }
+   },
+   "done": {
+    "action": "리본이 팔랑 내려와 모자 위에 앉는다"
+   },
+   "next": {
+    "room": "mirror",
+    "roomName": "거울방 · 메이크업",
+    "lineEn": "The hat is pretty again. Let’s look in the mirror!",
+    "lineKo": "모자가 다시 예뻐졌어. 거울방에 가 보자!"
+   }
+  },
+  {
+   "id": "E06",
+   "room": "closet",
+   "roomName": "숲 의상실",
+   "lessonIds": [
+    "W3L2",
+    "W3L3"
+   ],
+   "words": [
+    "hat",
+    "bow",
+    "star"
+   ],
+   "title": "디자이너 선생님 주문",
+   "setup": {
+    "ko": "빵집 직원이 모자를 주문하러 왔어요. 아이는 디자이너예요.",
+    "en": "I need a hat for work!"
+   },
+   "childLead": {
+    "type": "child_leads_order",
+    "cueKo": "도와줄래요?",
+    "characterLineEn": "Can you help me?",
+    "characterLineKo": "아이가 직원에게 어떤 장식을 원하는지 묻거나 직접 골라 준다"
+   },
+   "targetChild": {
+    "full": "A star or a bow?",
+    "partial": "Star?"
+   },
+   "branches": {
+    "silent": {
+     "afterSec": 8,
+     "hintEn": "Show the star and the bow.",
+     "hintKo": "별과 리본을 보여 줘요.",
+     "showHint": "후보 그림 2개를 살짝 흔든다",
+     "afterSec2": 15,
+     "modelEn": "A star or a bow? A star, please!",
+     "modelAction": "캐릭터가 대신 고르고 장면을 끝까지 진행한다. 기록하지 않는다"
+    },
+    "korean": {
+     "examplesKo": [
+      "별 해 줄게",
+      "리본 할래?",
+      "이거!"
+     ],
+     "replyEn": "A star? Great idea! Put the star on the hat.",
+     "replyKo": "별? 좋은 생각! 모자에 별을 달자.",
+     "note": "한국어 대답도 정답으로 받고 영어로 한 번만 되받아 말한다. 따라 말하라고 시키지 않는다"
+    },
+    "english": {
+     "target": {
+      "replyEn": "A star, please! Put the star on the hat."
+     },
+     "partial": {
+      "replyEn": "Star! Yes, please.",
+      "note": "한 단어만 말해도 받아 주고 전체 문장으로 되받는다"
+     },
+     "other": {
+      "replyEn": "A pizza hat? Silly! A star or a bow?",
+      "note": "엉뚱한 답은 웃으며 받아 주고 다시 고르게 한다"
+     }
+    }
+   },
+   "done": {
+    "action": "빵집 직원이 모자를 쓰고 빙그르 돈다"
+   },
+   "next": {
+    "room": "bakery",
+    "roomName": "빵집 · 가족 역할극",
+    "lineEn": "Let’s bring the hat to the bakery!",
+    "lineKo": "모자를 빵집에 가져다주자!"
+   }
+  },
+  {
+   "id": "E07",
+   "room": "mirror",
+   "roomName": "거울방 · 메이크업",
+   "lessonIds": [
+    "W4L1",
+    "W4L2"
+   ],
+   "words": [
+    "cheek",
+    "star",
+    "brush"
+   ],
+   "title": "붓이 간지러워요",
+   "setup": {
+    "ko": "아이가 분장가가 되어 모모 볼에 별을 그려 줘요. 붓이 닿자 모모가 키득키득 웃어요.",
+    "en": "Hee hee! It tickles!"
+   },
+   "childLead": {
+    "type": "child_asks_first",
+    "cueKo": "히히…",
+    "characterLineEn": "Hee hee…",
+    "characterLineKo": "아이가 '괜찮아?'라고 먼저 묻는지 기다린다. 모모는 볼을 손으로 가린다"
+   },
+   "targetChild": {
+    "full": "Are you okay?",
+    "partial": "Okay?"
+   },
+   "branches": {
+    "silent": {
+     "afterSec": 8,
+     "hintEn": "Momo is covering her cheek.",
+     "hintKo": "모모가 볼을 가렸어요.",
+     "showHint": "후보 그림 2개를 살짝 흔든다",
+     "afterSec2": 15,
+     "modelEn": "I’m okay! One more star, please.",
+     "modelAction": "캐릭터가 대신 고르고 장면을 끝까지 진행한다. 기록하지 않는다"
+    },
+    "korean": {
+     "examplesKo": [
+      "괜찮아?",
+      "간지러워?",
+      "살살 할게"
+     ],
+     "replyEn": "I’m okay! Put the star on the cheek, please.",
+     "replyKo": "괜찮아! 볼에 별 그려 줘.",
+     "note": "한국어 대답도 정답으로 받고 영어로 한 번만 되받아 말한다. 따라 말하라고 시키지 않는다"
+    },
+    "english": {
+     "target": {
+      "replyEn": "I’m okay! Thank you for asking."
+     },
+     "partial": {
+      "replyEn": "Okay! Yes, I’m okay.",
+      "note": "한 단어만 말해도 받아 주고 전체 문장으로 되받는다"
+     },
+     "other": {
+      "replyEn": "A frog? Ribbit! Ha ha. Star on the cheek, please.",
+      "note": "엉뚱한 답은 웃으며 받아 주고 다시 고르게 한다"
+     }
+    }
+   },
+   "done": {
+    "action": "모모 볼에 금빛 별이 반짝인다"
+   },
+   "next": {
+    "room": "ball",
+    "roomName": "무도회 · 패션쇼",
+    "lineEn": "My cheek is shining! Let’s go to the ball!",
+    "lineKo": "볼이 반짝반짝! 무도회에 가자!"
+   }
+  },
+  {
+   "id": "E08",
+   "room": "mirror",
+   "roomName": "거울방 · 메이크업",
+   "lessonIds": [
+    "W4L2",
+    "W4L3"
+   ],
+   "words": [
+    "cheek",
+    "star",
+    "brush"
+   ],
+   "title": "싫을 때는 No, thank you",
+   "setup": {
+    "ko": "토끼 손님이 반짝이를 원하지 않아요. 모모가 그래도 붓을 들어요.",
+    "en": "Star on your cheek!"
+   },
+   "childLead": {
+    "type": "child_fixes_line",
+    "cueKo": "토끼가 고개를 저어…",
+    "characterLineEn": "Bunny shakes her head…",
+    "characterLineKo": "토끼가 고개를 젓는다. 아이가 모모를 말리거나 '싫대'라고 알려 주기를 기다린다",
+    "wrongLineEn": "Star on your cheek!",
+    "fixedLineEn": "No star? Okay. On the mask!"
+   },
+   "targetChild": {
+    "full": "No, thank you.",
+    "partial": "No!"
+   },
+   "branches": {
+    "silent": {
+     "afterSec": 8,
+     "hintEn": "Look at the bunny’s face.",
+     "hintKo": "토끼 얼굴을 봐요.",
+     "showHint": "후보 그림 2개를 살짝 흔든다",
+     "afterSec2": 15,
+     "modelEn": "Oh, no, thank you? Okay! The star goes on the paper mask.",
+     "modelAction": "캐릭터가 대신 고르고 장면을 끝까지 진행한다. 기록하지 않는다"
+    },
+    "korean": {
+     "examplesKo": [
+      "싫대",
+      "하지 마",
+      "토끼 싫어해"
+     ],
+     "replyEn": "Oh! No, thank you. Okay, bunny.",
+     "replyKo": "아! 싫구나. 알았어, 토끼야.",
+     "note": "한국어 대답도 정답으로 받고 영어로 한 번만 되받아 말한다. 따라 말하라고 시키지 않는다"
+    },
+    "english": {
+     "target": {
+      "replyEn": "No, thank you. I’m sorry, bunny. Let’s use the mask!"
+     },
+     "partial": {
+      "replyEn": "No! Okay, no star.",
+      "note": "한 단어만 말해도 받아 주고 전체 문장으로 되받는다"
+     },
+     "other": {
+      "replyEn": "A banana? Ha ha. Does bunny want the star?",
+      "note": "엉뚱한 답은 웃으며 받아 주고 다시 고르게 한다"
+     }
+    }
+   },
+   "done": {
+    "action": "별이 종이 가면에 붙고 토끼가 활짝 웃는다"
+   },
+   "next": {
+    "room": "ball",
+    "roomName": "무도회 · 패션쇼",
+    "lineEn": "Bunny has a star mask now. Let’s dance!",
+    "lineKo": "토끼는 별 가면을 썼어. 춤추러 가자!"
+   }
+  },
+  {
+   "id": "E09",
+   "room": "hide",
+   "roomName": "동물 손님 · 숨은그림",
+   "lessonIds": [
+    "W5L1",
+    "W5L2",
+    "W5L3"
+   ],
+   "words": [
+    "bear",
+    "fox",
+    "box"
+   ],
+   "title": "곰이 너무 커요",
+   "setup": {
+    "ko": "아이가 곰을 상자 뒤에 숨기려는데 곰 귀가 쏙 보여요.",
+    "en": "I can see the bear’s ears!"
+   },
+   "childLead": {
+    "type": "child_leads_order",
+    "cueKo": "곰은 어디 숨지?",
+    "characterLineEn": "Where can the bear hide?",
+    "characterLineKo": "아이가 곰을 어디에 숨길지 정해서 말하거나 끌어다 놓는다"
+   },
+   "targetChild": {
+    "full": "Hide the bear behind the box.",
+    "partial": "Behind the box!"
+   },
+   "branches": {
+    "silent": {
+     "afterSec": 8,
+     "hintEn": "The box is big now.",
+     "hintKo": "상자가 커졌어요.",
+     "showHint": "후보 그림 2개를 살짝 흔든다",
+     "afterSec2": 15,
+     "modelEn": "Hide the bear behind the box. Shh!",
+     "modelAction": "캐릭터가 대신 고르고 장면을 끝까지 진행한다. 기록하지 않는다"
+    },
+    "korean": {
+     "examplesKo": [
+      "상자 뒤에 숨어",
+      "여기!",
+      "나무 뒤"
+     ],
+     "replyEn": "Behind the box! Shh, hide!",
+     "replyKo": "상자 뒤! 쉿, 숨어!",
+     "note": "한국어 대답도 정답으로 받고 영어로 한 번만 되받아 말한다. 따라 말하라고 시키지 않는다"
+    },
+    "english": {
+     "target": {
+      "replyEn": "Behind the box. Shh! I can’t see the bear!"
+     },
+     "partial": {
+      "replyEn": "Behind the box! Good!",
+      "note": "한 단어만 말해도 받아 주고 전체 문장으로 되받는다"
+     },
+     "other": {
+      "replyEn": "In my pocket? Ha ha, too big! Behind the box?",
+      "note": "엉뚱한 답은 웃으며 받아 주고 다시 고르게 한다"
+     }
+    }
+   },
+   "done": {
+    "action": "상자가 커지고 곰이 쏙 숨는다"
+   },
+   "next": {
+    "room": "book",
+    "roomName": "그림책 · 결말 예측",
+    "lineEn": "Found you! The fox has a storybook. Let’s read!",
+    "lineKo": "찾았다! 여우가 그림책을 가져왔어. 읽어 보자!"
+   }
+  },
+  {
+   "id": "E10",
+   "room": "hide",
+   "roomName": "동물 손님 · 숨은그림",
+   "lessonIds": [
+    "W5L2",
+    "W5L3"
+   ],
+   "words": [
+    "bear",
+    "fox",
+    "box"
+   ],
+   "title": "모모가 엉뚱한 곳을 찾아요",
+   "setup": {
+    "ko": "여우가 상자 뒤에 숨었는데 모모는 계속 다른 곳을 찾아요.",
+    "en": "Is the fox in the bakery?"
+   },
+   "childLead": {
+    "type": "child_fixes_line",
+    "cueKo": "음…",
+    "characterLineEn": "Hmm…",
+    "characterLineKo": "아이가 진짜 위치를 알려 주기를 기다린다. 상자 뒤로 꼬리가 살짝 보인다",
+    "wrongLineEn": "Is the fox in the bakery?",
+    "fixedLineEn": "The fox is behind the box!"
+   },
+   "targetChild": {
+    "full": "Behind the box!",
+    "partial": "Box!"
+   },
+   "branches": {
+    "silent": {
+     "afterSec": 8,
+     "hintEn": "I see a tail!",
+     "hintKo": "꼬리가 보여요!",
+     "showHint": "후보 그림 2개를 살짝 흔든다",
+     "afterSec2": 15,
+     "modelEn": "Is it behind the box? Yes! Found you, fox!",
+     "modelAction": "캐릭터가 대신 고르고 장면을 끝까지 진행한다. 기록하지 않는다"
+    },
+    "korean": {
+     "examplesKo": [
+      "상자 뒤야",
+      "저기!",
+      "꼬리 보여"
+     ],
+     "replyEn": "Behind the box! Found you, fox!",
+     "replyKo": "상자 뒤! 찾았다, 여우야!",
+     "note": "한국어 대답도 정답으로 받고 영어로 한 번만 되받아 말한다. 따라 말하라고 시키지 않는다"
+    },
+    "english": {
+     "target": {
+      "replyEn": "Behind the box! Found you!"
+     },
+     "partial": {
+      "replyEn": "Box! Behind the box!",
+      "note": "한 단어만 말해도 받아 주고 전체 문장으로 되받는다"
+     },
+     "other": {
+      "replyEn": "Under the moon? Ha ha! Look at the tail.",
+      "note": "엉뚱한 답은 웃으며 받아 주고 다시 고르게 한다"
+     }
+    }
+   },
+   "done": {
+    "action": "여우가 툭 튀어나와 손을 흔든다"
+   },
+   "next": {
+    "room": "gallery",
+    "roomName": "전시회 · 가족극",
+    "lineEn": "Let’s draw the fox and hang the picture!",
+    "lineKo": "여우를 그려서 걸어 보자!"
+   }
+  },
+  {
+   "id": "E11",
+   "room": "book",
+   "roomName": "그림책 · 결말 예측",
+   "lessonIds": [
+    "W6L1",
+    "W6L2"
+   ],
+   "words": [
+    "basket",
+    "bun",
+    "pear"
+   ],
+   "title": "바구니에 구멍이 났어요",
+   "setup": {
+    "ko": "그림책 속 아기 곰이 소풍 가는데 바구니에서 빵이 떨어져요.",
+    "en": "Oops! The bun fell out!"
+   },
+   "childLead": {
+    "type": "child_asks_first",
+    "cueKo": "이제 어떡하지?",
+    "characterLineEn": "Now what?",
+    "characterLineKo": "아이가 먼저 '어떡해?'라고 묻거나 빵을 가리키게 기다린다. 다음 장을 넘기지 않고 멈춘다"
+   },
+   "targetChild": {
+    "full": "Put the bun in the basket.",
+    "partial": "Basket!"
+   },
+   "branches": {
+    "silent": {
+     "afterSec": 8,
+     "hintEn": "The bun is on the grass.",
+     "hintKo": "빵이 풀밭에 있어요.",
+     "showHint": "후보 그림 2개를 살짝 흔든다",
+     "afterSec2": 15,
+     "modelEn": "Put the bun in the basket. Phew!",
+     "modelAction": "캐릭터가 대신 고르고 장면을 끝까지 진행한다. 기록하지 않는다"
+    },
+    "korean": {
+     "examplesKo": [
+      "주워!",
+      "다시 넣어",
+      "구멍 막아"
+     ],
+     "replyEn": "Put the bun in the basket! Phew!",
+     "replyKo": "빵을 바구니에 넣자! 휴!",
+     "note": "한국어 대답도 정답으로 받고 영어로 한 번만 되받아 말한다. 따라 말하라고 시키지 않는다"
+    },
+    "english": {
+     "target": {
+      "replyEn": "Put the bun in the basket. Good idea!"
+     },
+     "partial": {
+      "replyEn": "Basket! In the basket.",
+      "note": "한 단어만 말해도 받아 주고 전체 문장으로 되받는다"
+     },
+     "other": {
+      "replyEn": "In the river? Oh no! Basket or river?",
+      "note": "엉뚱한 답은 웃으며 받아 주고 다시 고르게 한다"
+     }
+    }
+   },
+   "done": {
+    "action": "빵이 바구니에 쏙 들어가고 구멍에 잎사귀가 붙는다"
+   },
+   "next": {
+    "room": "book",
+    "roomName": "그림책 · 결말 예측",
+    "lineEn": "Turn the page. What happens next?",
+    "lineKo": "다음 장을 넘겨 볼까? 다음엔 무슨 일이?"
+   }
+  },
+  {
+   "id": "E12",
+   "room": "book",
+   "roomName": "그림책 · 결말 예측",
+   "lessonIds": [
+    "W6L2",
+    "W6L3"
+   ],
+   "words": [
+    "basket",
+    "bun",
+    "pear"
+   ],
+   "title": "작가가 결말을 정해요",
+   "setup": {
+    "ko": "책의 마지막 장이 하얘요. 아이가 작가가 되어 끝을 정해요.",
+    "en": "The last page is empty!"
+   },
+   "childLead": {
+    "type": "child_leads_order",
+    "cueKo": "어떻게 끝날까?",
+    "characterLineEn": "How does it end?",
+    "characterLineKo": "아이가 결말을 고르거나 말로 정한다. 그림 셋: 곰이 나눠 먹기, 곰이 낮잠, 비가 옴"
+   },
+   "targetChild": {
+    "full": "The bear shares the pear.",
+    "partial": "Share!"
+   },
+   "branches": {
+    "silent": {
+     "afterSec": 8,
+     "hintEn": "Pick a picture.",
+     "hintKo": "그림을 하나 골라요.",
+     "showHint": "후보 그림 2개를 살짝 흔든다",
+     "afterSec2": 15,
+     "modelEn": "Maybe… the bear shares the pear. The end!",
+     "modelAction": "캐릭터가 대신 고르고 장면을 끝까지 진행한다. 기록하지 않는다"
+    },
+    "korean": {
+     "examplesKo": [
+      "나눠 먹어",
+      "곰 잠자",
+      "비 와"
+     ],
+     "replyEn": "The bear shares! What a nice end.",
+     "replyKo": "나눠 먹는구나! 멋진 끝이야.",
+     "note": "한국어 대답도 정답으로 받고 영어로 한 번만 되받아 말한다. 따라 말하라고 시키지 않는다"
+    },
+    "english": {
+     "target": {
+      "replyEn": "The bear shares the pear. The end!"
+     },
+     "partial": {
+      "replyEn": "Share! The bear shares.",
+      "note": "한 단어만 말해도 받아 주고 전체 문장으로 되받는다"
+     },
+     "other": {
+      "replyEn": "A dragon comes? Wow! A big surprise. The end!",
+      "note": "엉뚱한 답은 웃으며 받아 주고 다시 고르게 한다"
+     }
+    }
+   },
+   "done": {
+    "action": "빈 장에 아이가 고른 그림이 그려지고 '끝'이 찍힌다"
+   },
+   "next": {
+    "room": "ball",
+    "roomName": "무도회 · 패션쇼",
+    "lineEn": "What a story! Let’s make a show about it!",
+    "lineKo": "멋진 이야기! 무대로 만들어 보자!"
+   }
+  },
+  {
+   "id": "E13",
+   "room": "ball",
+   "roomName": "무도회 · 패션쇼",
+   "lessonIds": [
+    "W7L1",
+    "W7L2"
+   ],
+   "words": [
+    "drum",
+    "fox",
+    "bear"
+   ],
+   "title": "음악이 안 멈춰요",
+   "setup": {
+    "ko": "무도회에서 북이 둥둥 울리는데 곰이 어지러워해요. 아이는 무대 감독이에요.",
+    "en": "Boom, boom, boom!"
+   },
+   "childLead": {
+    "type": "child_leads_order",
+    "cueKo": "곰이 어지러워!",
+    "characterLineEn": "The bear is dizzy!",
+    "characterLineKo": "아이가 '멈춰'라고 지시하게 기다린다. 곰이 비틀거린다"
+   },
+   "targetChild": {
+    "full": "Stop the music!",
+    "partial": "Stop!"
+   },
+   "branches": {
+    "silent": {
+     "afterSec": 8,
+     "hintEn": "Look at the bear!",
+     "hintKo": "곰을 봐요!",
+     "showHint": "후보 그림 2개를 살짝 흔든다",
+     "afterSec2": 15,
+     "modelEn": "Stop the music! Phew.",
+     "modelAction": "캐릭터가 대신 고르고 장면을 끝까지 진행한다. 기록하지 않는다"
+    },
+    "korean": {
+     "examplesKo": [
+      "멈춰!",
+      "그만!",
+      "곰 어지러워"
+     ],
+     "replyEn": "Stop the music! Phew, thank you.",
+     "replyKo": "음악 멈춰! 휴, 고마워.",
+     "note": "한국어 대답도 정답으로 받고 영어로 한 번만 되받아 말한다. 따라 말하라고 시키지 않는다"
+    },
+    "english": {
+     "target": {
+      "replyEn": "Stop the music! The bear says thank you."
+     },
+     "partial": {
+      "replyEn": "Stop! The music stops.",
+      "note": "한 단어만 말해도 받아 주고 전체 문장으로 되받는다"
+     },
+     "other": {
+      "replyEn": "Faster? Oh no! Stop or faster?",
+      "note": "엉뚱한 답은 웃으며 받아 주고 다시 고르게 한다"
+     }
+    }
+   },
+   "done": {
+    "action": "북이 멈추고 곰이 털썩 앉아 웃는다"
+   },
+   "next": {
+    "room": "ball",
+    "roomName": "무도회 · 패션쇼",
+    "lineEn": "Ready? Now the fox walks!",
+    "lineKo": "준비됐어? 이번엔 여우가 걸어요!"
+   }
+  },
+  {
+   "id": "E14",
+   "room": "ball",
+   "roomName": "무도회 · 패션쇼",
+   "lessonIds": [
+    "W7L2",
+    "W7L3"
+   ],
+   "words": [
+    "drum",
+    "fox",
+    "bear"
+   ],
+   "title": "순서가 뒤죽박죽",
+   "setup": {
+    "ko": "모모가 '여우 차례!'라고 했는데 무대 위에는 곰이 서 있어요.",
+    "en": "Fox, it’s your turn!"
+   },
+   "childLead": {
+    "type": "child_fixes_line",
+    "cueKo": "잠깐… 저건 누구지?",
+    "characterLineEn": "Wait… who is that?",
+    "characterLineKo": "아이가 '곰이잖아'라고 고쳐 주기를 기다린다",
+    "wrongLineEn": "Fox, it’s your turn!",
+    "fixedLineEn": "Bear, it’s your turn!"
+   },
+   "targetChild": {
+    "full": "No, the bear!",
+    "partial": "Bear!"
+   },
+   "branches": {
+    "silent": {
+     "afterSec": 8,
+     "hintEn": "Who is on the stage?",
+     "hintKo": "무대에 누가 있지?",
+     "showHint": "후보 그림 2개를 살짝 흔든다",
+     "afterSec2": 15,
+     "modelEn": "Oh! It’s the bear. Bear, it’s your turn!",
+     "modelAction": "캐릭터가 대신 고르고 장면을 끝까지 진행한다. 기록하지 않는다"
+    },
+    "korean": {
+     "examplesKo": [
+      "곰이야",
+      "여우 아니야",
+      "곰 차례"
+     ],
+     "replyEn": "The bear! Bear, it’s your turn!",
+     "replyKo": "곰이구나! 곰아, 네 차례야!",
+     "note": "한국어 대답도 정답으로 받고 영어로 한 번만 되받아 말한다. 따라 말하라고 시키지 않는다"
+    },
+    "english": {
+     "target": {
+      "replyEn": "The bear! Thank you, director!"
+     },
+     "partial": {
+      "replyEn": "Bear! Yes, the bear.",
+      "note": "한 단어만 말해도 받아 주고 전체 문장으로 되받는다"
+     },
+     "other": {
+      "replyEn": "A penguin? Ha ha! Fox or bear?",
+      "note": "엉뚱한 답은 웃으며 받아 주고 다시 고르게 한다"
+     }
+    }
+   },
+   "done": {
+    "action": "곰이 인사하고 북이 둥 울린다"
+   },
+   "next": {
+    "room": "gallery",
+    "roomName": "전시회 · 가족극",
+    "lineEn": "What a show! Let’s put pictures on the wall.",
+    "lineKo": "멋진 쇼! 그림을 벽에 걸자."
+   }
+  },
+  {
+   "id": "E15",
+   "room": "gallery",
+   "roomName": "전시회 · 가족극",
+   "lessonIds": [
+    "W8L1",
+    "W8L2"
+   ],
+   "words": [
+    "star",
+    "picture",
+    "wall"
+   ],
+   "title": "그림이 거꾸로 걸렸어요",
+   "setup": {
+    "ko": "전시회 벽에 그림 하나가 거꾸로 걸려 있어요.",
+    "en": "Here is my picture!"
+   },
+   "childLead": {
+    "type": "child_fixes_line",
+    "cueKo": "멋지지?",
+    "characterLineEn": "Isn’t it nice?",
+    "characterLineKo": "아이가 '거꾸로야'라고 알려 주기를 기다린다",
+    "wrongLineEn": "Here is my picture!",
+    "fixedLineEn": "Now the picture is right!"
+   },
+   "targetChild": {
+    "full": "It’s upside down!",
+    "partial": "Upside down!"
+   },
+   "branches": {
+    "silent": {
+     "afterSec": 8,
+     "hintEn": "Look at the star in the picture.",
+     "hintKo": "그림 속 별을 봐요.",
+     "showHint": "후보 그림 2개를 살짝 흔든다",
+     "afterSec2": 15,
+     "modelEn": "Oh! It’s upside down. Let’s turn it.",
+     "modelAction": "캐릭터가 대신 고르고 장면을 끝까지 진행한다. 기록하지 않는다"
+    },
+    "korean": {
+     "examplesKo": [
+      "거꾸로야",
+      "돌려",
+      "반대야"
+     ],
+     "replyEn": "Upside down! Let’s turn it. Thank you!",
+     "replyKo": "거꾸로구나! 돌리자. 고마워!",
+     "note": "한국어 대답도 정답으로 받고 영어로 한 번만 되받아 말한다. 따라 말하라고 시키지 않는다"
+    },
+    "english": {
+     "target": {
+      "replyEn": "Upside down! You have good eyes."
+     },
+     "partial": {
+      "replyEn": "Down! Yes, let’s turn it.",
+      "note": "한 단어만 말해도 받아 주고 전체 문장으로 되받는다"
+     },
+     "other": {
+      "replyEn": "A rocket? Ha ha! Is it upside down?",
+      "note": "엉뚱한 답은 웃으며 받아 주고 다시 고르게 한다"
+     }
+    }
+   },
+   "done": {
+    "action": "그림이 빙글 돌아 바로 걸린다"
+   },
+   "next": {
+    "room": "gallery",
+    "roomName": "전시회 · 가족극",
+    "lineEn": "Someone new is at the door!",
+    "lineKo": "문 앞에 처음 보는 손님이 왔어요!"
+   }
+  },
+  {
+   "id": "E16",
+   "room": "gallery",
+   "roomName": "전시회 · 가족극",
+   "lessonIds": [
+    "W8L2",
+    "W8L3"
+   ],
+   "words": [
+    "star",
+    "picture",
+    "wall"
+   ],
+   "title": "처음 온 손님",
+   "setup": {
+    "ko": "처음 보는 펭귄 손님이 전시회에 왔어요. 아이는 안내자예요.",
+    "en": "(펭귄이 두리번거린다)"
+   },
+   "childLead": {
+    "type": "child_asks_first",
+    "cueKo": "…",
+    "characterLineEn": "…",
+    "characterLineKo": "아이가 먼저 인사하거나 그림을 소개하게 기다린다"
+   },
+   "targetChild": {
+    "full": "Look! This is my picture.",
+    "partial": "Picture!"
+   },
+   "branches": {
+    "silent": {
+     "afterSec": 8,
+     "hintEn": "The penguin is looking at the wall.",
+     "hintKo": "펭귄이 벽을 보고 있어요.",
+     "showHint": "후보 그림 2개를 살짝 흔든다",
+     "afterSec2": 15,
+     "modelEn": "Hello! Look, this is my picture. The star is on the wall.",
+     "modelAction": "캐릭터가 대신 고르고 장면을 끝까지 진행한다. 기록하지 않는다"
+    },
+    "korean": {
+     "examplesKo": [
+      "안녕!",
+      "이거 봐",
+      "내 그림이야"
+     ],
+     "replyEn": "Hello! This is your picture? I love it!",
+     "replyKo": "안녕! 이게 네 그림이야? 정말 좋다!",
+     "note": "한국어 대답도 정답으로 받고 영어로 한 번만 되받아 말한다. 따라 말하라고 시키지 않는다"
+    },
+    "english": {
+     "target": {
+      "replyEn": "Wow! I love your picture. What is it?"
+     },
+     "partial": {
+      "replyEn": "Picture! Your picture? So pretty!",
+      "note": "한 단어만 말해도 받아 주고 전체 문장으로 되받는다"
+     },
+     "other": {
+      "replyEn": "A cake? Yummy! Is it a picture or a cake?",
+      "note": "엉뚱한 답은 웃으며 받아 주고 다시 고르게 한다"
+     }
+    }
+   },
+   "done": {
+    "action": "펭귄이 날개로 박수 치고 초대장 그림방 문이 반짝인다"
+   },
+   "next": {
+    "room": "drawing",
+    "roomName": "초대장 · 그림방",
+    "lineEn": "The penguin wants a card too. Let’s make one!",
+    "lineKo": "펭귄도 초대장을 갖고 싶대. 만들어 주자!"
+   }
+  }
+ ]
+}

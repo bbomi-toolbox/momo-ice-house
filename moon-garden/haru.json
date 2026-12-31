@@ -1,0 +1,3035 @@
+{
+  "schemaVersion": "1.0.0",
+  "title": "달연못 · 어디서든 이어지는 영어 놀이",
+  "language": "en",
+  "guideLanguage": "ko",
+  "source": "lessons.json",
+  "mode": "free_choice",
+  "places": {
+    "art": "그림방",
+    "bakery": "빵집",
+    "wardrobe": "숲 의상실",
+    "mirror": "거울방",
+    "hideout": "동물 숨바꼭질 숲",
+    "story": "그림책방",
+    "stage": "무도회장",
+    "gallery": "전시회"
+  },
+  "guide": {
+    "entry": "places의 키로 placeIndex를 조회한다. 연결된 lessonId와 playId로 lessons의 plays를 찾아 prompt 한 줄만 들려준다. 주차·회차는 원본 추적용이며 어떤 장소도 잠그지 않는다. 장소 키는 콘텐츠 내부용이다. room은 기존 주제이며 순서나 필수 방문 장소가 아니다. 일상 활동을 고르면 placeIndex, 복습이 가능한 경우에만 transferIndex를 참조한다. 배열 순서는 화면 위치가 아니다. 매번 위치를 섞는다.",
+    "routing": "setup과 판정 설명은 제작자용이다. 영어 줄만 해당 상황에 한 번씩 쓴다. response는 성공 직후에만 사용한다. 선택형은 선택한 key에 대응하고 상태형은 실제 sceneKey와 대조한다. examples와 followUp은 가능한 대화 예시이며 정해진 답을 대신 말하거나 자동 진행하지 않는다. 동의·철회가 먼저다. plays의 expected, responses는 목표 반응 또는 상황별 허용 예시다. prompt 이외의 영어 대사는 조건이 성립할 때만 쓴다. 대조 문장을 선택했다면 contrast의 판정과 응답을 사용한다. transfer에 응답이 없으면 확인 후 짧게 마무리한다. W2L3의 branches.model은 가게 손님 역할을 바꿔 시범을 보일 때만 쓴다. 침묵에 물건을 대신 고르지 않는다.",
+    "alternatives": "contrast는 다음 기회에 따로 들려줄 대조 문장이다. 같은 화면에서 둘을 연달아 읽지 않는다. 대조 문장으로 답을 유도하거나 힌트를 노출한 회차는 독립 증거에서 뺀다. 응답 예시는 완전 일치 사전이 아니다. 같은 뜻의 자연스러운 표현과 축약형도 허용한다. 확신할 수 없는 발화는 unknown으로 둔다.",
+    "transfer": "transfer는 연습과 다른 장소에서 추후 한 번 꺼내는 선택 활동이다. 아는 소품만 사용한다. 화면 배치·색·등장 순서를 바꾸고 첫 응답 전 정답 강조·자막·유도음·자동 이동·시범·보기 낭독을 끈다. 고를 수 있는 모든 대상에 동일하게 반응 기회를 준다. 질문 자체는 읽어 준다. 원하면 언제든 도움을 받을 수 있다.",
+    "observation": "첫 반응과 도움 뒤의 반응을 따로 본다. 허용된 탭·드래그는 행동 증거만 남긴다. 기기 음성이나 보기 따라 말하기는 독립 발화로 세지 않는다. 보호자가 직접 확인하지 않은 말은 unknown이다. 녹음·음성 업로드·개인 식별은 필요 없다. 제시된 단어 수만으로 문장 여부를 정하지 않는다. 질문에 어울리는 짧은 답을 완전한 문장으로 강제로 바꾸지 않는다.",
+    "review": "처음 어려웠던 표현을 다음 방문에 다시 만난다. 다른 날 다른 장면에서도 독립 반응이 보이면 간격을 늘린다. 어려우면 한 요소만 단순화한다. 재방문이 늦거나 도움이 필요해도 보상을 빼지 않는다. 복습 날짜와 정답률은 숙달의 절대 기준이 아니다."
+  },
+  "evidence": {
+    "independent": "힌트 없이 첫 요청에 스스로 반응",
+    "replay": "같은 말 다시 듣기 후 반응",
+    "supported": "시범·보기·강조·따라 하기 후 반응",
+    "different": "알아들을 수 있었으나 요청과 다른 행동 또는 상태와 다른 답",
+    "skip": "건너뜀·침묵·중단",
+    "unknown": "재생 실패, 자동 실행, 필요한 소품·관찰자 부재, 판별 불가",
+    "channels": [
+      "action",
+      "word",
+      "phrase",
+      "sentence"
+    ],
+    "doNotScore": [
+      "skip",
+      "unknown"
+    ],
+    "policy": "independent와 표현 수준은 별개다. 거절은 선택으로 인정한다. 예측의 적중과 영어 표현도 분리한다. 새 장면의 첫 독립 반응만 전이 후보로 본다. 한 번 맞혔다고 숙달로 처리하지 않는다."
+  },
+  "sharedLines": {
+    "pause": "Take your time.",
+    "replay": "Let's listen again.",
+    "skip": "We can try something else.",
+    "unsure": "Can you show me?",
+    "stop": "Okay, let's stop.",
+    "retry": "Let's try it together.",
+    "change": "Want to play somewhere else?",
+    "success": "You did it!",
+    "received": "Got it!",
+    "decline": "Okay. We can stop here."
+  },
+  "boundaries": "검토한 영어 문구와 판정 설계만 제공한다. 장소·소품이 구현되지 않았거나 사전 어휘가 낯설면 먼저 놀이로 소개하고 해당 시도는 평가하지 않는다.",
+  "dialoguePolicy": {
+    "choice": "아이 선택대로 진행한다. followUp은 첫 응답을 받은 뒤 실제 선택과 맞는 예시만 쓴다.",
+    "consent": "거절과 중단은 즉시 종료한다. 무응답은 계속 기다리거나 다른 놀이로 간다. 그릴 위치도 명시적으로 선택한 뒤에만 꾸민다.",
+    "match_scene": "현재 상태와 맞는 키에 한해 긍정 응답을 쓴다. 모르면 unknown으로 둔다.",
+    "prediction": "예측과 실제 정답이 달라도 불이익을 주지 않는다. 허락 후에만 내용물을 보여 준다."
+  },
+  "lessons": [
+    {
+      "id": "W1L1",
+      "week": 1,
+      "session": 1,
+      "room": "초대장 · 그림방",
+      "role": "그림 그린 이",
+      "goal": "듣기",
+      "words": [
+        "star",
+        "moon",
+        "card"
+      ],
+      "prompt": "Touch the star.",
+      "core": "Put the star on the card.",
+      "optionalEcho": "On the card.",
+      "review": "별 도장 다시 찾기",
+      "kind": "listen",
+      "aim": "별과 달 구별",
+      "plays": [
+        {
+          "id": "W1L1-1",
+          "place": "art",
+          "title": "반짝 도장",
+          "setup": "초대장에 쓸 별 도장을 건드리면 작은 별이 찍힌다.",
+          "prompt": "Touch the star.",
+          "choices": [
+            "star",
+            "moon"
+          ],
+          "action": "touch",
+          "expected": "star",
+          "response": "A star! Let's stamp the card.",
+          "contrast": {
+            "prompt": "Touch the moon.",
+            "expected": "moon",
+            "response": "You did it!"
+          }
+        },
+        {
+          "id": "W1L1-2",
+          "place": "stage",
+          "title": "무대의 두 등",
+          "setup": "어두운 무대에 별 등과 달 등을 나란히 둔다. 고른 등만 켜진다.",
+          "prompt": "Touch the star.",
+          "choices": [
+            "star",
+            "moon"
+          ],
+          "action": "touch",
+          "expected": "star",
+          "response": "The star is shining!",
+          "contrast": {
+            "prompt": "Touch the moon.",
+            "expected": "moon",
+            "response": "You did it!"
+          }
+        }
+      ],
+      "transfer": {
+        "place": "gallery",
+        "setup": "처음 보는 종이 별과 달을 새 자리에 건다. 불빛 없이 찾는다.",
+        "prompt": "Touch the star.",
+        "choices": [
+          "star",
+          "moon"
+        ],
+        "expected": "star",
+        "noHints": true,
+        "check": "첫 지목이 요청한 대상과 일치하는지 본다. 다음에 다른 대상도 구별하는지 따로 본다.",
+        "action": "touch",
+        "contrast": {
+          "prompt": "Touch the moon.",
+          "expected": "moon",
+          "response": "You did it!"
+        },
+        "response": "You found it!"
+      },
+      "difficulty": {
+        "support": "모서리가 뾰족한 쪽을 같이 짚는다.",
+        "hint": "Let's count the points on the star.",
+        "standard": "두 대상을 같은 크기와 밝기로 제시한다. 먼저 소리나 움직임을 주지 않는다.",
+        "stretch": "서로 위치를 바꾼 다음 다른 대상을 요청한다.",
+        "primaryLine": "Touch the moon."
+      },
+      "answerExample": "A star!",
+      "falsePositive": "별만 반짝여서 고름",
+      "places": [
+        "art",
+        "stage"
+      ]
+    },
+    {
+      "id": "W1L2",
+      "week": 1,
+      "session": 2,
+      "room": "초대장 · 그림방",
+      "role": "그림 그린 이",
+      "goal": "지시와 덩어리",
+      "words": [
+        "star",
+        "moon",
+        "card"
+      ],
+      "prompt": "Put the star on the card.",
+      "core": "Put the star on the card.",
+      "optionalEcho": "On the card.",
+      "review": "별 도장 다시 찾기",
+      "kind": "place",
+      "aim": "별을 카드 위에 놓기",
+      "plays": [
+        {
+          "id": "W1L2-1",
+          "place": "art",
+          "title": "초대장 꾸미기",
+          "setup": "별 스티커를 카드 위에 놓는다. 봉투는 판정 후 나온다.",
+          "prompt": "Put the star on the card.",
+          "expected": {
+            "action": "place",
+            "object": "star",
+            "relation": "on",
+            "anchor": "card"
+          },
+          "alternative": {
+            "action": "place",
+            "object": "star",
+            "relation": "next_to",
+            "anchor": "card"
+          },
+          "response": "Now the card has a star!",
+          "contrast": {
+            "prompt": "Put the star next to the card.",
+            "expected": {
+              "action": "place",
+              "object": "star",
+              "relation": "next_to",
+              "anchor": "card"
+            },
+            "response": "You did it!"
+          }
+        },
+        {
+          "id": "W1L2-2",
+          "place": "bakery",
+          "title": "빵집 감사 카드",
+          "setup": "빵 봉지 옆의 감사 카드에 별을 붙인다.",
+          "prompt": "Put the star on the card.",
+          "expected": {
+            "action": "place",
+            "object": "star",
+            "relation": "on",
+            "anchor": "card"
+          },
+          "alternative": {
+            "action": "place",
+            "object": "star",
+            "relation": "next_to",
+            "anchor": "card"
+          },
+          "response": "A star for our customer!",
+          "contrast": {
+            "prompt": "Put the star next to the card.",
+            "expected": {
+              "action": "place",
+              "object": "star",
+              "relation": "next_to",
+              "anchor": "card"
+            },
+            "response": "You did it!"
+          }
+        }
+      ],
+      "transfer": {
+        "place": "gallery",
+        "setup": "달 장식과 새 전시 카드를 둔다.",
+        "prompt": "Put the moon on the card.",
+        "expected": {
+          "action": "place",
+          "object": "moon",
+          "relation": "on",
+          "anchor": "card"
+        },
+        "alternative": {
+          "action": "place",
+          "object": "moon",
+          "relation": "next_to",
+          "anchor": "card"
+        },
+        "noHints": true,
+        "check": "요청한 물건과 놓은 위치를 분리해 본다. 목표물은 그대로 두고 서로 다른 두 위치가 모두 가능할 때만 위치를 판정한다.",
+        "contrast": {
+          "prompt": "Put the moon next to the card.",
+          "expected": {
+            "action": "place",
+            "object": "moon",
+            "relation": "next_to",
+            "anchor": "card"
+          },
+          "response": "You did it!"
+        },
+        "response": "You did it!"
+      },
+      "difficulty": {
+        "support": "카드 위와 옆 두 곳을 모두 짚어 준다.",
+        "hint": "On the card, like this.",
+        "standard": "시범을 거두고 두 동작이 모두 가능한 상태에서 한 번 요청한다.",
+        "stretch": "다음 차례에는 역할을 바꿔 아이가 지시한다.",
+        "primaryLine": "Where's the star?"
+      },
+      "followUp": {
+        "adult": "Where's the star?",
+        "childExample": "On the card."
+      },
+      "falsePositive": "봉투에 놓았는데 카드 위로 자동 이동함",
+      "places": [
+        "art",
+        "bakery"
+      ]
+    },
+    {
+      "id": "W1L3",
+      "week": 1,
+      "session": 3,
+      "room": "초대장 · 그림방",
+      "role": "그림 그린 이",
+      "goal": "독립 문답",
+      "words": [
+        "star",
+        "moon",
+        "card"
+      ],
+      "prompt": "Where does it go?",
+      "core": "Put the star on the card.",
+      "optionalEcho": "On the card.",
+      "review": "별 도장 다시 찾기",
+      "kind": "dialogue",
+      "intent": "locate_plan",
+      "aim": "장식의 자리를 제안한다",
+      "observe": "위치를 가리키거나 위치 표현으로 답하기",
+      "mode": "choice",
+      "plays": [
+        {
+          "id": "W1L3-1",
+          "place": "art",
+          "title": "초대장 도우미",
+          "setup": "별을 든 친구가 카드와 봉투 중 어디에 붙일지 묻는다.",
+          "prompt": "Where does it go?",
+          "responses": [
+            {
+              "key": "card",
+              "short": "On the card.",
+              "full": "It goes on the card.",
+              "response": "On the card it goes!"
+            },
+            {
+              "key": "envelope",
+              "short": "On the envelope.",
+              "full": "It goes on the envelope.",
+              "response": "Let's put it on the envelope."
+            }
+          ],
+          "hint": "The card or the envelope?",
+          "followUp": {
+            "adult": "Which color would you like?",
+            "childExample": "Gold, please.",
+            "adultReply": "Gold it is!"
+          },
+          "colorResponses": {
+            "blue": "Blue it is!",
+            "red": "Red it is!",
+            "gold": "Gold it is!"
+          }
+        },
+        {
+          "id": "W1L3-2",
+          "place": "wardrobe",
+          "title": "모자 꾸미기",
+          "setup": "친구가 별을 하나 들고 모자와 가방을 내민다.",
+          "prompt": "Where does it go?",
+          "responses": [
+            {
+              "key": "hat",
+              "short": "On the hat.",
+              "full": "It goes on the hat.",
+              "response": "Let's put it on the hat!"
+            },
+            {
+              "key": "bag",
+              "short": "On the bag.",
+              "full": "It goes on the bag.",
+              "response": "A star for the bag!"
+            }
+          ],
+          "hint": "On the hat or on the bag?",
+          "followUp": {
+            "adult": "Which color would you like?",
+            "childExample": "Blue, please.",
+            "adultReply": "Blue it is!"
+          },
+          "colorResponses": {
+            "blue": "Blue it is!",
+            "red": "Red it is!",
+            "gold": "Gold it is!"
+          }
+        }
+      ],
+      "transfer": {
+        "place": "gallery",
+        "setup": "새 손님이 달 장식을 하나 들고 카드와 모자 앞에 선다.",
+        "prompt": "Where does it go?",
+        "noHints": true,
+        "responses": [
+          {
+            "key": "card",
+            "example": "On the card.",
+            "response": "On the card it goes!"
+          },
+          {
+            "key": "hat",
+            "example": "On the hat.",
+            "response": "On the hat it goes!"
+          }
+        ],
+        "check": "말한 대상이나 가리킨 곳에 실제 배치한다. 지목만으로 on 산출을 기록하지 않는다."
+      },
+      "difficulty": {
+        "support": "고를 수 있는 두 가지를 보여 준다. 필요하면 현재 장면의 hint를 한 번만 쓴다.",
+        "standard": "먼저 질문만 하고 기다린다. 가리키거나 한 단어로 답해도 그 뜻을 존중한다.",
+        "stretch": "위치를 고른 뒤 색을 묻고 역할을 바꾼다.",
+        "primaryLine": "Which color would you like?"
+      },
+      "falsePositive": "밝게 표시한 자리를 따라 놓은 것을 독립 문답으로 셈",
+      "places": [
+        "art",
+        "wardrobe"
+      ]
+    },
+    {
+      "id": "W2L1",
+      "week": 2,
+      "session": 1,
+      "room": "빵집 · 가족 역할극",
+      "role": "주문 손님",
+      "goal": "듣기",
+      "words": [
+        "pear",
+        "bun",
+        "plate"
+      ],
+      "prompt": "Show me the pear.",
+      "core": "Put the pear on the plate.",
+      "optionalEcho": "Can I have a pear, please?",
+      "review": "초대장 별을 쟁반에",
+      "kind": "listen",
+      "aim": "배와 빵 구별",
+      "plays": [
+        {
+          "id": "W2L1-1",
+          "place": "bakery",
+          "title": "진열대 채우기",
+          "setup": "곰 손님에게 보여 줄 간식을 진열대에서 고른다.",
+          "prompt": "Show me the pear.",
+          "choices": [
+            "pear",
+            "bun"
+          ],
+          "action": "select",
+          "expected": "pear",
+          "response": "That's the pear. It looks juicy!",
+          "contrast": {
+            "prompt": "Show me the bun.",
+            "expected": "bun",
+            "response": "You did it!"
+          }
+        },
+        {
+          "id": "W2L1-2",
+          "place": "story",
+          "title": "그림책 속 간식",
+          "setup": "책장을 넘기기 전 바구니 옆의 간식을 가리킨다.",
+          "prompt": "Show me the pear.",
+          "choices": [
+            "pear",
+            "bun"
+          ],
+          "action": "select",
+          "expected": "pear",
+          "response": "There's the pear! Let's turn the page.",
+          "contrast": {
+            "prompt": "Show me the bun.",
+            "expected": "bun",
+            "response": "You did it!"
+          }
+        }
+      ],
+      "transfer": {
+        "place": "hideout",
+        "setup": "새 그림의 돗자리에서 배와 빵을 같은 크기로 보여 준다.",
+        "prompt": "Show me the pear.",
+        "choices": [
+          "pear",
+          "bun"
+        ],
+        "expected": "pear",
+        "noHints": true,
+        "check": "첫 지목이 요청한 대상과 일치하는지 본다. 다음에 다른 대상도 구별하는지 따로 본다.",
+        "action": "select",
+        "contrast": {
+          "prompt": "Show me the bun.",
+          "expected": "bun",
+          "response": "You did it!"
+        },
+        "response": "You found it!"
+      },
+      "difficulty": {
+        "support": "과일과 빵을 번갈아 소개한다.",
+        "hint": "Here's a pear. Here's a bun.",
+        "standard": "두 대상을 같은 크기와 밝기로 제시한다. 먼저 소리나 움직임을 주지 않는다.",
+        "stretch": "서로 위치를 바꾼 다음 다른 대상을 요청한다.",
+        "primaryLine": "Show me the bun."
+      },
+      "answerExample": "A pear!",
+      "falsePositive": "배만 초록색으로 빛나 색을 따라 고름",
+      "places": [
+        "bakery",
+        "story"
+      ]
+    },
+    {
+      "id": "W2L2",
+      "week": 2,
+      "session": 2,
+      "room": "빵집 · 가족 역할극",
+      "role": "주문 손님",
+      "goal": "지시와 덩어리",
+      "words": [
+        "pear",
+        "bun",
+        "plate"
+      ],
+      "prompt": "Put the pear on the plate.",
+      "core": "Put the pear on the plate.",
+      "optionalEcho": "Can I have a pear, please?",
+      "review": "초대장 별을 쟁반에",
+      "kind": "place",
+      "aim": "배를 접시 위에 놓기",
+      "plays": [
+        {
+          "id": "W2L2-1",
+          "place": "bakery",
+          "title": "손님상 차리기",
+          "setup": "배를 접시 위에 놓는다. 쟁반은 그 뒤에 움직인다.",
+          "prompt": "Put the pear on the plate.",
+          "expected": {
+            "action": "place",
+            "object": "pear",
+            "relation": "on",
+            "anchor": "plate"
+          },
+          "alternative": {
+            "action": "place",
+            "object": "pear",
+            "relation": "next_to",
+            "anchor": "plate"
+          },
+          "response": "Your pear is on the plate!",
+          "contrast": {
+            "prompt": "Put the pear next to the plate.",
+            "expected": {
+              "action": "place",
+              "object": "pear",
+              "relation": "next_to",
+              "anchor": "plate"
+            },
+            "response": "You did it!"
+          }
+        },
+        {
+          "id": "W2L2-2",
+          "place": "hideout",
+          "title": "숲속 간식",
+          "setup": "소풍 자리에서 곰의 빈 접시에 배를 올린다.",
+          "prompt": "Put the pear on the plate.",
+          "expected": {
+            "action": "place",
+            "object": "pear",
+            "relation": "on",
+            "anchor": "plate"
+          },
+          "alternative": {
+            "action": "place",
+            "object": "pear",
+            "relation": "next_to",
+            "anchor": "plate"
+          },
+          "response": "The bear's snack is ready!",
+          "contrast": {
+            "prompt": "Put the pear next to the plate.",
+            "expected": {
+              "action": "place",
+              "object": "pear",
+              "relation": "next_to",
+              "anchor": "plate"
+            },
+            "response": "You did it!"
+          }
+        }
+      ],
+      "transfer": {
+        "place": "story",
+        "setup": "책의 다음 장에 빵과 새 접시를 놓는다.",
+        "prompt": "Put the bun on the plate.",
+        "expected": {
+          "action": "place",
+          "object": "bun",
+          "relation": "on",
+          "anchor": "plate"
+        },
+        "alternative": {
+          "action": "place",
+          "object": "bun",
+          "relation": "next_to",
+          "anchor": "plate"
+        },
+        "noHints": true,
+        "check": "요청한 물건과 놓은 위치를 분리해 본다. 목표물은 그대로 두고 서로 다른 두 위치가 모두 가능할 때만 위치를 판정한다.",
+        "contrast": {
+          "prompt": "Put the bun next to the plate.",
+          "expected": {
+            "action": "place",
+            "object": "bun",
+            "relation": "next_to",
+            "anchor": "plate"
+          },
+          "response": "You did it!"
+        },
+        "response": "You did it!"
+      },
+      "difficulty": {
+        "support": "접시 테두리 안쪽을 가리킨다.",
+        "hint": "Right here, on the plate.",
+        "standard": "시범을 거두고 두 동작이 모두 가능한 상태에서 한 번 요청한다.",
+        "stretch": "다음 차례에는 역할을 바꿔 아이가 지시한다.",
+        "primaryLine": "Where's the pear?"
+      },
+      "followUp": {
+        "adult": "Where's the pear?",
+        "childExample": "On the plate."
+      },
+      "falsePositive": "쟁반 위의 어느 위치라도 성공 처리함",
+      "places": [
+        "bakery",
+        "hideout"
+      ]
+    },
+    {
+      "id": "W2L3",
+      "week": 2,
+      "session": 3,
+      "room": "빵집 · 가족 역할극",
+      "role": "주문 손님",
+      "goal": "독립 문답",
+      "words": [
+        "pear",
+        "bun",
+        "plate"
+      ],
+      "prompt": "What would you like?",
+      "core": "Put the pear on the plate.",
+      "optionalEcho": "Can I have a pear, please?",
+      "review": "초대장 별을 쟁반에",
+      "kind": "dialogue",
+      "intent": "request_food",
+      "aim": "손님이 원하는 간식을 부탁한다",
+      "observe": "간식을 가리키거나 부탁하기",
+      "mode": "choice",
+      "plays": [
+        {
+          "id": "W2L3-1",
+          "place": "bakery",
+          "title": "첫 주문",
+          "setup": "배와 빵을 준비해 손님이 고른 것만 내준다.",
+          "prompt": "What would you like?",
+          "responses": [
+            {
+              "key": "pear",
+              "short": "A pear, please.",
+              "full": "Can I have a pear, please?",
+              "response": "Here's your pear!"
+            },
+            {
+              "key": "bun",
+              "short": "A bun, please.",
+              "full": "Can I have a bun, please?",
+              "response": "Here's your bun!"
+            }
+          ],
+          "hint": "A pear or a bun?",
+          "followUp": {
+            "adult": "Who is it for?",
+            "childExample": "For the bear.",
+            "adultReply": "One snack for the bear!"
+          },
+          "giftResponses": {
+            "bear": "It's for the bear!",
+            "fox": "It's for the fox!",
+            "self": "Here you go!"
+          }
+        },
+        {
+          "id": "W2L3-2",
+          "place": "hideout",
+          "title": "소풍 손님",
+          "setup": "숲속 간식 가게에서 손님이 원하는 간식을 고른다.",
+          "prompt": "What would you like?",
+          "responses": [
+            {
+              "key": "bun",
+              "short": "A bun, please.",
+              "full": "I'd like a bun, please.",
+              "response": "Here's a bun for you."
+            },
+            {
+              "key": "pear",
+              "short": "A pear, please.",
+              "full": "I'd like a pear, please.",
+              "response": "Here's a pear for you."
+            }
+          ],
+          "hint": "Would you like a bun or a pear?",
+          "followUp": {
+            "adult": "Who is it for?",
+            "childExample": "For the fox.",
+            "adultReply": "I'll give it to the fox."
+          },
+          "giftResponses": {
+            "bear": "It's for the bear!",
+            "fox": "It's for the fox!",
+            "self": "Here you go!"
+          }
+        }
+      ],
+      "transfer": {
+        "place": "wardrobe",
+        "setup": "낯선 옷가게 손님이 이미 아는 모자와 리본 중 하나를 부탁한다.",
+        "prompt": "What would you like?",
+        "noHints": true,
+        "responses": [
+          {
+            "key": "hat",
+            "example": "Can I have a hat, please?",
+            "response": "Here's your hat."
+          },
+          {
+            "key": "bow",
+            "example": "A bow, please.",
+            "response": "Here's your bow."
+          }
+        ],
+        "check": "물건이 달라져도 요청이 통하면 인정한다. 명사만 말했다면 단어로 남긴다."
+      },
+      "difficulty": {
+        "support": "고를 수 있는 두 가지를 보여 준다. 필요하면 현재 장면의 hint를 한 번만 쓴다.",
+        "standard": "먼저 질문만 하고 기다린다. 가리키거나 한 단어로 답해도 그 뜻을 존중한다.",
+        "stretch": "간식을 정한 뒤 누구를 위한 것인지 묻는다.",
+        "primaryLine": "Who is it for?"
+      },
+      "falsePositive": "A pear를 말했는데 기다림용 기본 대사로 빵을 줌",
+      "places": [
+        "bakery",
+        "hideout"
+      ],
+      "branches": {
+        "wait": "Take your time.",
+        "hint": "You can point. Would you like a pear or a bun?",
+        "model": "A bun, please.",
+        "one": {
+          "pear": "A pear, please. Here you go!",
+          "bun": "A bun, please. Here you go!"
+        },
+        "next": "Who is it for?",
+        "skip": "We can come back later."
+      }
+    },
+    {
+      "id": "W3L1",
+      "week": 3,
+      "session": 1,
+      "room": "숲 의상실",
+      "role": "의상 디자이너",
+      "goal": "듣기",
+      "words": [
+        "hat",
+        "bow",
+        "star"
+      ],
+      "prompt": "Find the hat.",
+      "core": "Put the star on the hat.",
+      "optionalEcho": "Can I have a hat, please?",
+      "review": "배 주문",
+      "kind": "listen",
+      "aim": "모자와 리본 구별",
+      "plays": [
+        {
+          "id": "W3L1-1",
+          "place": "wardrobe",
+          "title": "여우의 외출",
+          "setup": "같은 색 모자와 리본 중 여우가 쓸 물건을 찾는다.",
+          "prompt": "Find the hat.",
+          "choices": [
+            "hat",
+            "bow"
+          ],
+          "action": "select",
+          "expected": "hat",
+          "response": "There's the hat. It fits!",
+          "contrast": {
+            "prompt": "Find the bow.",
+            "expected": "bow",
+            "response": "You did it!"
+          }
+        },
+        {
+          "id": "W3L1-2",
+          "place": "bakery",
+          "title": "빵집 개점 준비",
+          "setup": "빵집 선반에서 요리사 모자와 포장 리본을 찾는다.",
+          "prompt": "Find the hat.",
+          "choices": [
+            "hat",
+            "bow"
+          ],
+          "action": "select",
+          "expected": "hat",
+          "response": "You found the baker's hat!",
+          "contrast": {
+            "prompt": "Find the bow.",
+            "expected": "bow",
+            "response": "You did it!"
+          }
+        }
+      ],
+      "transfer": {
+        "place": "stage",
+        "setup": "대기실에 모양이 다른 모자와 리본을 새로 배치한다.",
+        "prompt": "Find the hat.",
+        "choices": [
+          "hat",
+          "bow"
+        ],
+        "expected": "hat",
+        "noHints": true,
+        "check": "첫 지목이 요청한 대상과 일치하는지 본다. 다음에 다른 대상도 구별하는지 따로 본다.",
+        "action": "select",
+        "contrast": {
+          "prompt": "Find the bow.",
+          "expected": "bow",
+          "response": "You did it!"
+        },
+        "response": "You found it!"
+      },
+      "difficulty": {
+        "support": "모자를 쓰는 시늉을 한다.",
+        "hint": "A hat goes on your head.",
+        "standard": "두 대상을 같은 크기와 밝기로 제시한다. 먼저 소리나 움직임을 주지 않는다.",
+        "stretch": "서로 위치를 바꾼 다음 다른 대상을 요청한다.",
+        "primaryLine": "Find the bow."
+      },
+      "answerExample": "A hat!",
+      "falsePositive": "늘 왼쪽인 모자를 누름",
+      "places": [
+        "wardrobe",
+        "bakery"
+      ]
+    },
+    {
+      "id": "W3L2",
+      "week": 3,
+      "session": 2,
+      "room": "숲 의상실",
+      "role": "의상 디자이너",
+      "goal": "지시와 덩어리",
+      "words": [
+        "hat",
+        "bow",
+        "star"
+      ],
+      "prompt": "Put the star on the hat.",
+      "core": "Put the star on the hat.",
+      "optionalEcho": "Can I have a hat, please?",
+      "review": "배 주문",
+      "kind": "place",
+      "aim": "모자 위에 별 붙이기",
+      "plays": [
+        {
+          "id": "W3L2-1",
+          "place": "wardrobe",
+          "title": "별 모자",
+          "setup": "테이블 위 모자에 별을 붙인 뒤 여우가 쓴다.",
+          "prompt": "Put the star on the hat.",
+          "expected": {
+            "action": "place",
+            "object": "star",
+            "relation": "on",
+            "anchor": "hat"
+          },
+          "alternative": {
+            "action": "place",
+            "object": "star",
+            "relation": "next_to",
+            "anchor": "hat"
+          },
+          "response": "What a shiny hat!",
+          "contrast": {
+            "prompt": "Put the star next to the hat.",
+            "expected": {
+              "action": "place",
+              "object": "star",
+              "relation": "next_to",
+              "anchor": "hat"
+            },
+            "response": "You did it!"
+          }
+        },
+        {
+          "id": "W3L2-2",
+          "place": "stage",
+          "title": "의상 교체",
+          "setup": "공연용 모자가 놓인 자리에서 별을 붙인다.",
+          "prompt": "Put the star on the hat.",
+          "expected": {
+            "action": "place",
+            "object": "star",
+            "relation": "on",
+            "anchor": "hat"
+          },
+          "alternative": {
+            "action": "place",
+            "object": "star",
+            "relation": "next_to",
+            "anchor": "hat"
+          },
+          "response": "The hat is ready for the show!",
+          "contrast": {
+            "prompt": "Put the star next to the hat.",
+            "expected": {
+              "action": "place",
+              "object": "star",
+              "relation": "next_to",
+              "anchor": "hat"
+            },
+            "response": "You did it!"
+          }
+        }
+      ],
+      "transfer": {
+        "place": "bakery",
+        "setup": "요리사 모자와 리본을 새 위치에 놓는다.",
+        "prompt": "Put the bow on the hat.",
+        "expected": {
+          "action": "place",
+          "object": "bow",
+          "relation": "on",
+          "anchor": "hat"
+        },
+        "alternative": {
+          "action": "place",
+          "object": "bow",
+          "relation": "next_to",
+          "anchor": "hat"
+        },
+        "noHints": true,
+        "check": "요청한 물건과 놓은 위치를 분리해 본다. 목표물은 그대로 두고 서로 다른 두 위치가 모두 가능할 때만 위치를 판정한다.",
+        "contrast": {
+          "prompt": "Put the bow next to the hat.",
+          "expected": {
+            "action": "place",
+            "object": "bow",
+            "relation": "next_to",
+            "anchor": "hat"
+          },
+          "response": "You did it!"
+        },
+        "response": "You did it!"
+      },
+      "difficulty": {
+        "support": "모자 윗부분에 붙이는 시범을 한 번 보인다.",
+        "hint": "The star goes on the hat.",
+        "standard": "시범을 거두고 두 동작이 모두 가능한 상태에서 한 번 요청한다.",
+        "stretch": "다음 차례에는 역할을 바꿔 아이가 지시한다.",
+        "primaryLine": "Where does the star go?"
+      },
+      "followUp": {
+        "adult": "Where does the star go?",
+        "childExample": "On the hat."
+      },
+      "falsePositive": "모자가 여우 머리로 자동 이동한 것을 성공으로 셈",
+      "places": [
+        "wardrobe",
+        "stage"
+      ]
+    },
+    {
+      "id": "W3L3",
+      "week": 3,
+      "session": 3,
+      "room": "숲 의상실",
+      "role": "의상 디자이너",
+      "goal": "독립 문답",
+      "words": [
+        "hat",
+        "bow",
+        "star"
+      ],
+      "prompt": "What would you like?",
+      "core": "Put the star on the hat.",
+      "optionalEcho": "Can I have a hat, please?",
+      "review": "배 주문",
+      "kind": "dialogue",
+      "intent": "request_clothes",
+      "aim": "필요한 물건을 부탁하고 색을 고른다",
+      "observe": "물건 선택 후 별도로 색 선택하기",
+      "mode": "choice",
+      "plays": [
+        {
+          "id": "W3L3-1",
+          "place": "wardrobe",
+          "title": "여우의 옷장",
+          "setup": "모자와 리본을 먼저 고르고 그 물건의 두 색을 펼친다. 빨강과 파랑을 모두 준비한다.",
+          "prompt": "What would you like?",
+          "responses": [
+            {
+              "key": "hat",
+              "short": "A hat, please.",
+              "full": "Can I have a hat, please?",
+              "response": "Let's find a hat."
+            },
+            {
+              "key": "bow",
+              "short": "A bow, please.",
+              "full": "Can I have a bow, please?",
+              "response": "Let's find a bow."
+            }
+          ],
+          "hint": "Would you like a hat or a bow?",
+          "followUp": {
+            "adult": "Which one?",
+            "childExample": "The blue one, please.",
+            "adultReply": "Here's the blue one."
+          },
+          "colorResponses": {
+            "blue": "Here's the blue one.",
+            "red": "Here's the red one."
+          }
+        },
+        {
+          "id": "W3L3-2",
+          "place": "stage",
+          "title": "무대 소품 대여",
+          "setup": "의상 담당자에게 소품을 부탁한 뒤 그 물건의 색을 고른다. 빨강과 파랑을 모두 준비한다.",
+          "prompt": "What would you like?",
+          "responses": [
+            {
+              "key": "bow",
+              "short": "A bow, please.",
+              "full": "I'd like a bow, please.",
+              "response": "Let's pick a bow."
+            },
+            {
+              "key": "hat",
+              "short": "A hat, please.",
+              "full": "I'd like a hat, please.",
+              "response": "Let's pick a hat."
+            }
+          ],
+          "hint": "A bow or a hat?",
+          "followUp": {
+            "adult": "Which one?",
+            "childExample": "The red one, please.",
+            "adultReply": "Here's the red one."
+          },
+          "colorResponses": {
+            "blue": "Here's the blue one.",
+            "red": "Here's the red one."
+          }
+        }
+      ],
+      "transfer": {
+        "place": "bakery",
+        "setup": "빵집 직원 역할로 모자나 리본을 요청한다. 물건을 고른 후에만 색을 펼친다.",
+        "prompt": "What would you like?",
+        "noHints": true,
+        "responses": [
+          {
+            "key": "hat",
+            "example": "A hat, please.",
+            "response": "Here's your hat."
+          },
+          {
+            "key": "bow",
+            "example": "Can I have a bow, please?",
+            "response": "Here's your bow."
+          }
+        ],
+        "check": "요청을 먼저 관찰한다. 두 번째 색 선택은 별도 결과로 둔다."
+      },
+      "difficulty": {
+        "support": "고를 수 있는 두 가지를 보여 준다. 필요하면 현재 장면의 hint를 한 번만 쓴다.",
+        "standard": "먼저 질문만 하고 기다린다. 가리키거나 한 단어로 답해도 그 뜻을 존중한다.",
+        "stretch": "같은 물건의 두 색 중 하나를 더 고른다.",
+        "primaryLine": "Which one?"
+      },
+      "falsePositive": "파랑을 골랐다고 모자와 리본을 구별하거나 부탁했다고 셈",
+      "places": [
+        "wardrobe",
+        "stage"
+      ]
+    },
+    {
+      "id": "W4L1",
+      "week": 4,
+      "session": 1,
+      "room": "거울방 · 메이크업",
+      "role": "분장가",
+      "goal": "듣기",
+      "words": [
+        "cheek",
+        "star",
+        "brush"
+      ],
+      "prompt": "Point to your cheek.",
+      "core": "Put the star on the cheek.",
+      "optionalEcho": "Yes, please.",
+      "review": "모자 위 별",
+      "kind": "listen",
+      "aim": "자기 볼과 코 구별",
+      "plays": [
+        {
+          "id": "W4L1-1",
+          "place": "mirror",
+          "title": "거울 따라 하기",
+          "setup": "자기 볼 한쪽을 가리키거나 자기 분신 그림의 볼을 탭한다. 실제 동작은 동반자만 확인한다.",
+          "prompt": "Point to your cheek.",
+          "choices": [
+            "cheek",
+            "nose"
+          ],
+          "action": "point",
+          "expected": "cheek",
+          "response": "That's your cheek!",
+          "contrast": {
+            "prompt": "Point to your nose.",
+            "expected": "nose",
+            "response": "You did it!"
+          }
+        },
+        {
+          "id": "W4L1-2",
+          "place": "art",
+          "title": "내 얼굴 그림",
+          "setup": "자기 초상화에서 볼 또는 코를 가리키면 그 부분이 살짝 움직인다.",
+          "prompt": "Point to your cheek.",
+          "choices": [
+            "cheek",
+            "nose"
+          ],
+          "action": "point",
+          "expected": "cheek",
+          "response": "There's your cheek!",
+          "contrast": {
+            "prompt": "Point to your nose.",
+            "expected": "nose",
+            "response": "You did it!"
+          }
+        }
+      ],
+      "transfer": {
+        "place": "stage",
+        "setup": "무대 거울 앞에서 스스로 가리킨다. 혼자 할 때는 다른 얼굴 그림에서 고른다.",
+        "prompt": "Point to your cheek.",
+        "choices": [
+          "cheek",
+          "nose"
+        ],
+        "expected": "cheek",
+        "noHints": true,
+        "check": "양 볼 중 한 곳을 가리키면 인정한다. 실제 몸짓은 동반자가 확인한 경우만 기록한다.",
+        "action": "point",
+        "contrast": {
+          "prompt": "Point to your nose.",
+          "expected": "nose",
+          "response": "You did it!"
+        },
+        "response": "That's your cheek!"
+      },
+      "difficulty": {
+        "support": "동반자가 자기 볼을 가리킨다. 카메라는 쓰지 않는다.",
+        "hint": "This is my cheek. Where's yours?",
+        "standard": "두 대상을 같은 크기와 밝기로 제시한다. 먼저 소리나 움직임을 주지 않는다.",
+        "stretch": "서로 위치를 바꾼 다음 다른 대상을 요청한다.",
+        "primaryLine": "Point to your nose."
+      },
+      "answerExample": "My cheek.",
+      "falsePositive": "거울 속 시범을 그대로 따라 하거나 화면 아무 곳을 누름",
+      "places": [
+        "mirror",
+        "art"
+      ]
+    },
+    {
+      "id": "W4L2",
+      "week": 4,
+      "session": 2,
+      "room": "거울방 · 메이크업",
+      "role": "분장가",
+      "goal": "지시와 덩어리",
+      "words": [
+        "cheek",
+        "star",
+        "brush"
+      ],
+      "prompt": "Put the star on the cheek.",
+      "core": "Put the star on the cheek.",
+      "optionalEcho": "Yes, please.",
+      "review": "모자 위 별",
+      "kind": "place",
+      "aim": "허락 뒤 볼에 별 붙이기",
+      "plays": [
+        {
+          "id": "W4L2-1",
+          "place": "mirror",
+          "title": "인형 분장",
+          "setup": "분장에 동의한 인형의 양 볼 중 한 곳에 별을 붙인다.",
+          "prompt": "Put the star on the cheek.",
+          "expected": {
+            "action": "place",
+            "object": "star",
+            "relation": "on",
+            "anchor": "cheek"
+          },
+          "alternative": {
+            "action": "place",
+            "object": "star",
+            "relation": "on",
+            "anchor": "nose"
+          },
+          "response": "A star on the cheek!",
+          "contrast": {
+            "prompt": "Put the star on the nose.",
+            "expected": {
+              "action": "place",
+              "object": "star",
+              "relation": "on",
+              "anchor": "nose"
+            },
+            "response": "You did it!"
+          }
+        },
+        {
+          "id": "W4L2-2",
+          "place": "art",
+          "title": "종이 얼굴",
+          "setup": "종이 인형 그림의 볼에 별 스티커를 붙인다.",
+          "prompt": "Put the star on the cheek.",
+          "expected": {
+            "action": "place",
+            "object": "star",
+            "relation": "on",
+            "anchor": "cheek"
+          },
+          "alternative": {
+            "action": "place",
+            "object": "star",
+            "relation": "on",
+            "anchor": "nose"
+          },
+          "response": "The doll has a star on its cheek!",
+          "contrast": {
+            "prompt": "Put the star on the nose.",
+            "expected": {
+              "action": "place",
+              "object": "star",
+              "relation": "on",
+              "anchor": "nose"
+            },
+            "response": "You did it!"
+          }
+        }
+      ],
+      "transfer": {
+        "place": "stage",
+        "setup": "새 종이 가면의 코와 양 볼이 보이게 한다.",
+        "prompt": "Put the star on the cheek.",
+        "expected": {
+          "action": "place",
+          "object": "star",
+          "relation": "on",
+          "anchor": "cheek"
+        },
+        "alternative": {
+          "action": "place",
+          "object": "star",
+          "relation": "on",
+          "anchor": "nose"
+        },
+        "noHints": true,
+        "check": "인형 또는 가면의 볼과 코 구별만 본다. 양쪽 볼 모두 인정한다. 거절하면 멈춘다.",
+        "contrast": {
+          "prompt": "Put the star on the nose.",
+          "expected": {
+            "action": "place",
+            "object": "star",
+            "relation": "on",
+            "anchor": "nose"
+          },
+          "response": "You did it!"
+        },
+        "response": "You did it!"
+      },
+      "difficulty": {
+        "support": "인형 코 옆의 볼을 한 번 보여 준다.",
+        "hint": "Here's the cheek.",
+        "standard": "시범을 거두고 두 동작이 모두 가능한 상태에서 한 번 요청한다.",
+        "stretch": "다음 차례에는 역할을 바꿔 아이가 지시한다.",
+        "primaryLine": "Where did you put the star?"
+      },
+      "followUp": {
+        "adult": "Where did you put the star?",
+        "childExample": "On the cheek."
+      },
+      "falsePositive": "코나 얼굴 어디든 맞게 처리하거나 거절을 오답 처리함",
+      "places": [
+        "mirror",
+        "art"
+      ]
+    },
+    {
+      "id": "W4L3",
+      "week": 4,
+      "session": 3,
+      "room": "거울방 · 메이크업",
+      "role": "분장가",
+      "goal": "독립 문답",
+      "words": [
+        "cheek",
+        "star",
+        "brush"
+      ],
+      "prompt": "May I paint a star?",
+      "core": "Put the star on the cheek.",
+      "optionalEcho": "Yes, please.",
+      "review": "모자 위 별",
+      "kind": "dialogue",
+      "intent": "consent",
+      "aim": "허락하거나 거절하고 중간에도 멈춘다",
+      "observe": "예와 아니요 모두 받아들이기",
+      "mode": "consent",
+      "plays": [
+        {
+          "id": "W4L3-1",
+          "place": "mirror",
+          "title": "별 분장",
+          "setup": "분장가가 아이의 화면 속 분신에게 묻는다. 허락 뒤 위치도 고르기 전에는 그리지 않는다.",
+          "prompt": "May I paint a star?",
+          "responses": [
+            {
+              "key": "yes",
+              "short": "Yes, please.",
+              "full": "Yes, you may.",
+              "response": "Okay!"
+            },
+            {
+              "key": "no",
+              "short": "No, thank you.",
+              "full": "No, thanks.",
+              "response": "Okay. I won't paint it."
+            }
+          ],
+          "hint": "You can say yes or no.",
+          "followUp": {
+            "adult": "Where would you like it?",
+            "childExample": "On my cheek.",
+            "adultReply": "A star on your cheek!",
+            "onlyAfter": "yes"
+          },
+          "stop": {
+            "keys": [
+              "no",
+              "stop",
+              "withdraw"
+            ],
+            "response": "Okay, I'll stop.",
+            "action": "stop",
+            "allowSkip": true
+          },
+          "noAnswer": "wait_without_painting"
+        },
+        {
+          "id": "W4L3-2",
+          "place": "art",
+          "title": "종이 가면",
+          "setup": "종이 가면을 꾸밀지 직접 정한다. 거절하면 빈 가면 그대로 돌려준다.",
+          "prompt": "May I paint a star on your mask?",
+          "responses": [
+            {
+              "key": "yes",
+              "short": "Yes, please.",
+              "full": "Yes, you may.",
+              "response": "Okay!"
+            },
+            {
+              "key": "no",
+              "short": "No, thanks.",
+              "full": "No, thank you.",
+              "response": "Okay. Here's your mask."
+            }
+          ],
+          "hint": "It's up to you.",
+          "followUp": {
+            "adult": "Where should I paint it?",
+            "childExample": "On the cheek.",
+            "adultReply": "On the cheek it is.",
+            "onlyAfter": "yes"
+          },
+          "stop": {
+            "keys": [
+              "no",
+              "stop",
+              "withdraw"
+            ],
+            "response": "Okay, I'll stop.",
+            "action": "stop",
+            "allowSkip": true
+          },
+          "noAnswer": "wait_without_painting"
+        }
+      ],
+      "transfer": {
+        "place": "stage",
+        "setup": "새 배우가 아이의 모자에 별을 그려도 될지 아이에게 묻는다.",
+        "prompt": "May I paint a star on your hat?",
+        "noHints": true,
+        "responses": [
+          {
+            "key": "yes",
+            "example": "Yes, please.",
+            "response": "Where should I paint it?"
+          },
+          {
+            "key": "no",
+            "example": "No, thank you.",
+            "response": "Okay. I won't paint it."
+          },
+          {
+            "key": "stop",
+            "example": "Stop, please.",
+            "response": "Okay, I'll stop."
+          }
+        ],
+        "check": "명시적 동의만 진행한다. 거절이나 철회는 즉시 멈추고 인정한다. 무응답은 보류한다.",
+        "stopOn": [
+          "no",
+          "stop",
+          "withdraw"
+        ],
+        "noAnswer": "wait_without_painting"
+      },
+      "difficulty": {
+        "support": "고를 수 있는 두 가지를 보여 준다. 필요하면 현재 장면의 hint를 한 번만 쓴다.",
+        "standard": "먼저 질문만 하고 기다린다. 가리키거나 한 단어로 답해도 그 뜻을 존중한다.",
+        "stretch": "허락한 경우에만 그릴 위치를 새로 묻는다.",
+        "primaryLine": "Where would you like it?",
+        "onlyAfter": "yes"
+      },
+      "falsePositive": "침묵을 동의로 처리하거나 거절하면 보상이나 다음 놀이를 막음",
+      "places": [
+        "mirror",
+        "art"
+      ]
+    },
+    {
+      "id": "W5L1",
+      "week": 5,
+      "session": 1,
+      "room": "동물 손님 · 숨은그림",
+      "role": "숨기는 친구",
+      "goal": "듣기",
+      "words": [
+        "bear",
+        "fox",
+        "box"
+      ],
+      "prompt": "Find the bear.",
+      "core": "Hide the bear behind the box.",
+      "optionalEcho": "Behind the box.",
+      "review": "볼 위 별",
+      "kind": "listen",
+      "aim": "곰과 여우 구별",
+      "plays": [
+        {
+          "id": "W5L1-1",
+          "place": "hideout",
+          "title": "숲속 손님",
+          "setup": "곰과 여우가 모두 보이는 곳에서 불러낼 친구를 고른다.",
+          "prompt": "Find the bear.",
+          "choices": [
+            "bear",
+            "fox"
+          ],
+          "action": "select",
+          "expected": "bear",
+          "response": "You found the bear!",
+          "contrast": {
+            "prompt": "Find the fox.",
+            "expected": "fox",
+            "response": "You did it!"
+          }
+        },
+        {
+          "id": "W5L1-2",
+          "place": "stage",
+          "title": "커튼콜",
+          "setup": "인사할 곰 인형과 여우 인형 중 한 명을 찾는다.",
+          "prompt": "Find the bear.",
+          "choices": [
+            "bear",
+            "fox"
+          ],
+          "action": "select",
+          "expected": "bear",
+          "response": "Here comes the bear!",
+          "contrast": {
+            "prompt": "Find the fox.",
+            "expected": "fox",
+            "response": "You did it!"
+          }
+        }
+      ],
+      "transfer": {
+        "place": "bakery",
+        "setup": "새 옷을 입은 두 손님이 반대쪽 자리에 앉아 있다.",
+        "prompt": "Find the bear.",
+        "choices": [
+          "bear",
+          "fox"
+        ],
+        "expected": "bear",
+        "noHints": true,
+        "check": "첫 지목이 요청한 대상과 일치하는지 본다. 다음에 다른 대상도 구별하는지 따로 본다.",
+        "action": "select",
+        "contrast": {
+          "prompt": "Find the fox.",
+          "expected": "fox",
+          "response": "You did it!"
+        },
+        "response": "You found it!"
+      },
+      "difficulty": {
+        "support": "두 동물의 생김새를 짚어 준다.",
+        "hint": "The bear has round ears.",
+        "standard": "두 대상을 같은 크기와 밝기로 제시한다. 먼저 소리나 움직임을 주지 않는다.",
+        "stretch": "서로 위치를 바꾼 다음 다른 대상을 요청한다.",
+        "primaryLine": "Find the fox."
+      },
+      "answerExample": "A bear!",
+      "falsePositive": "먼저 움직인 동물만 고름",
+      "places": [
+        "hideout",
+        "stage"
+      ]
+    },
+    {
+      "id": "W5L2",
+      "week": 5,
+      "session": 2,
+      "room": "동물 손님 · 숨은그림",
+      "role": "숨기는 친구",
+      "goal": "지시와 덩어리",
+      "words": [
+        "bear",
+        "fox",
+        "box"
+      ],
+      "prompt": "Hide the bear behind the box.",
+      "core": "Hide the bear behind the box.",
+      "optionalEcho": "Behind the box.",
+      "review": "볼 위 별",
+      "kind": "place",
+      "aim": "상자 뒤에 곰 숨기기",
+      "plays": [
+        {
+          "id": "W5L2-1",
+          "place": "hideout",
+          "title": "곰 숨기기",
+          "setup": "곰을 상자 뒤에 두면 귀 끝만 보인다. 앞에도 놓을 수 있다.",
+          "prompt": "Hide the bear behind the box.",
+          "expected": {
+            "action": "place",
+            "object": "bear",
+            "relation": "behind",
+            "anchor": "box"
+          },
+          "alternative": {
+            "action": "place",
+            "object": "bear",
+            "relation": "in_front_of",
+            "anchor": "box"
+          },
+          "response": "The bear is behind the box!",
+          "contrast": {
+            "prompt": "Put the bear in front of the box.",
+            "expected": {
+              "action": "place",
+              "object": "bear",
+              "relation": "in_front_of",
+              "anchor": "box"
+            },
+            "response": "You did it!"
+          }
+        },
+        {
+          "id": "W5L2-2",
+          "place": "story",
+          "title": "책 속 비밀",
+          "setup": "팝업 책에서 상자 뒤에 곰을 숨긴다.",
+          "prompt": "Hide the bear behind the box.",
+          "expected": {
+            "action": "place",
+            "object": "bear",
+            "relation": "behind",
+            "anchor": "box"
+          },
+          "alternative": {
+            "action": "place",
+            "object": "bear",
+            "relation": "in_front_of",
+            "anchor": "box"
+          },
+          "response": "The bear is hiding behind the box!",
+          "contrast": {
+            "prompt": "Put the bear in front of the box.",
+            "expected": {
+              "action": "place",
+              "object": "bear",
+              "relation": "in_front_of",
+              "anchor": "box"
+            },
+            "response": "You did it!"
+          }
+        }
+      ],
+      "transfer": {
+        "place": "stage",
+        "setup": "다른 색 상자와 여우 인형을 쓴다. 뒤에 숨는 맥락 없이 같은 동사로 앞과 뒤를 각각 다른 기회에 묻는다.",
+        "prompt": "Put the fox behind the box.",
+        "expected": {
+          "action": "place",
+          "object": "fox",
+          "relation": "behind",
+          "anchor": "box"
+        },
+        "alternative": {
+          "action": "place",
+          "object": "fox",
+          "relation": "in_front_of",
+          "anchor": "box"
+        },
+        "noHints": true,
+        "check": "요청한 물건과 놓은 위치를 분리해 본다. 목표물은 그대로 두고 서로 다른 두 위치가 모두 가능할 때만 위치를 판정한다.",
+        "contrast": {
+          "prompt": "Put the fox in front of the box.",
+          "expected": {
+            "action": "place",
+            "object": "fox",
+            "relation": "in_front_of",
+            "anchor": "box"
+          },
+          "response": "You did it!"
+        },
+        "response": "You did it!"
+      },
+      "difficulty": {
+        "support": "곰을 상자 앞에서 뒤로 옮겨 보인다.",
+        "hint": "Look. Now the bear is behind the box.",
+        "standard": "시범을 거두고 두 동작이 모두 가능한 상태에서 한 번 요청한다.",
+        "stretch": "다음 차례에는 역할을 바꿔 아이가 지시한다.",
+        "primaryLine": "Where's the bear?"
+      },
+      "followUp": {
+        "adult": "Where's the bear?",
+        "childExample": "Behind the box."
+      },
+      "falsePositive": "상자 안에 넣거나 상자에 닿기만 해도 뒤로 인식함",
+      "places": [
+        "hideout",
+        "story"
+      ]
+    },
+    {
+      "id": "W5L3",
+      "week": 5,
+      "session": 3,
+      "room": "동물 손님 · 숨은그림",
+      "role": "숨기는 친구",
+      "goal": "독립 문답",
+      "words": [
+        "bear",
+        "fox",
+        "box"
+      ],
+      "prompt": "Where is the bear?",
+      "core": "Hide the bear behind the box.",
+      "optionalEcho": "Behind the box.",
+      "review": "볼 위 별",
+      "kind": "dialogue",
+      "intent": "report_place",
+      "aim": "보이는 동물의 실제 위치를 알려 준다",
+      "observe": "상자 뒤와 앞을 구분해 답하기",
+      "mode": "match_scene",
+      "plays": [
+        {
+          "id": "W5L3-1",
+          "place": "hideout",
+          "title": "귀가 보이는 곰",
+          "setup": "곰이 상자 앞 또는 뒤에 자리 잡는다. 뒤에서도 귀는 보인다.",
+          "prompt": "Where is the bear?",
+          "responses": [
+            {
+              "key": "behind",
+              "short": "Behind the box.",
+              "full": "It's behind the box.",
+              "response": "Yes, the bear is behind the box!"
+            },
+            {
+              "key": "in_front_of",
+              "short": "In front of the box.",
+              "full": "It's in front of the box.",
+              "response": "Yes, the bear is in front of the box!"
+            }
+          ],
+          "hint": "Is it behind the box or in front of it?",
+          "followUp": {
+            "adult": "Where's the box?",
+            "childExample": "Right here!",
+            "adultReply": "There it is!"
+          },
+          "onMismatch": "Let's look again.",
+          "requireSceneKey": true
+        },
+        {
+          "id": "W5L3-2",
+          "place": "story",
+          "title": "탐정 그림책",
+          "setup": "페이지를 넘길 때마다 곰과 상자의 앞뒤를 바꾼다.",
+          "prompt": "Where's the bear?",
+          "responses": [
+            {
+              "key": "in_front_of",
+              "short": "In front of the box.",
+              "full": "The bear is in front of the box.",
+              "response": "There it is, in front of the box."
+            },
+            {
+              "key": "behind",
+              "short": "Behind the box.",
+              "full": "The bear is behind the box.",
+              "response": "There it is, behind the box."
+            }
+          ],
+          "hint": "Is it in front of the box or behind it?",
+          "followUp": {
+            "adult": "Who's hiding next?",
+            "childExample": "The fox!",
+            "adultReply": "Let's find the fox!"
+          },
+          "onMismatch": "Let's look again.",
+          "requireSceneKey": true
+        }
+      ],
+      "transfer": {
+        "place": "stage",
+        "setup": "다른 상자 앞 또는 뒤에 여우를 배치하고 실제 위치를 기록한다.",
+        "prompt": "Where is the fox?",
+        "noHints": true,
+        "responses": [
+          {
+            "key": "behind",
+            "example": "Behind the box.",
+            "response": "Yes, the fox is behind the box!"
+          },
+          {
+            "key": "in_front_of",
+            "example": "In front of the box.",
+            "response": "Yes, the fox is in front of the box!"
+          }
+        ],
+        "check": "그림 상태와 일치해야 한다. 동물만 가리킨 결과는 위치어 발화와 구별한다."
+      },
+      "difficulty": {
+        "support": "고를 수 있는 두 가지를 보여 준다. 필요하면 현재 장면의 hint를 한 번만 쓴다.",
+        "standard": "먼저 질문만 하고 기다린다. 가리키거나 한 단어로 답해도 그 뜻을 존중한다.",
+        "stretch": "다른 동물을 숨기고 아이가 찾는 역할과 묻는 역할을 바꾼다.",
+        "primaryLine": "Where's the box?"
+      },
+      "falsePositive": "곰의 위치를 바꾸지 않아 Behind the box만 반복하면 통과함",
+      "places": [
+        "hideout",
+        "story"
+      ]
+    },
+    {
+      "id": "W6L1",
+      "week": 6,
+      "session": 1,
+      "room": "그림책 · 결말 예측",
+      "role": "이야기 작가",
+      "goal": "듣기",
+      "words": [
+        "basket",
+        "bun",
+        "pear"
+      ],
+      "prompt": "Show me the basket.",
+      "core": "Put the bun in the basket.",
+      "optionalEcho": "I think it’s a pear.",
+      "review": "상자 뒤 곰",
+      "kind": "listen",
+      "aim": "바구니와 상자 구별",
+      "plays": [
+        {
+          "id": "W6L1-1",
+          "place": "story",
+          "title": "그림책 소풍",
+          "setup": "책 속에서 소풍 가방으로 쓸 바구니를 가리킨다.",
+          "prompt": "Show me the basket.",
+          "choices": [
+            "basket",
+            "box"
+          ],
+          "action": "select",
+          "expected": "basket",
+          "response": "That's the basket. Let's pack it!",
+          "contrast": {
+            "prompt": "Show me the box.",
+            "expected": "box",
+            "response": "You did it!"
+          }
+        },
+        {
+          "id": "W6L1-2",
+          "place": "bakery",
+          "title": "배달 준비",
+          "setup": "빈 상자와 빈 바구니를 진열대에서 찾아 내민다.",
+          "prompt": "Show me the basket.",
+          "choices": [
+            "basket",
+            "box"
+          ],
+          "action": "select",
+          "expected": "basket",
+          "response": "Here's the basket for the buns!",
+          "contrast": {
+            "prompt": "Show me the box.",
+            "expected": "box",
+            "response": "You did it!"
+          }
+        }
+      ],
+      "transfer": {
+        "place": "art",
+        "setup": "미술 재료가 든 다른 모양의 바구니와 상자를 나란히 둔다.",
+        "prompt": "Show me the basket.",
+        "choices": [
+          "basket",
+          "box"
+        ],
+        "expected": "basket",
+        "noHints": true,
+        "check": "첫 지목이 요청한 대상과 일치하는지 본다. 다음에 다른 대상도 구별하는지 따로 본다.",
+        "action": "select",
+        "contrast": {
+          "prompt": "Show me the box.",
+          "expected": "box",
+          "response": "You did it!"
+        },
+        "response": "You found it!"
+      },
+      "difficulty": {
+        "support": "두 물건을 함께 보여 주며 이름을 들려준다.",
+        "hint": "This is a basket. That's a box.",
+        "standard": "두 대상을 같은 크기와 밝기로 제시한다. 먼저 소리나 움직임을 주지 않는다.",
+        "stretch": "서로 위치를 바꾼 다음 다른 대상을 요청한다.",
+        "primaryLine": "Show me the box."
+      },
+      "answerExample": "A basket!",
+      "falsePositive": "빵이 든 물건만 고름",
+      "places": [
+        "story",
+        "bakery"
+      ]
+    },
+    {
+      "id": "W6L2",
+      "week": 6,
+      "session": 2,
+      "room": "그림책 · 결말 예측",
+      "role": "이야기 작가",
+      "goal": "지시와 덩어리",
+      "words": [
+        "basket",
+        "bun",
+        "pear"
+      ],
+      "prompt": "Put the bun in the basket.",
+      "core": "Put the bun in the basket.",
+      "optionalEcho": "I think it’s a pear.",
+      "review": "상자 뒤 곰",
+      "kind": "place",
+      "aim": "바구니 안에 빵 넣기",
+      "plays": [
+        {
+          "id": "W6L2-1",
+          "place": "story",
+          "title": "책 속 바구니",
+          "setup": "빵을 바구니 안에 담으면 다음 장에서 같은 빵을 꺼낸다.",
+          "prompt": "Put the bun in the basket.",
+          "expected": {
+            "action": "place",
+            "object": "bun",
+            "relation": "in",
+            "anchor": "basket"
+          },
+          "alternative": {
+            "action": "place",
+            "object": "bun",
+            "relation": "next_to",
+            "anchor": "basket"
+          },
+          "response": "The bun is in the basket!",
+          "contrast": {
+            "prompt": "Put the bun next to the basket.",
+            "expected": {
+              "action": "place",
+              "object": "bun",
+              "relation": "next_to",
+              "anchor": "basket"
+            },
+            "response": "You did it!"
+          }
+        },
+        {
+          "id": "W6L2-2",
+          "place": "bakery",
+          "title": "빵 배달",
+          "setup": "주문한 빵을 열린 배달 바구니 안에 넣는다.",
+          "prompt": "Put the bun in the basket.",
+          "expected": {
+            "action": "place",
+            "object": "bun",
+            "relation": "in",
+            "anchor": "basket"
+          },
+          "alternative": {
+            "action": "place",
+            "object": "bun",
+            "relation": "next_to",
+            "anchor": "basket"
+          },
+          "response": "All packed! Let's go.",
+          "contrast": {
+            "prompt": "Put the bun next to the basket.",
+            "expected": {
+              "action": "place",
+              "object": "bun",
+              "relation": "next_to",
+              "anchor": "basket"
+            },
+            "response": "You did it!"
+          }
+        }
+      ],
+      "transfer": {
+        "place": "hideout",
+        "setup": "숲에서 배와 다른 바구니를 사용한다.",
+        "prompt": "Put the pear in the basket.",
+        "expected": {
+          "action": "place",
+          "object": "pear",
+          "relation": "in",
+          "anchor": "basket"
+        },
+        "alternative": {
+          "action": "place",
+          "object": "pear",
+          "relation": "next_to",
+          "anchor": "basket"
+        },
+        "noHints": true,
+        "check": "요청한 물건과 놓은 위치를 분리해 본다. 목표물은 그대로 두고 서로 다른 두 위치가 모두 가능할 때만 위치를 판정한다.",
+        "contrast": {
+          "prompt": "Put the pear next to the basket.",
+          "expected": {
+            "action": "place",
+            "object": "pear",
+            "relation": "next_to",
+            "anchor": "basket"
+          },
+          "response": "You did it!"
+        },
+        "response": "You did it!"
+      },
+      "difficulty": {
+        "support": "바구니 입구 안으로 빵을 넣는 시범을 보인다.",
+        "hint": "In it goes!",
+        "standard": "시범을 거두고 두 동작이 모두 가능한 상태에서 한 번 요청한다.",
+        "stretch": "다음 차례에는 역할을 바꿔 아이가 지시한다.",
+        "primaryLine": "Where's the bun?"
+      },
+      "followUp": {
+        "adult": "Where's the bun?",
+        "childExample": "In the basket."
+      },
+      "falsePositive": "손잡이 위나 바구니 바깥 테두리를 안으로 셈",
+      "places": [
+        "story",
+        "bakery"
+      ]
+    },
+    {
+      "id": "W6L3",
+      "week": 6,
+      "session": 3,
+      "room": "그림책 · 결말 예측",
+      "role": "이야기 작가",
+      "goal": "독립 문답",
+      "words": [
+        "basket",
+        "bun",
+        "pear"
+      ],
+      "prompt": "What’s in the basket?",
+      "core": "Put the bun in the basket.",
+      "optionalEcho": "I think it’s a pear.",
+      "review": "상자 뒤 곰",
+      "kind": "dialogue",
+      "intent": "predict",
+      "aim": "가려진 물건을 추측하고 함께 확인한다",
+      "observe": "추측을 표현하면 실제 내용과 달라도 인정하기",
+      "mode": "prediction",
+      "plays": [
+        {
+          "id": "W6L3-1",
+          "place": "story",
+          "title": "바구니의 비밀",
+          "setup": "빵 또는 배가 든 바구니를 닫아 둔다. 대답 뒤 열지 따로 묻는다.",
+          "prompt": "What’s in the basket?",
+          "responses": [
+            {
+              "key": "pear",
+              "short": "A pear!",
+              "full": "I think it's a pear.",
+              "response": "A pear? Let's see."
+            },
+            {
+              "key": "bun",
+              "short": "A bun!",
+              "full": "I think it's a bun.",
+              "response": "A bun? Let's see."
+            }
+          ],
+          "hint": "Do you think it's a pear or a bun?",
+          "followUp": {
+            "adult": "Shall we look?",
+            "childExample": "Yes, please!",
+            "adultReply": "Let's open it!"
+          },
+          "reveal": {
+            "yes": {
+              "pear": "Look! It's a pear!",
+              "bun": "Look! It's a bun!"
+            },
+            "no": "Okay, we'll wait.",
+            "unknown": "wait_closed"
+          }
+        },
+        {
+          "id": "W6L3-2",
+          "place": "hideout",
+          "title": "소풍 수수께끼",
+          "setup": "덮개가 있는 바구니를 돌려 보며 안에 든 것을 상상한다.",
+          "prompt": "What's in the basket?",
+          "responses": [
+            {
+              "key": "bun",
+              "short": "A bun.",
+              "full": "Maybe it's a bun.",
+              "response": "Maybe a bun!"
+            },
+            {
+              "key": "pear",
+              "short": "A pear.",
+              "full": "Maybe it's a pear.",
+              "response": "Maybe a pear!"
+            }
+          ],
+          "hint": "What do you think? A bun or a pear?",
+          "followUp": {
+            "adult": "Shall we peek?",
+            "childExample": "Not yet.",
+            "adultReply": "Okay, we can wait."
+          },
+          "reveal": {
+            "yes": {
+              "pear": "Look! It's a pear!",
+              "bun": "Look! It's a bun!"
+            },
+            "no": "Okay, we'll wait.",
+            "unknown": "wait_closed"
+          }
+        }
+      ],
+      "transfer": {
+        "place": "bakery",
+        "setup": "손님이 덮인 상자를 내민다. 답을 듣기 전에는 내용물을 보이지 않는다.",
+        "prompt": "What's in the box?",
+        "noHints": true,
+        "responses": [
+          {
+            "key": "bun",
+            "example": "I think it's a bun.",
+            "response": "A bun? Shall we look?"
+          },
+          {
+            "key": "pear",
+            "example": "Maybe it's a pear.",
+            "response": "A pear? Shall we look?"
+          }
+        ],
+        "check": "뚜껑을 열기 전의 예측을 기록한다. 공개한 답을 따라 말하면 모방으로 둔다."
+      },
+      "difficulty": {
+        "support": "고를 수 있는 두 가지를 보여 준다. 필요하면 현재 장면의 hint를 한 번만 쓴다.",
+        "standard": "먼저 질문만 하고 기다린다. 가리키거나 한 단어로 답해도 그 뜻을 존중한다.",
+        "stretch": "물건을 보기 전의 추측과 열어 본 뒤의 대답을 나눈다.",
+        "primaryLine": "Shall we look?"
+      },
+      "falsePositive": "우연히 맞힌 탭만 인정하거나 다른 예측을 문법 오류로 처리함",
+      "places": [
+        "story",
+        "hideout"
+      ]
+    },
+    {
+      "id": "W7L1",
+      "week": 7,
+      "session": 1,
+      "room": "무도회 · 패션쇼",
+      "role": "무대 감독",
+      "goal": "듣기",
+      "words": [
+        "drum",
+        "fox",
+        "bear"
+      ],
+      "prompt": "Touch the drum.",
+      "core": "Stop the music.",
+      "optionalEcho": "The fox goes first.",
+      "review": "바구니 속 빵",
+      "kind": "listen",
+      "aim": "북과 종 구별",
+      "plays": [
+        {
+          "id": "W7L1-1",
+          "place": "stage",
+          "title": "공연 시작",
+          "setup": "소리가 나기 전 북과 종 중 악기 하나를 누른다.",
+          "prompt": "Touch the drum.",
+          "choices": [
+            "drum",
+            "bell"
+          ],
+          "action": "touch",
+          "expected": "drum",
+          "response": "Boom! That's the drum!",
+          "contrast": {
+            "prompt": "Touch the bell.",
+            "expected": "bell",
+            "response": "You did it!"
+          }
+        },
+        {
+          "id": "W7L1-2",
+          "place": "story",
+          "title": "소리 그림책",
+          "setup": "그림책에서 누른 악기의 소리가 딱 한 번 난다.",
+          "prompt": "Touch the drum.",
+          "choices": [
+            "drum",
+            "bell"
+          ],
+          "action": "touch",
+          "expected": "drum",
+          "response": "You made the drum go boom!",
+          "contrast": {
+            "prompt": "Touch the bell.",
+            "expected": "bell",
+            "response": "You did it!"
+          }
+        }
+      ],
+      "transfer": {
+        "place": "hideout",
+        "setup": "숲속의 작은 북과 종을 소리 없이 새 위치에 놓는다.",
+        "prompt": "Touch the drum.",
+        "choices": [
+          "drum",
+          "bell"
+        ],
+        "expected": "drum",
+        "noHints": true,
+        "check": "첫 지목이 요청한 대상과 일치하는지 본다. 다음에 다른 대상도 구별하는지 따로 본다.",
+        "action": "touch",
+        "contrast": {
+          "prompt": "Touch the bell.",
+          "expected": "bell",
+          "response": "You did it!"
+        },
+        "response": "You found it!"
+      },
+      "difficulty": {
+        "support": "두드리는 동작을 보여 준다.",
+        "hint": "Listen to the drum. Boom, boom!",
+        "standard": "두 대상을 같은 크기와 밝기로 제시한다. 먼저 소리나 움직임을 주지 않는다.",
+        "stretch": "서로 위치를 바꾼 다음 다른 대상을 요청한다.",
+        "primaryLine": "Touch the bell."
+      },
+      "answerExample": "A drum!",
+      "falsePositive": "먼저 난 북소리 위치를 따라 누름",
+      "places": [
+        "stage",
+        "story"
+      ]
+    },
+    {
+      "id": "W7L2",
+      "week": 7,
+      "session": 2,
+      "room": "무도회 · 패션쇼",
+      "role": "무대 감독",
+      "goal": "지시와 덩어리",
+      "words": [
+        "drum",
+        "fox",
+        "bear"
+      ],
+      "prompt": "Stop the music.",
+      "core": "Stop the music.",
+      "optionalEcho": "The fox goes first.",
+      "review": "바구니 속 빵",
+      "kind": "control",
+      "aim": "음악 멈추기",
+      "plays": [
+        {
+          "id": "W7L2-1",
+          "place": "stage",
+          "title": "얼음 춤",
+          "setup": "음악이 흐르는 동안 멈춤과 계속 두 동작 중 하나를 고른다. 멈추면 배우가 얼어붙는다.",
+          "prompt": "Stop the music.",
+          "expected": {
+            "action": "stop",
+            "object": "music"
+          },
+          "alternative": {
+            "action": "keep_playing",
+            "object": "music"
+          },
+          "response": "The music stopped. Everybody, freeze!",
+          "contrast": {
+            "prompt": "Keep the music playing.",
+            "expected": {
+              "action": "keep_playing",
+              "object": "music"
+            },
+            "response": "You did it!"
+          }
+        },
+        {
+          "id": "W7L2-2",
+          "place": "wardrobe",
+          "title": "패션쇼 지휘",
+          "setup": "옷을 보여 주는 동안 음악을 멈춰 모델이 포즈를 취하게 한다.",
+          "prompt": "Stop the music.",
+          "expected": {
+            "action": "stop",
+            "object": "music"
+          },
+          "alternative": {
+            "action": "keep_playing",
+            "object": "music"
+          },
+          "response": "What a pose!",
+          "contrast": {
+            "prompt": "Keep the music playing.",
+            "expected": {
+              "action": "keep_playing",
+              "object": "music"
+            },
+            "response": "You did it!"
+          }
+        }
+      ],
+      "transfer": {
+        "place": "story",
+        "setup": "새 곡에 맞춰 종이 인형이 행진한다. 신호 시간과 두 버튼 위치를 바꾼다.",
+        "prompt": "Stop the music.",
+        "expected": {
+          "action": "stop",
+          "object": "music"
+        },
+        "alternative": {
+          "action": "keep_playing",
+          "object": "music"
+        },
+        "noHints": true,
+        "check": "기기에서 음악이 실제로 재생되는 상태에서 아이가 멈춤을 선택했는지 본다. 일시정지와 계속을 모두 직접 선택할 수 있게 한다.",
+        "contrast": {
+          "prompt": "Keep the music playing.",
+          "expected": {
+            "action": "keep_playing",
+            "object": "music"
+          },
+          "response": "You did it!"
+        },
+        "response": "You did it!"
+      },
+      "difficulty": {
+        "support": "음악과 함께 멈춤 몸짓을 한 번 보여 준다.",
+        "hint": "Listen. Now stop the music.",
+        "standard": "시범을 거두고 두 동작이 모두 가능한 상태에서 한 번 요청한다.",
+        "stretch": "다음 차례에는 역할을 바꿔 아이가 지시한다.",
+        "primaryLine": "What should I do?"
+      },
+      "followUp": {
+        "adult": "What should I do?",
+        "childExample": "Stop the music."
+      },
+      "falsePositive": "곧 끝나는 음악이 저절로 멈추거나 기기 소리가 꺼져 있음",
+      "places": [
+        "stage",
+        "wardrobe"
+      ]
+    },
+    {
+      "id": "W7L3",
+      "week": 7,
+      "session": 3,
+      "room": "무도회 · 패션쇼",
+      "role": "무대 감독",
+      "goal": "독립 문답",
+      "words": [
+        "drum",
+        "fox",
+        "bear"
+      ],
+      "prompt": "Who goes first?",
+      "core": "Stop the music.",
+      "optionalEcho": "The fox goes first.",
+      "review": "바구니 속 빵",
+      "kind": "dialogue",
+      "intent": "order",
+      "aim": "누가 먼저 나올지 정하고 다음 순서를 말한다",
+      "observe": "첫 배우 선택과 순서 표현 구별하기",
+      "mode": "choice",
+      "plays": [
+        {
+          "id": "W7L3-1",
+          "place": "stage",
+          "title": "첫 무대",
+          "setup": "곰과 여우가 모두 대기한다. 아이가 지명한 배우만 먼저 나간다.",
+          "prompt": "Who goes first?",
+          "responses": [
+            {
+              "key": "fox",
+              "short": "The fox.",
+              "full": "The fox goes first.",
+              "response": "The fox goes first!"
+            },
+            {
+              "key": "bear",
+              "short": "The bear.",
+              "full": "The bear goes first.",
+              "response": "The bear goes first!"
+            }
+          ],
+          "hint": "The fox or the bear?",
+          "followUp": {
+            "adult": "What happens next?",
+            "childExample": "The bear dances.",
+            "adultReply": "Let's watch the bear dance!",
+            "onlyAfter": "fox"
+          },
+          "otherFirst": {
+            "adult": "Who's next?",
+            "childExample": "The fox.",
+            "adultReply": "Here comes the fox!"
+          }
+        },
+        {
+          "id": "W7L3-2",
+          "place": "story",
+          "title": "책 속 행진",
+          "setup": "여우와 곰 중 고른 친구가 책 속 다리를 먼저 건넌다.",
+          "prompt": "Who goes first?",
+          "responses": [
+            {
+              "key": "bear",
+              "short": "The bear.",
+              "full": "The bear goes first.",
+              "response": "Here comes the bear!"
+            },
+            {
+              "key": "fox",
+              "short": "The fox.",
+              "full": "The fox goes first.",
+              "response": "Here comes the fox!"
+            }
+          ],
+          "hint": "The bear or the fox?",
+          "followUp": {
+            "adult": "Who's next?",
+            "childExample": "The fox.",
+            "adultReply": "Here comes the fox!",
+            "onlyAfter": "bear"
+          },
+          "otherFirst": {
+            "adult": "Who's next?",
+            "childExample": "The bear.",
+            "adultReply": "Here comes the bear!"
+          }
+        }
+      ],
+      "transfer": {
+        "place": "wardrobe",
+        "setup": "동물 없이 빨간 옷과 파란 옷의 인형 두 명이 대기한다.",
+        "prompt": "Who goes first?",
+        "noHints": true,
+        "responses": [
+          {
+            "key": "red",
+            "example": "The red doll goes first.",
+            "response": "The red doll goes first!"
+          },
+          {
+            "key": "blue",
+            "example": "The blue one.",
+            "response": "The blue doll goes first!"
+          }
+        ],
+        "check": "먼저 고른 인형을 실제 선두에 둔다. 색이나 인형 이름만 말하면 first 산출은 보류한다."
+      },
+      "difficulty": {
+        "support": "고를 수 있는 두 가지를 보여 준다. 필요하면 현재 장면의 hint를 한 번만 쓴다.",
+        "standard": "먼저 질문만 하고 기다린다. 가리키거나 한 단어로 답해도 그 뜻을 존중한다.",
+        "stretch": "첫 배우와 그 다음 배우의 순서를 아이가 지시한다.",
+        "primaryLine": "What happens next?"
+      },
+      "falsePositive": "자동으로 나온 주인공을 누른 것을 순서 지시로 셈",
+      "places": [
+        "stage",
+        "story"
+      ]
+    },
+    {
+      "id": "W8L1",
+      "week": 8,
+      "session": 1,
+      "room": "전시회 · 가족극",
+      "role": "전시 안내자",
+      "goal": "듣기",
+      "words": [
+        "star",
+        "picture",
+        "wall"
+      ],
+      "prompt": "Find the picture.",
+      "core": "Put the picture on the wall.",
+      "optionalEcho": "I made a star.",
+      "review": "여우 먼저 등장",
+      "kind": "listen",
+      "aim": "그림 한 장과 낱개 별 장식 구별",
+      "plays": [
+        {
+          "id": "W8L1-1",
+          "place": "gallery",
+          "title": "전시 준비",
+          "setup": "벽에 걸 그림과 낱개 별 장식을 구분한다. 그림 안에는 별을 넣지 않는다.",
+          "prompt": "Find the picture.",
+          "choices": [
+            "picture",
+            "star"
+          ],
+          "action": "select",
+          "expected": "picture",
+          "response": "There's the picture. Let's hang it up!",
+          "contrast": {
+            "prompt": "Find the star.",
+            "expected": "star",
+            "response": "You did it!"
+          }
+        },
+        {
+          "id": "W8L1-2",
+          "place": "art",
+          "title": "작품 꾸러미",
+          "setup": "책상 위 풍경 그림과 입체 별 장식 중 전시할 그림을 찾는다.",
+          "prompt": "Find the picture.",
+          "choices": [
+            "picture",
+            "star"
+          ],
+          "action": "select",
+          "expected": "picture",
+          "response": "You found the picture!",
+          "contrast": {
+            "prompt": "Find the star.",
+            "expected": "star",
+            "response": "You did it!"
+          }
+        }
+      ],
+      "transfer": {
+        "place": "bakery",
+        "setup": "작은 가게에 놓인 빵 그림과 낱개 별 장식을 새 위치에서 보여 준다.",
+        "prompt": "Find the picture.",
+        "choices": [
+          "picture",
+          "star"
+        ],
+        "expected": "picture",
+        "noHints": true,
+        "check": "첫 지목이 요청한 대상과 일치하는지 본다. 다음에 다른 대상도 구별하는지 따로 본다.",
+        "action": "select",
+        "contrast": {
+          "prompt": "Find the star.",
+          "expected": "star",
+          "response": "You did it!"
+        },
+        "response": "You found it!"
+      },
+      "difficulty": {
+        "support": "종이 그림과 손에 잡는 장식을 하나씩 보여 준다.",
+        "hint": "Here's a picture. Here's a star.",
+        "standard": "두 대상을 같은 크기와 밝기로 제시한다. 먼저 소리나 움직임을 주지 않는다.",
+        "stretch": "서로 위치를 바꾼 다음 다른 대상을 요청한다.",
+        "primaryLine": "Find the star."
+      },
+      "answerExample": "A picture.",
+      "falsePositive": "그림 대신 별 장식을 가리켜도 성공 처리함",
+      "places": [
+        "gallery",
+        "art"
+      ]
+    },
+    {
+      "id": "W8L2",
+      "week": 8,
+      "session": 2,
+      "room": "전시회 · 가족극",
+      "role": "전시 안내자",
+      "goal": "지시와 덩어리",
+      "words": [
+        "star",
+        "picture",
+        "wall"
+      ],
+      "prompt": "Put the picture on the wall.",
+      "core": "Put the picture on the wall.",
+      "optionalEcho": "I made a star.",
+      "review": "여우 먼저 등장",
+      "kind": "place",
+      "aim": "그림을 벽에 걸기",
+      "plays": [
+        {
+          "id": "W8L2-1",
+          "place": "gallery",
+          "title": "첫 전시",
+          "setup": "바닥에 내려놓거나 벽에 걸 수 있다. 직접 고른 그림을 벽에 건다.",
+          "prompt": "Put the picture on the wall.",
+          "expected": {
+            "action": "place",
+            "object": "picture",
+            "relation": "on",
+            "anchor": "wall"
+          },
+          "alternative": {
+            "action": "place",
+            "object": "picture",
+            "relation": "on",
+            "anchor": "floor"
+          },
+          "response": "Your picture is on the wall!",
+          "contrast": {
+            "prompt": "Put the picture on the floor.",
+            "expected": {
+              "action": "place",
+              "object": "picture",
+              "relation": "on",
+              "anchor": "floor"
+            },
+            "response": "You did it!"
+          }
+        },
+        {
+          "id": "W8L2-2",
+          "place": "bakery",
+          "title": "가게 벽 꾸미기",
+          "setup": "빵 그림을 가게 안쪽 벽에 단다.",
+          "prompt": "Put the picture on the wall.",
+          "expected": {
+            "action": "place",
+            "object": "picture",
+            "relation": "on",
+            "anchor": "wall"
+          },
+          "alternative": {
+            "action": "place",
+            "object": "picture",
+            "relation": "on",
+            "anchor": "floor"
+          },
+          "response": "That picture looks great here!",
+          "contrast": {
+            "prompt": "Put the picture on the floor.",
+            "expected": {
+              "action": "place",
+              "object": "picture",
+              "relation": "on",
+              "anchor": "floor"
+            },
+            "response": "You did it!"
+          }
+        }
+      ],
+      "transfer": {
+        "place": "art",
+        "setup": "새 그림방에서 그림과 벽의 위치를 바꾼다.",
+        "prompt": "Put the picture on the wall.",
+        "expected": {
+          "action": "place",
+          "object": "picture",
+          "relation": "on",
+          "anchor": "wall"
+        },
+        "alternative": {
+          "action": "place",
+          "object": "picture",
+          "relation": "on",
+          "anchor": "floor"
+        },
+        "noHints": true,
+        "check": "벽과 바닥 중 아이가 선택한 장소를 판정한다. on 자체의 이해를 단정하지 않는다.",
+        "contrast": {
+          "prompt": "Put the picture on the floor.",
+          "expected": {
+            "action": "place",
+            "object": "picture",
+            "relation": "on",
+            "anchor": "floor"
+          },
+          "response": "You did it!"
+        },
+        "response": "You did it!"
+      },
+      "difficulty": {
+        "support": "바닥과 벽을 구분한 뒤 벽면을 짚어 준다.",
+        "hint": "Up here, on the wall.",
+        "standard": "시범을 거두고 두 동작이 모두 가능한 상태에서 한 번 요청한다.",
+        "stretch": "다음 차례에는 역할을 바꿔 아이가 지시한다.",
+        "primaryLine": "Where does the picture go?"
+      },
+      "followUp": {
+        "adult": "Where does the picture go?",
+        "childExample": "On the wall."
+      },
+      "falsePositive": "그림을 골랐을 때 자동으로 걸려 위치어까지 이해로 셈",
+      "places": [
+        "gallery",
+        "bakery"
+      ]
+    },
+    {
+      "id": "W8L3",
+      "week": 8,
+      "session": 3,
+      "room": "전시회 · 가족극",
+      "role": "전시 안내자",
+      "goal": "독립 문답",
+      "words": [
+        "star",
+        "picture",
+        "wall"
+      ],
+      "prompt": "What did you make?",
+      "core": "Put the picture on the wall.",
+      "optionalEcho": "I made a star.",
+      "review": "여우 먼저 등장",
+      "kind": "dialogue",
+      "intent": "describe_creation",
+      "aim": "자기 작품을 소개하고 받을 사람을 말한다",
+      "observe": "직접 만든 것을 보고 과거형으로 소개하기",
+      "mode": "match_scene",
+      "plays": [
+        {
+          "id": "W8L3-1",
+          "place": "gallery",
+          "title": "작은 작가전",
+          "setup": "아이가 방금 만든 별 또는 달을 펼친다. 작품과 발화를 대조한다.",
+          "prompt": "What did you make?",
+          "responses": [
+            {
+              "key": "star",
+              "short": "A star.",
+              "full": "I made a star.",
+              "response": "I like your star!"
+            },
+            {
+              "key": "moon",
+              "short": "A moon.",
+              "full": "I made a moon.",
+              "response": "I like your moon!"
+            }
+          ],
+          "hint": "Did you make a star or a moon?",
+          "followUp": {
+            "adult": "Who is it for?",
+            "childExample": "For you!",
+            "adultReply": "Thank you!"
+          },
+          "requireSceneKey": true,
+          "onMismatch": "Can you show me what you made?",
+          "extraExample": {
+            "adult": "Can I have a picture, too?",
+            "childExample": "Sure!",
+            "adultReply": "Thank you!"
+          }
+        },
+        {
+          "id": "W8L3-2",
+          "place": "art",
+          "title": "선물 만들기",
+          "setup": "완성한 카드 또는 그림을 친구에게 소개한다.",
+          "prompt": "What did you make?",
+          "responses": [
+            {
+              "key": "card",
+              "short": "A card.",
+              "full": "I made a card.",
+              "response": "What a lovely card!"
+            },
+            {
+              "key": "picture",
+              "short": "A picture.",
+              "full": "I made a picture.",
+              "response": "What a lovely picture!"
+            }
+          ],
+          "hint": "A card or a picture?",
+          "followUp": {
+            "adult": "Who is it for?",
+            "childExample": "For the bear.",
+            "adultReply": "Let's give it to the bear."
+          },
+          "requireSceneKey": true,
+          "onMismatch": "Can you show me what you made?",
+          "extraExample": {
+            "adult": "Can I have a picture, too?",
+            "childExample": "Sure!",
+            "adultReply": "Thank you!"
+          }
+        }
+      ],
+      "transfer": {
+        "place": "stage",
+        "setup": "새 손님이 나타난다. 아이가 직접 완성한 모자 또는 리본이 있을 때만 소개한다.",
+        "prompt": "What did you make?",
+        "noHints": true,
+        "responses": [
+          {
+            "key": "hat",
+            "example": "I made a hat.",
+            "response": "I like your hat!"
+          },
+          {
+            "key": "bow",
+            "example": "I made a bow.",
+            "response": "I like your bow!"
+          }
+        ],
+        "check": "실제 작품과 일치해야 한다. 만든 기록이 없으면 건너뛴다. 낱말과 I made 표현을 분리한다."
+      },
+      "difficulty": {
+        "support": "고를 수 있는 두 가지를 보여 준다. 필요하면 현재 장면의 hint를 한 번만 쓴다.",
+        "standard": "먼저 질문만 하고 기다린다. 가리키거나 한 단어로 답해도 그 뜻을 존중한다.",
+        "stretch": "작품을 소개한 뒤 선물할 상대를 물어본다.",
+        "primaryLine": "Who is it for?"
+      },
+      "falsePositive": "친구가 만든 별이나 지난 판의 고정 대사를 자기 작품으로 인정함",
+      "places": [
+        "gallery",
+        "art"
+      ]
+    }
+  ],
+  "placeIndex": {
+    "art": [
+      {
+        "lessonId": "W1L1",
+        "playId": "W1L1-1"
+      },
+      {
+        "lessonId": "W1L2",
+        "playId": "W1L2-1"
+      },
+      {
+        "lessonId": "W1L3",
+        "playId": "W1L3-1"
+      },
+      {
+        "lessonId": "W4L1",
+        "playId": "W4L1-2"
+      },
+      {
+        "lessonId": "W4L2",
+        "playId": "W4L2-2"
+      },
+      {
+        "lessonId": "W4L3",
+        "playId": "W4L3-2"
+      },
+      {
+        "lessonId": "W8L1",
+        "playId": "W8L1-2"
+      },
+      {
+        "lessonId": "W8L3",
+        "playId": "W8L3-2"
+      }
+    ],
+    "bakery": [
+      {
+        "lessonId": "W1L2",
+        "playId": "W1L2-2"
+      },
+      {
+        "lessonId": "W2L1",
+        "playId": "W2L1-1"
+      },
+      {
+        "lessonId": "W2L2",
+        "playId": "W2L2-1"
+      },
+      {
+        "lessonId": "W2L3",
+        "playId": "W2L3-1"
+      },
+      {
+        "lessonId": "W3L1",
+        "playId": "W3L1-2"
+      },
+      {
+        "lessonId": "W6L1",
+        "playId": "W6L1-2"
+      },
+      {
+        "lessonId": "W6L2",
+        "playId": "W6L2-2"
+      },
+      {
+        "lessonId": "W8L2",
+        "playId": "W8L2-2"
+      }
+    ],
+    "wardrobe": [
+      {
+        "lessonId": "W1L3",
+        "playId": "W1L3-2"
+      },
+      {
+        "lessonId": "W3L1",
+        "playId": "W3L1-1"
+      },
+      {
+        "lessonId": "W3L2",
+        "playId": "W3L2-1"
+      },
+      {
+        "lessonId": "W3L3",
+        "playId": "W3L3-1"
+      },
+      {
+        "lessonId": "W7L2",
+        "playId": "W7L2-2"
+      }
+    ],
+    "mirror": [
+      {
+        "lessonId": "W4L1",
+        "playId": "W4L1-1"
+      },
+      {
+        "lessonId": "W4L2",
+        "playId": "W4L2-1"
+      },
+      {
+        "lessonId": "W4L3",
+        "playId": "W4L3-1"
+      }
+    ],
+    "hideout": [
+      {
+        "lessonId": "W2L2",
+        "playId": "W2L2-2"
+      },
+      {
+        "lessonId": "W2L3",
+        "playId": "W2L3-2"
+      },
+      {
+        "lessonId": "W5L1",
+        "playId": "W5L1-1"
+      },
+      {
+        "lessonId": "W5L2",
+        "playId": "W5L2-1"
+      },
+      {
+        "lessonId": "W5L3",
+        "playId": "W5L3-1"
+      },
+      {
+        "lessonId": "W6L3",
+        "playId": "W6L3-2"
+      }
+    ],
+    "story": [
+      {
+        "lessonId": "W2L1",
+        "playId": "W2L1-2"
+      },
+      {
+        "lessonId": "W5L2",
+        "playId": "W5L2-2"
+      },
+      {
+        "lessonId": "W5L3",
+        "playId": "W5L3-2"
+      },
+      {
+        "lessonId": "W6L1",
+        "playId": "W6L1-1"
+      },
+      {
+        "lessonId": "W6L2",
+        "playId": "W6L2-1"
+      },
+      {
+        "lessonId": "W6L3",
+        "playId": "W6L3-1"
+      },
+      {
+        "lessonId": "W7L1",
+        "playId": "W7L1-2"
+      },
+      {
+        "lessonId": "W7L3",
+        "playId": "W7L3-2"
+      }
+    ],
+    "stage": [
+      {
+        "lessonId": "W1L1",
+        "playId": "W1L1-2"
+      },
+      {
+        "lessonId": "W3L2",
+        "playId": "W3L2-2"
+      },
+      {
+        "lessonId": "W3L3",
+        "playId": "W3L3-2"
+      },
+      {
+        "lessonId": "W5L1",
+        "playId": "W5L1-2"
+      },
+      {
+        "lessonId": "W7L1",
+        "playId": "W7L1-1"
+      },
+      {
+        "lessonId": "W7L2",
+        "playId": "W7L2-1"
+      },
+      {
+        "lessonId": "W7L3",
+        "playId": "W7L3-1"
+      }
+    ],
+    "gallery": [
+      {
+        "lessonId": "W8L1",
+        "playId": "W8L1-1"
+      },
+      {
+        "lessonId": "W8L2",
+        "playId": "W8L2-1"
+      },
+      {
+        "lessonId": "W8L3",
+        "playId": "W8L3-1"
+      }
+    ]
+  },
+  "transferIndex": {
+    "art": [
+      "W6L1",
+      "W8L2"
+    ],
+    "bakery": [
+      "W3L2",
+      "W3L3",
+      "W5L1",
+      "W6L3",
+      "W8L1"
+    ],
+    "wardrobe": [
+      "W2L3",
+      "W7L3"
+    ],
+    "mirror": [],
+    "hideout": [
+      "W2L1",
+      "W6L2",
+      "W7L1"
+    ],
+    "story": [
+      "W2L2",
+      "W7L2"
+    ],
+    "stage": [
+      "W3L1",
+      "W4L1",
+      "W4L2",
+      "W4L3",
+      "W5L2",
+      "W5L3",
+      "W8L3"
+    ],
+    "gallery": [
+      "W1L1",
+      "W1L2",
+      "W1L3"
+    ]
+  },
+  "supportRules": {
+    "replay": "반복 요청 때 같은 prompt만 다시 재생한다. 재청취로 표시한다.",
+    "hint": "아이가 원하면 해당 놀이의 hint 또는 difficulty.hint를 한 번 제공한다. 다시 시도해도 지원 후 반응으로 구분한다.",
+    "easier": "같은 요소에서 거듭 막히면 새 말을 더하지 않고 시범과 선택으로 돌아간다. 거절·침묵·기기 실패로 난이도를 내리지 않는다.",
+    "harder": "다른 날 스스로 반응했으면 소품, 위치, 역할 중 하나를 바꾼다. 난이도가 달라도 잠금과 보상에 영향이 없다.",
+    "freeChoice": "언제든 다른 장소로 이동해도 된다. 말하지 않아도 가리키기나 듣기 놀이를 이어갈 수 있다."
+  }
+}

@@ -1,0 +1,85 @@
+body{display:flex;flex-direction:column;align-items:center;justify-content:flex-start}
+#garden,#gHome,#gDialog{font:16px/1.45 system-ui;color:#493161;word-break:keep-all;text-align:left}
+#garden{width:100%;padding:6px 8px;background:#fffaf4f7;border-bottom:1px solid #eddddb;box-shadow:0 5px 24px #58386b0d;position:sticky;top:0;z-index:180;max-height:43dvh;overflow:auto}
+#garden .gRow,#gDialog .gRow,#gHome .gRow{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px;margin:3px auto}
+#garden button,#gHome button,#gDialog button,#gDialog select{font:600 15px/1.2 system-ui;letter-spacing:normal;min-height:44px;min-width:44px;width:auto;flex:0 1 auto;padding:8px 14px;margin:0;border:1px solid #e3d4ed;border-radius:17px;background:#f4edfc;color:#563673;touch-action:manipulation;box-shadow:none}
+#garden button:active,#gDialog button:active,#gHome button:active{transform:scale(.97)}
+#garden #gListen,#garden #gEvent,#gHome #gStart,#gDialog button.on,#garden button.on,#gDialog #gSend{background:#714992;color:white;border-color:#714992}
+#gHome{padding:16px 18px;background:linear-gradient(120deg,#fffdf3,#f8e4e7);border:1px solid #fffc;border-radius:26px;margin-bottom:16px;box-shadow:0 8px 26px #71466f12}
+#gHome strong,#gLine strong,#gNotice,#gHome small,#gDialog label,#gLine small{display:block}
+#gHome strong{font:700 22px/1.6 serif}
+#gHome .gRow{justify-content:flex-start;margin:10px 0}
+#gDialog{width:min(96vw,650px);max-height:90dvh;border:0;border-radius:25px;padding:20px;background:#fffaf6;box-shadow:0 20px 80px #38244540}
+#gDialog::backdrop{background:#301f4966}
+#gDialog .gRow{justify-content:flex-start;margin-bottom:10px}
+#gDialog .gRow:first-child{justify-content:space-between}
+#gDialog input{width:100%;min-height:46px;border:1px solid #dfcdea;background:white;border-radius:15px;font:17px system-ui;padding:10px;margin-bottom:12px}
+#gDialog select{margin:4px 10px}
+#gDialog .gPick{display:block;width:100%;margin:6px 0}
+#lessonMap span{min-width:105px}
+#gPanel{max-width:1190px;margin:auto}
+#gPanel>.gRow:last-child button{background:#fff8eb;border-color:#f4ddba}
+#gNotice{text-align:center}
+#gPanel button[id^=piece]{font-size:31px;background:white;width:98px;height:67px}
+.gScene{display:inline-flex;position:relative;width:66px;height:50px;align-items:center;justify-content:center;font-size:34px;isolation:isolate}
+.gScene i{position:absolute;font:22px system-ui;top:8px;left:19px}
+.gScene.next_to{padding-right:29px}
+.gScene.next_to i{left:39px;top:11px}
+.gScene.behind i{z-index:-1;top:-5px;left:11px}
+.gScene.in_front_of i,.gScene.floor i{top:22px}
+.gScene.cheek i{left:10px;top:17px;font-size:16px}
+.gScene.nose i{font-size:16px;left:24px;top:16px}
+#gPanel canvas{width:50px;height:50px}
+@media(max-width:620px),(max-height:540px){
+ #garden{padding:2px 3px;max-height:38dvh}
+ #garden button,#gDialog button{padding:6px 8px;font-size:14px}
+ #garden .gRow{gap:3px}
+ #gLine{font-size:15px}
+ #gDialog{padding:14px}
+ #lessonMap span{min-width:80px}
+}
+@media(max-height:540px){#garden{position:relative;max-height:none}}
+
+#garden{flex:none}
+body.styling{height:auto;overflow:visible}
+body.styling #studio{flex:none;height:calc(100dvh - 165px);min-height:570px;margin:0 auto}
+body.styling #studio #mirror{width:min(46vw,calc((100dvh - 202px)*.634));min-width:286px}
+@media(orientation:portrait){
+ body.styling #studio{min-height:920px}
+ body.styling #studio #mirror{width:min(70vw,27dvh);min-width:200px}
+}
+@media(max-width:640px){
+ #garden{position:relative;max-height:none}
+ body.styling #studio #salon{min-width:0}
+ #studio #fittings .gowns{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #studio #fittings .gowns button canvas{width:100%;height:auto}
+}
+@media(max-height:540px){body.styling #studio{min-height:570px}body.styling #studio #mirror{min-width:315px}}
+
+#garden #gFace{width:50px;height:50px;border-radius:50%;box-shadow:0 0 0 2px #dfbd86}
+#cameo{transition:transform .18s ease}
+#cameo[data-lean="-4"]{transform:rotate(-4deg)}
+#cameo[data-lean="-3"]{transform:rotate(-3deg)}
+#cameo[data-lean="-2"]{transform:rotate(-2deg)}
+#cameo[data-lean="-1"]{transform:rotate(-1deg)}
+#cameo[data-lean="1"]{transform:rotate(1deg)}
+#cameo[data-lean="2"]{transform:rotate(2deg)}
+#cameo[data-lean="3"]{transform:rotate(3deg)}
+#cameo[data-lean="4"]{transform:rotate(4deg)}
+#gPanel .gScene.behind i{top:-9px}
+#gPanel .gScene{font-size:34px}
+#garden button[id^=point]{font-size:24px}
+@media(max-width:600px){#garden #gFace{height:40px;width:40px}#gLine{max-width:80vw}}
+
+#garden canvas{position:static;flex:none}
+#garden #gWork{display:flex;align-items:center;gap:5px}
+#gPanel #gWork canvas{height:42px;width:auto}
+#garden #gFace{margin:2px}
+
+#wifiCard{margin:12px 0;padding:12px 14px;background:#fffdf9;border:1px solid #efd9df;border-radius:18px}
+#wifiCard .gRow{margin:8px 0 0}
+#garden #wifiCard small,#gHome #wifiCard small,#gDialog #wifiWhy{color:#513968;font-size:15px;line-height:1.5}
+#gDialog #wifiWhy{display:block;background:#f4eefa;border-radius:15px;padding:10px 12px;margin:6px 0 12px}
+.wifiPlay #gHome #wifiPoint,.wifiPlay #gDialog #wifiListen{background:#704389;color:white}
+.wifiPlay #classic #intro p{font-size:16px}
+.wifiPlay #classic #intro[hidden],.wifiPlay nav[hidden],.wifiPlay label[hidden],.wifiPlay small[hidden]{display:none}

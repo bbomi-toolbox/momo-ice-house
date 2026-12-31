@@ -1,0 +1,728 @@
+[
+  {
+    "id": "W1L1",
+    "week": 1,
+    "session": 1,
+    "room": "초대장 · 그림방",
+    "role": "그림 그린 이",
+    "words": [
+      "star",
+      "moon",
+      "card"
+    ],
+    "goal": "듣기",
+    "prompt": "Touch the star.",
+    "action": "star 가리키기",
+    "core": "Put the star on the card.",
+    "optionalEcho": "On the card.",
+    "dialogue": [
+      "Where does it go?",
+      "On the card.",
+      "Which color?",
+      "Gold, please."
+    ],
+    "review": "별 도장 다시 찾기",
+    "transfer": "달을 다른 편지에 붙이기",
+    "preK": "star/moon 그림 또는 한 단어",
+    "primary": "card 포함, 질문 교대",
+    "solo": "장면 선택과 승인 응답",
+    "family": "역할 교대",
+    "branches": {}
+  },
+  {
+    "id": "W1L2",
+    "week": 1,
+    "session": 2,
+    "room": "초대장 · 그림방",
+    "role": "그림 그린 이",
+    "words": [
+      "star",
+      "moon",
+      "card"
+    ],
+    "goal": "지시와 덩어리",
+    "prompt": "Put the star on the card.",
+    "action": "별 도장이 봉투에 붙고 지도가 열린다",
+    "core": "Put the star on the card.",
+    "optionalEcho": "On the card.",
+    "dialogue": [
+      "Where does it go?",
+      "On the card.",
+      "Which color?",
+      "Gold, please."
+    ],
+    "review": "별 도장 다시 찾기",
+    "transfer": "달을 다른 편지에 붙이기",
+    "preK": "star/moon 그림 또는 한 단어",
+    "primary": "card 포함, 질문 교대",
+    "solo": "장면 선택과 승인 응답",
+    "family": "역할 교대",
+    "branches": {}
+  },
+  {
+    "id": "W1L3",
+    "week": 1,
+    "session": 3,
+    "room": "초대장 · 그림방",
+    "role": "그림 그린 이",
+    "words": [
+      "star",
+      "moon",
+      "card"
+    ],
+    "goal": "독립 문답",
+    "prompt": "Where does it go?",
+    "action": "달을 다른 편지에 붙이기",
+    "core": "Put the star on the card.",
+    "optionalEcho": "On the card.",
+    "dialogue": [
+      "Where does it go?",
+      "On the card.",
+      "Which color?",
+      "Gold, please."
+    ],
+    "review": "별 도장 다시 찾기",
+    "transfer": "달을 다른 편지에 붙이기",
+    "preK": "star/moon 그림 또는 한 단어",
+    "primary": "card 포함, 질문 교대",
+    "solo": "장면 선택과 승인 응답",
+    "family": "역할 교대",
+    "branches": {}
+  },
+  {
+    "id": "W2L1",
+    "week": 2,
+    "session": 1,
+    "room": "빵집 · 가족 역할극",
+    "role": "주문 손님",
+    "words": [
+      "pear",
+      "bun",
+      "plate"
+    ],
+    "goal": "듣기",
+    "prompt": "Show me the pear.",
+    "action": "pear 가리키기",
+    "core": "Put the pear on the plate.",
+    "optionalEcho": "Can I have a pear, please?",
+    "dialogue": [
+      "What would you like?",
+      "Can I have a pear, please?",
+      "Here you go! Who is it for?",
+      "For the bear."
+    ],
+    "review": "초대장 별을 쟁반에",
+    "transfer": "모자 가게에서 같은 틀로 부탁하기",
+    "preK": "pear/bun 그림 또는 한 단어",
+    "primary": "plate 포함, 질문 교대",
+    "solo": "장면 선택과 승인 응답",
+    "family": "역할 교대",
+    "branches": {}
+  },
+  {
+    "id": "W2L2",
+    "week": 2,
+    "session": 2,
+    "room": "빵집 · 가족 역할극",
+    "role": "주문 손님",
+    "words": [
+      "pear",
+      "bun",
+      "plate"
+    ],
+    "goal": "지시와 덩어리",
+    "prompt": "Put the pear on the plate.",
+    "action": "쟁반이 손님 앞으로 미끄러진다",
+    "core": "Put the pear on the plate.",
+    "optionalEcho": "Can I have a pear, please?",
+    "dialogue": [
+      "What would you like?",
+      "Can I have a pear, please?",
+      "Here you go! Who is it for?",
+      "For the bear."
+    ],
+    "review": "초대장 별을 쟁반에",
+    "transfer": "모자 가게에서 같은 틀로 부탁하기",
+    "preK": "pear/bun 그림 또는 한 단어",
+    "primary": "plate 포함, 질문 교대",
+    "solo": "장면 선택과 승인 응답",
+    "family": "역할 교대",
+    "branches": {}
+  },
+  {
+    "id": "W2L3",
+    "week": 2,
+    "session": 3,
+    "room": "빵집 · 가족 역할극",
+    "role": "주문 손님",
+    "words": [
+      "pear",
+      "bun",
+      "plate"
+    ],
+    "goal": "독립 문답",
+    "prompt": "What would you like?",
+    "action": "모자 가게에서 같은 틀로 부탁하기",
+    "core": "Put the pear on the plate.",
+    "optionalEcho": "Can I have a pear, please?",
+    "dialogue": [
+      "What would you like?",
+      "Can I have a pear, please?",
+      "Here you go! Who is it for?",
+      "For the bear."
+    ],
+    "review": "초대장 별을 쟁반에",
+    "transfer": "모자 가게에서 같은 틀로 부탁하기",
+    "preK": "pear/bun 그림 또는 한 단어",
+    "primary": "plate 포함, 질문 교대",
+    "solo": "장면 선택과 승인 응답",
+    "family": "역할 교대",
+    "branches": {
+      "wait": "What would you like?",
+      "hint": "You can point. A pear or a bun?",
+      "model": "A bun, please. Let’s rest.",
+      "one": "A pear, please. Here you go! Who is it for?",
+      "next": "What would you like?"
+    }
+  },
+  {
+    "id": "W3L1",
+    "week": 3,
+    "session": 1,
+    "room": "숲 의상실",
+    "role": "의상 디자이너",
+    "words": [
+      "hat",
+      "bow",
+      "star"
+    ],
+    "goal": "듣기",
+    "prompt": "Find the hat.",
+    "action": "hat 가리키기",
+    "core": "Put the star on the hat.",
+    "optionalEcho": "Can I have a hat, please?",
+    "dialogue": [
+      "What would you like?",
+      "Can I have a hat, please?",
+      "Which one?",
+      "The blue one, please."
+    ],
+    "review": "배 주문",
+    "transfer": "빵집 직원에게 모자 골라 주기",
+    "preK": "hat/bow 그림 또는 한 단어",
+    "primary": "star 포함, 질문 교대",
+    "solo": "장면 선택과 승인 응답",
+    "family": "역할 교대",
+    "branches": {}
+  },
+  {
+    "id": "W3L2",
+    "week": 3,
+    "session": 2,
+    "room": "숲 의상실",
+    "role": "의상 디자이너",
+    "words": [
+      "hat",
+      "bow",
+      "star"
+    ],
+    "goal": "지시와 덩어리",
+    "prompt": "Put the star on the hat.",
+    "action": "모자가 여우 머리에 내려앉는다",
+    "core": "Put the star on the hat.",
+    "optionalEcho": "Can I have a hat, please?",
+    "dialogue": [
+      "What would you like?",
+      "Can I have a hat, please?",
+      "Which one?",
+      "The blue one, please."
+    ],
+    "review": "배 주문",
+    "transfer": "빵집 직원에게 모자 골라 주기",
+    "preK": "hat/bow 그림 또는 한 단어",
+    "primary": "star 포함, 질문 교대",
+    "solo": "장면 선택과 승인 응답",
+    "family": "역할 교대",
+    "branches": {}
+  },
+  {
+    "id": "W3L3",
+    "week": 3,
+    "session": 3,
+    "room": "숲 의상실",
+    "role": "의상 디자이너",
+    "words": [
+      "hat",
+      "bow",
+      "star"
+    ],
+    "goal": "독립 문답",
+    "prompt": "What would you like?",
+    "action": "빵집 직원에게 모자 골라 주기",
+    "core": "Put the star on the hat.",
+    "optionalEcho": "Can I have a hat, please?",
+    "dialogue": [
+      "What would you like?",
+      "Can I have a hat, please?",
+      "Which one?",
+      "The blue one, please."
+    ],
+    "review": "배 주문",
+    "transfer": "빵집 직원에게 모자 골라 주기",
+    "preK": "hat/bow 그림 또는 한 단어",
+    "primary": "star 포함, 질문 교대",
+    "solo": "장면 선택과 승인 응답",
+    "family": "역할 교대",
+    "branches": {}
+  },
+  {
+    "id": "W4L1",
+    "week": 4,
+    "session": 1,
+    "room": "거울방 · 메이크업",
+    "role": "분장가",
+    "words": [
+      "cheek",
+      "star",
+      "brush"
+    ],
+    "goal": "듣기",
+    "prompt": "Point to your cheek.",
+    "action": "cheek 가리키기",
+    "core": "Put the star on the cheek.",
+    "optionalEcho": "Yes, please.",
+    "dialogue": [
+      "May I paint a star?",
+      "Yes, please.",
+      "Where?",
+      "On my cheek."
+    ],
+    "review": "모자 위 별",
+    "transfer": "종이 가면에 옮기거나 No, thank you.로 멈추기",
+    "preK": "cheek/star 그림 또는 한 단어",
+    "primary": "brush 포함, 질문 교대",
+    "solo": "장면 선택과 승인 응답",
+    "family": "역할 교대",
+    "branches": {}
+  },
+  {
+    "id": "W4L2",
+    "week": 4,
+    "session": 2,
+    "room": "거울방 · 메이크업",
+    "role": "분장가",
+    "words": [
+      "cheek",
+      "star",
+      "brush"
+    ],
+    "goal": "지시와 덩어리",
+    "prompt": "Put the star on the cheek.",
+    "action": "허락하면 볼에 별이 반짝인다",
+    "core": "Put the star on the cheek.",
+    "optionalEcho": "Yes, please.",
+    "dialogue": [
+      "May I paint a star?",
+      "Yes, please.",
+      "Where?",
+      "On my cheek."
+    ],
+    "review": "모자 위 별",
+    "transfer": "종이 가면에 옮기거나 No, thank you.로 멈추기",
+    "preK": "cheek/star 그림 또는 한 단어",
+    "primary": "brush 포함, 질문 교대",
+    "solo": "장면 선택과 승인 응답",
+    "family": "역할 교대",
+    "branches": {}
+  },
+  {
+    "id": "W4L3",
+    "week": 4,
+    "session": 3,
+    "room": "거울방 · 메이크업",
+    "role": "분장가",
+    "words": [
+      "cheek",
+      "star",
+      "brush"
+    ],
+    "goal": "독립 문답",
+    "prompt": "May I paint a star?",
+    "action": "종이 가면에 옮기거나 No, thank you.로 멈추기",
+    "core": "Put the star on the cheek.",
+    "optionalEcho": "Yes, please.",
+    "dialogue": [
+      "May I paint a star?",
+      "Yes, please.",
+      "Where?",
+      "On my cheek."
+    ],
+    "review": "모자 위 별",
+    "transfer": "종이 가면에 옮기거나 No, thank you.로 멈추기",
+    "preK": "cheek/star 그림 또는 한 단어",
+    "primary": "brush 포함, 질문 교대",
+    "solo": "장면 선택과 승인 응답",
+    "family": "역할 교대",
+    "branches": {}
+  },
+  {
+    "id": "W5L1",
+    "week": 5,
+    "session": 1,
+    "room": "동물 손님 · 숨은그림",
+    "role": "숨기는 친구",
+    "words": [
+      "bear",
+      "fox",
+      "box"
+    ],
+    "goal": "듣기",
+    "prompt": "Find the bear.",
+    "action": "bear 가리키기",
+    "core": "Hide the bear behind the box.",
+    "optionalEcho": "Behind the box.",
+    "dialogue": [
+      "Where is the bear?",
+      "Behind the box.",
+      "Can the fox see it?",
+      "No. Look over here!"
+    ],
+    "review": "볼 위 별",
+    "transfer": "새 그림에서 여우와 곰 바꾸기",
+    "preK": "bear/fox 그림 또는 한 단어",
+    "primary": "box 포함, 질문 교대",
+    "solo": "장면 선택과 승인 응답",
+    "family": "역할 교대",
+    "branches": {}
+  },
+  {
+    "id": "W5L2",
+    "week": 5,
+    "session": 2,
+    "room": "동물 손님 · 숨은그림",
+    "role": "숨기는 친구",
+    "words": [
+      "bear",
+      "fox",
+      "box"
+    ],
+    "goal": "지시와 덩어리",
+    "prompt": "Hide the bear behind the box.",
+    "action": "곰이 상자 뒤로 숨고 여우가 찾는다",
+    "core": "Hide the bear behind the box.",
+    "optionalEcho": "Behind the box.",
+    "dialogue": [
+      "Where is the bear?",
+      "Behind the box.",
+      "Can the fox see it?",
+      "No. Look over here!"
+    ],
+    "review": "볼 위 별",
+    "transfer": "새 그림에서 여우와 곰 바꾸기",
+    "preK": "bear/fox 그림 또는 한 단어",
+    "primary": "box 포함, 질문 교대",
+    "solo": "장면 선택과 승인 응답",
+    "family": "역할 교대",
+    "branches": {}
+  },
+  {
+    "id": "W5L3",
+    "week": 5,
+    "session": 3,
+    "room": "동물 손님 · 숨은그림",
+    "role": "숨기는 친구",
+    "words": [
+      "bear",
+      "fox",
+      "box"
+    ],
+    "goal": "독립 문답",
+    "prompt": "Where is the bear?",
+    "action": "새 그림에서 여우와 곰 바꾸기",
+    "core": "Hide the bear behind the box.",
+    "optionalEcho": "Behind the box.",
+    "dialogue": [
+      "Where is the bear?",
+      "Behind the box.",
+      "Can the fox see it?",
+      "No. Look over here!"
+    ],
+    "review": "볼 위 별",
+    "transfer": "새 그림에서 여우와 곰 바꾸기",
+    "preK": "bear/fox 그림 또는 한 단어",
+    "primary": "box 포함, 질문 교대",
+    "solo": "장면 선택과 승인 응답",
+    "family": "역할 교대",
+    "branches": {}
+  },
+  {
+    "id": "W6L1",
+    "week": 6,
+    "session": 1,
+    "room": "그림책 · 결말 예측",
+    "role": "이야기 작가",
+    "words": [
+      "basket",
+      "bun",
+      "pear"
+    ],
+    "goal": "듣기",
+    "prompt": "Show me the basket.",
+    "action": "basket 가리키기",
+    "core": "Put the bun in the basket.",
+    "optionalEcho": "I think it’s a pear.",
+    "dialogue": [
+      "What’s in the basket?",
+      "I think it’s a pear.",
+      "Shall we look?",
+      "Yes! Oh, it’s a bun!"
+    ],
+    "review": "상자 뒤 곰",
+    "transfer": "표지를 바꾸고 다른 결말 말하기",
+    "preK": "basket/bun 그림 또는 한 단어",
+    "primary": "pear 포함, 질문 교대",
+    "solo": "장면 선택과 승인 응답",
+    "family": "역할 교대",
+    "branches": {}
+  },
+  {
+    "id": "W6L2",
+    "week": 6,
+    "session": 2,
+    "room": "그림책 · 결말 예측",
+    "role": "이야기 작가",
+    "words": [
+      "basket",
+      "bun",
+      "pear"
+    ],
+    "goal": "지시와 덩어리",
+    "prompt": "Put the bun in the basket.",
+    "action": "페이지를 넘기면 빵이 바구니에서 나온다",
+    "core": "Put the bun in the basket.",
+    "optionalEcho": "I think it’s a pear.",
+    "dialogue": [
+      "What’s in the basket?",
+      "I think it’s a pear.",
+      "Shall we look?",
+      "Yes! Oh, it’s a bun!"
+    ],
+    "review": "상자 뒤 곰",
+    "transfer": "표지를 바꾸고 다른 결말 말하기",
+    "preK": "basket/bun 그림 또는 한 단어",
+    "primary": "pear 포함, 질문 교대",
+    "solo": "장면 선택과 승인 응답",
+    "family": "역할 교대",
+    "branches": {}
+  },
+  {
+    "id": "W6L3",
+    "week": 6,
+    "session": 3,
+    "room": "그림책 · 결말 예측",
+    "role": "이야기 작가",
+    "words": [
+      "basket",
+      "bun",
+      "pear"
+    ],
+    "goal": "독립 문답",
+    "prompt": "What’s in the basket?",
+    "action": "표지를 바꾸고 다른 결말 말하기",
+    "core": "Put the bun in the basket.",
+    "optionalEcho": "I think it’s a pear.",
+    "dialogue": [
+      "What’s in the basket?",
+      "I think it’s a pear.",
+      "Shall we look?",
+      "Yes! Oh, it’s a bun!"
+    ],
+    "review": "상자 뒤 곰",
+    "transfer": "표지를 바꾸고 다른 결말 말하기",
+    "preK": "basket/bun 그림 또는 한 단어",
+    "primary": "pear 포함, 질문 교대",
+    "solo": "장면 선택과 승인 응답",
+    "family": "역할 교대",
+    "branches": {}
+  },
+  {
+    "id": "W7L1",
+    "week": 7,
+    "session": 1,
+    "room": "무도회 · 패션쇼",
+    "role": "무대 감독",
+    "words": [
+      "drum",
+      "fox",
+      "bear"
+    ],
+    "goal": "듣기",
+    "prompt": "Touch the drum.",
+    "action": "drum 가리키기",
+    "core": "Stop the music.",
+    "optionalEcho": "The fox goes first.",
+    "dialogue": [
+      "Who goes first?",
+      "The fox goes first.",
+      "What happens next?",
+      "The bear dances. Stop the music!"
+    ],
+    "review": "바구니 속 빵",
+    "transfer": "동물 없이 인형 행진 지휘하기",
+    "preK": "drum/fox 그림 또는 한 단어",
+    "primary": "bear 포함, 질문 교대",
+    "solo": "장면 선택과 승인 응답",
+    "family": "역할 교대",
+    "branches": {}
+  },
+  {
+    "id": "W7L2",
+    "week": 7,
+    "session": 2,
+    "room": "무도회 · 패션쇼",
+    "role": "무대 감독",
+    "words": [
+      "drum",
+      "fox",
+      "bear"
+    ],
+    "goal": "지시와 덩어리",
+    "prompt": "Stop the music.",
+    "action": "지휘에 맞춰 조명이 켜지고 배우가 멈춘다",
+    "core": "Stop the music.",
+    "optionalEcho": "The fox goes first.",
+    "dialogue": [
+      "Who goes first?",
+      "The fox goes first.",
+      "What happens next?",
+      "The bear dances. Stop the music!"
+    ],
+    "review": "바구니 속 빵",
+    "transfer": "동물 없이 인형 행진 지휘하기",
+    "preK": "drum/fox 그림 또는 한 단어",
+    "primary": "bear 포함, 질문 교대",
+    "solo": "장면 선택과 승인 응답",
+    "family": "역할 교대",
+    "branches": {}
+  },
+  {
+    "id": "W7L3",
+    "week": 7,
+    "session": 3,
+    "room": "무도회 · 패션쇼",
+    "role": "무대 감독",
+    "words": [
+      "drum",
+      "fox",
+      "bear"
+    ],
+    "goal": "독립 문답",
+    "prompt": "Who goes first?",
+    "action": "동물 없이 인형 행진 지휘하기",
+    "core": "Stop the music.",
+    "optionalEcho": "The fox goes first.",
+    "dialogue": [
+      "Who goes first?",
+      "The fox goes first.",
+      "What happens next?",
+      "The bear dances. Stop the music!"
+    ],
+    "review": "바구니 속 빵",
+    "transfer": "동물 없이 인형 행진 지휘하기",
+    "preK": "drum/fox 그림 또는 한 단어",
+    "primary": "bear 포함, 질문 교대",
+    "solo": "장면 선택과 승인 응답",
+    "family": "역할 교대",
+    "branches": {}
+  },
+  {
+    "id": "W8L1",
+    "week": 8,
+    "session": 1,
+    "room": "전시회 · 가족극",
+    "role": "전시 안내자",
+    "words": [
+      "star",
+      "picture",
+      "wall"
+    ],
+    "goal": "듣기",
+    "prompt": "Find the picture.",
+    "action": "star 가리키기",
+    "core": "Put the picture on the wall.",
+    "optionalEcho": "I made a star.",
+    "dialogue": [
+      "What did you make?",
+      "I made a star.",
+      "Who is it for?",
+      "For you! Can I have a picture, too?"
+    ],
+    "review": "여우 먼저 등장",
+    "transfer": "낯선 손님에게 새 작품을 소개하고 답 듣기",
+    "preK": "star/picture 그림 또는 한 단어",
+    "primary": "wall 포함, 질문 교대",
+    "solo": "장면 선택과 승인 응답",
+    "family": "역할 교대",
+    "branches": {}
+  },
+  {
+    "id": "W8L2",
+    "week": 8,
+    "session": 2,
+    "room": "전시회 · 가족극",
+    "role": "전시 안내자",
+    "words": [
+      "star",
+      "picture",
+      "wall"
+    ],
+    "goal": "지시와 덩어리",
+    "prompt": "Put the picture on the wall.",
+    "action": "지난 별 그림이 액자에 걸리고 손님이 인사한다",
+    "core": "Put the picture on the wall.",
+    "optionalEcho": "I made a star.",
+    "dialogue": [
+      "What did you make?",
+      "I made a star.",
+      "Who is it for?",
+      "For you! Can I have a picture, too?"
+    ],
+    "review": "여우 먼저 등장",
+    "transfer": "낯선 손님에게 새 작품을 소개하고 답 듣기",
+    "preK": "star/picture 그림 또는 한 단어",
+    "primary": "wall 포함, 질문 교대",
+    "solo": "장면 선택과 승인 응답",
+    "family": "역할 교대",
+    "branches": {}
+  },
+  {
+    "id": "W8L3",
+    "week": 8,
+    "session": 3,
+    "room": "전시회 · 가족극",
+    "role": "전시 안내자",
+    "words": [
+      "star",
+      "picture",
+      "wall"
+    ],
+    "goal": "독립 문답",
+    "prompt": "What did you make?",
+    "action": "낯선 손님에게 새 작품을 소개하고 답 듣기",
+    "core": "Put the picture on the wall.",
+    "optionalEcho": "I made a star.",
+    "dialogue": [
+      "What did you make?",
+      "I made a star.",
+      "Who is it for?",
+      "For you! Can I have a picture, too?"
+    ],
+    "review": "여우 먼저 등장",
+    "transfer": "낯선 손님에게 새 작품을 소개하고 답 듣기",
+    "preK": "star/picture 그림 또는 한 단어",
+    "primary": "wall 포함, 질문 교대",
+    "solo": "장면 선택과 승인 응답",
+    "family": "역할 교대",
+    "branches": {}
+  }
+]
