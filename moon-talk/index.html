@@ -3,7 +3,7 @@
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; connect-src 'self'; style-src 'self'; img-src 'self'; media-src data:; form-action 'none'; base-uri 'none'; object-src 'none'">
 <title>달연못 영어 이야기방</title>
-<link rel="stylesheet" href="./moon-v2.css"><link rel="stylesheet" href="tales-v7.css"><link rel="stylesheet" href="pearl.css"><link rel="stylesheet" href="festival.css"><link rel="stylesheet" href="solo.css"><link rel="stylesheet" href="atelier.css"><link rel="stylesheet" href="silk.css"><link rel="stylesheet" href="gala.css"><link rel="stylesheet" href="curtain.css"><main>
+<link rel="stylesheet" href="./moon-v2.css"><link rel="stylesheet" href="tales-v7.css"><link rel="stylesheet" href="pearl.css"><link rel="stylesheet" href="festival.css"><link rel="stylesheet" href="solo.css"><link rel="stylesheet" href="atelier.css"><link rel="stylesheet" href="silk.css"><link rel="stylesheet" href="gala.css"><link rel="stylesheet" href="curtain.css"><link rel="stylesheet" href="paintbook.css"><main>
 <div id="shelf">
 <header><small>☾　MOON POND　✦　네 편의 그림책 · 그림 24장</small><h1>어떤 이야기를 펼칠까?</h1></header>
 <div id="roomGrid"><button id="solo"><img src="pearl.png" alt="">혼자 놀기</button><button id="silk"><span class="galaIcon"></span>공주님 변신 놀이</button><div id="newRooms"><button id="drawRoom"><canvas width="144" height="144"></canvas>그림방</button><button id="huntRoom"><canvas width="144" height="144"></canvas>숨은그림찾기</button></div></div><div id="fest"><button id="launch">☾ 달빛 축제 대모험　시작 ›</button><button id="chapters">장 선택</button></div><small id="festTip">6장 · 함께 말하고 그려요. 진행·선택 번호만 이 기기에 저장해요.</small><nav hidden id="chap"></nav><div id="covers"></div></div>
@@ -37,15 +37,19 @@
 <div id="toolsRoom"><nav id="roomHead"><button id="roomExit" aria-label="처음으로">🏠</button><b id="roomName"></b><button id="roomSound" aria-label="소리">🔊</button></nav>
 <div id="paintTools"><nav id="papers"></nav><nav id="colors"></nav><nav id="sizes"></nav><nav id="utensils"></nav>
 <nav><button id="undo">↶ 되돌리기</button><button id="wipe">🗑 비우기</button></nav>
-<small>도안마다 따로 그려요. 새로고침하거나 탭을 닫으면 사라져요.</small></div>
+<nav id="paintBar"><button id="allDesigns">🦋 도안 13</button><button id="paintSave">💾 저장하기</button><button id="libraryArt">🖼️ 내 그림 모음</button><button id="pngWork">⬇ PNG</button><button id="replaceWork" hidden>덮어쓰기</button></nav>
+<small id="paintNote" role="status">도안별로 그려요. 새로고침 전에는 저장해 주세요.</small></div>
 <div id="huntTools" hidden><div id="roomSeat"></div><strong id="praise"></strong><nav id="clues"></nav><nav><button id="atlas" aria-label="그림 고르기">🖼️</button><button id="againPic" aria-label="다른 단서">🔄</button><button id="light">💡</button><button id="forward">다음 그림 ▶</button></nav></div>
 </div>
 <div id="paper"><canvas id="base" width="1200" height="1200"></canvas><canvas id="sketch" width="1200" height="1200"></canvas></div>
 <div id="look" hidden><canvas id="dream" width="900" height="1110"></canvas></div></div>
+<dialog id="pictureDialog"><header><b id="pictureTitle"></b><button id="closePics">✕ 닫기</button></header><p id="shelfNote" role="status"></p><div id="designs"></div><div id="myWorks"></div></dialog>
+<dialog id="checkArt"><p id="checkText"></p><nav><button id="checkNo">취소</button><button id="checkYes"></button></nav></dialog>
+<dialog id="pngModal"><img id="pngView" alt="완성 그림"><p>아래 버튼으로 받거나 그림을 길게 눌러 저장해 보세요.</p><nav><a id="pngLink" download="moon-painting.png">⬇ PNG 저장</a><button id="pngClose">닫기</button></nav></dialog>
 <dialog id="warning"><p>이 도화지를 비울까요?</p><button id="keep">↩ 그대로 두기</button> <button id="eraseAll">비우기</button></dialog>
-<dialog id="album"><button id="albumBack">↩ 돌아가기</button><div id="albumList"></div></dialog><script src="seek-album.js"></script><div id="studio" hidden>
+<dialog id="album"><button id="albumBack">↩ 돌아가기</button><div id="albumList"></div></dialog><script src="paintbook.js"></script><div id="studio" hidden>
 <div id="mirror"><canvas id="doll" width="1320" height="2080"></canvas><div id="stagefx"></div><div id="glow"></div><button id="magnify">🔍</button></div>
 <div id="director" hidden></div><div id="salon"><nav><button id="sHome">🏠</button><button id="direct">🎭 손님 맞이</button><button id="sUndo">↶</button><button id="sSave">💾 저장</button></nav>
 <nav id="rack"></nav><nav id="galaTabs" hidden></nav><div id="fittings"></div><div id="sNotice" role="status"></div></div>
 </div><dialog id="sDelete">이 옷을 옷장에서 지울까요?<nav><button id="sCancel">취소</button><button id="sYes">삭제</button></nav></dialog>
-<script src="curtain.js"></script></html>
+<script src="rouge.js"></script></html>

@@ -1,0 +1,25 @@
+#paper{isolation:isolate}
+#paper #base{mix-blend-mode:multiply}
+#paintBar,#paintNote{grid-column:1/-1}
+#atelier #paintBar{display:flex;flex-wrap:wrap}
+#atelier #paintBar button{font-size:16px;flex:1 0 auto}
+#paintSave,#pngLink{background:#69438a;color:white}
+#paintNote{display:block;line-height:1.4;color:#654177}
+:is(#pictureDialog,#checkArt,#pngModal){border:3px solid white;border-radius:24px;background:#fff9ff;color:#603768;max-height:88dvh;max-width:93vw;text-align:center}
+:is(#pictureDialog,#checkArt,#pngModal)::backdrop{background:#2c183b99}
+#pictureDialog{width:min(92vw,880px);padding:0 16px 16px}
+#pictureDialog header{position:sticky;top:0;z-index:3;display:flex;align-items:center;justify-content:space-between;background:#fff9ff;font-size:22px;padding:9px 0}
+#designs,#myWorks{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:10px}
+#pictureDialog button{font-size:16px;padding:6px;min-height:48px}
+#pictureDialog canvas{width:100%;max-width:210px;position:static;height:auto;display:block;margin:auto;background:white;border-radius:12px}
+#myWorks>div{display:grid;gap:6px}
+#pngView{display:block;width:min(68dvh,78vw);margin:auto;-webkit-touch-callout:default;user-select:auto}
+#pngLink{padding:15px;border-radius:20px;flex:1}
+@media(orientation:portrait){
+ #atelier #paper{width:min(94vw,calc(100dvh - 408px))}
+}
+@media(orientation:landscape){
+ #toolsRoom:has(#paintTools:not([hidden])){max-height:96dvh;overflow:auto;width:min(38vw,480px)}
+ #paper{width:min(95dvh,56vw)}
+}
+#pictureDialog header button{flex:none}#paintBar #replaceWork{background:#ffedc8}
