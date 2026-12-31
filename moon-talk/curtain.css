@@ -1,0 +1,65 @@
+#album{width:min(90vw,780px);max-height:88dvh;background:#fff9fe;border:3px solid white;border-radius:24px}
+#album::backdrop{background:#321c4588}
+#albumBack{position:sticky;top:0;z-index:1;background:#ffefcd;min-height:48px}
+#albumList{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:8px;margin-top:10px}
+#albumList button canvas{position:static;width:100%;height:auto;border-radius:12px}
+#atelier #forward{flex:2;font-size:15px}
+#atelier #clues canvas{border-radius:8px}
+#studio #direct{background:linear-gradient(120deg,#7e416a,#72409f);color:white;flex:2;font-weight:bold;font-size:19px}
+#studio.directing :is(#salon,#glow,#magnify),#studio.tailor #rack button:last-child{display:none}
+#studio.tailor #rack{grid-template-columns:repeat(5,1fr)}
+#studio.directing #doll{pointer-events:none}
+#director{min-height:0;flex:1;overflow:auto;padding:18px;background:linear-gradient(150deg,#fff8dd,#fff5fb 43%,#f4ebff);border:3px solid white;box-shadow:0 6px 22px #6e366b22;border-radius:26px;text-align:center;color:#633466;align-content:center}
+#director h2{font:700 clamp(24px,3vw,34px) serif;margin:20px 0 10px;color:#773d6c}
+#director p{font:600 18px/1.55 system-ui;margin:10px auto 16px;word-break:keep-all}
+#director strong{font:italic bold 25px Georgia;color:#895181}
+.tickets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:20px auto 0}
+#studio .tickets button{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:8px;min-height:124px;border-radius:22px;border:2px solid #ecc49f;background:linear-gradient(#fff,#fff1e3);font:700 18px system-ui;word-break:keep-all;color:#6d3c60;box-shadow:0 4px 0 #efd7c9}
+.tickets button:last-child:nth-child(odd){grid-column:1/-1}
+.tickets button>span{font-size:54px}
+.tickets canvas{position:static;width:68px;height:107px;border-radius:14px}
+.friend{display:block;aspect-ratio:1;width:min(17dvh,165px);background:url(cast.png) left top/200% 200%}
+.f1{background-position:right top}.f2{background-position:left bottom}.f3{background-position:right bottom}
+#stagefx{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:2}
+#stagefx .friend{position:absolute;width:32%;bottom:1%;left:1%;z-index:4;filter:drop-shadow(0 6px 4px #3334)}
+.venue{box-shadow:inset 0 0 42px var(--lamp)}
+.v0{--lamp:#b6a3ff}.v1{--lamp:#ff96bb}.v2{--lamp:#32e7f1}
+.playing:before,.playing:after{content:'';position:absolute;inset:0;background:linear-gradient(160deg,var(--lamp),transparent 45%);clip-path:polygon(0 0,13% 0,85% 100%,16% 100%);opacity:.64;animation:lightSweep 4s ease-in-out infinite alternate}
+.playing:after{scale:-1 1}
+.magic0{--lamp:#ffdd64}.magic1{--lamp:#ffa4df}.magic2{--lamp:#82e8fc}
+.shower i{position:absolute;top:-12%;left:3%;font:normal clamp(20px,3vw,36px) system-ui;animation:drift 5s linear infinite}
+.shower i:nth-child(even){left:85%;animation-delay:-2s}
+.shower i:nth-child(3n){animation-delay:-3.4s;margin-left:4%}
+.shower i:nth-child(4n){animation-delay:-1s;margin-left:-2%}
+.shower i:nth-child(5n){animation-delay:-4.5s}
+.shower i:nth-child(7){animation-delay:-1.6s}
+.shower i:nth-child(8){animation-delay:-3.8s}
+.spell i{animation-direction:reverse;animation-duration:3s;margin-left:5%}
+.finale i{animation-duration:2.3s;font-size:26px}
+#stagefx b{position:absolute;bottom:3%;left:23%;font-size:clamp(40px,6vw,76px);z-index:5}
+.act0 .friend,.act0 b{animation:bop .45s infinite alternate}
+.act1 b{animation:bop .8s infinite alternate}
+.act2 .friend,.act2 b{animation:lift 2.6s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translateY(112dvh) rotate(280deg)}}
+@keyframes lift{to{translate:0 -35dvh}}
+@keyframes bop{to{transform:translateY(-12%) rotate(9deg)}}
+@keyframes lightSweep{to{transform:skew(-15deg);opacity:.3}}
+@media(orientation:portrait){
+ #director{width:min(96vw,800px);padding:12px}
+ .friend{width:min(13dvh,135px)}
+ #director h2{margin:8px auto}
+ #director p{margin:4px auto}
+ .tickets{margin-top:10px;gap:9px}
+ #studio .tickets button{min-height:99px}
+ .tickets button>span{font-size:42px}
+ .act2 .friend,.act2 b{animation-name:shortLift}
+}
+@keyframes shortLift{to{translate:0 -18dvh}}
+@media(prefers-reduced-motion:reduce){#stagefx *,.playing:after,.playing:before{animation:none}.shower i{top:40%}.spell i{top:60%}.finale i{top:80%}}
+#stagefx .friend{bottom:4%;left:2%}
+#stagefx b{bottom:6%}
+.venue .floor{position:absolute;inset:0;pointer-events:none}
+.v2 .floor{background:linear-gradient(#40effb38,transparent 26%,transparent 60%,#1a7dc477),radial-gradient(circle at 92% 62%,transparent 4%,#ffffffaf 4.4%,transparent 4.8%),radial-gradient(circle at 86% 70%,transparent 2%,#fff9 2.4%,transparent 2.8%),radial-gradient(circle at 12% 32%,transparent 6%,#fff9 6.4%,transparent 6.8%)}
+.v0 .floor{background:radial-gradient(ellipse 42% 13% at 72% 104%,white 65%,transparent),radial-gradient(ellipse 29% 14% at 100% 99%,#fbf5ff 70%,transparent),radial-gradient(ellipse 47% 17% at 8% 103%,white 60%,transparent)}
+.v1 .floor{background:linear-gradient(0deg,#ff86ad99,transparent 12%)}
+#albumList button{background:#fff}
