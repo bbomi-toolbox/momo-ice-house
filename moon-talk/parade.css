@@ -1,0 +1,59 @@
+#studio #bookShow,#studio #startShow,#studio #advance{background:linear-gradient(120deg,#753772,#6543ab);color:white;font-weight:bold;font-size:19px;flex:2}
+#studio.booking :is(#salon,#glow,#magnify){display:none}
+#troupe{display:flex;flex:1;min-height:0;min-width:0;flex-direction:column;gap:12px;background:linear-gradient(140deg,#fff7dd,#fff7fc 46%,#faf0ff);border-radius:22px;padding:15px;border:3px solid white;box-shadow:0 6px 30px #6c43752b;color:#613967;text-align:center}
+#troupe[hidden]{display:none}
+#troupe .stageBar{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#troupe .stageBar button{font-weight:bold;min-width:52px;flex:1}
+#troupe .stageBar .stageTitle{flex:3;font:700 clamp(19px,2vw,29px) serif}
+#troupe .stageBar:first-child button:last-child{flex:0;font-size:24px}
+#troupe :is(.venueGrid,.costumeGrid){min-height:0;flex:1;display:grid;gap:10px;grid-template-columns:repeat(3,minmax(0,1fr));overflow:auto;overscroll-behavior:contain}
+#troupe .venueGrid{grid-template-rows:repeat(2,minmax(0,1fr))}
+#troupe .costumeGrid{grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(112px,1fr)}
+#troupe :is(.venueGrid,.costumeGrid) button{min-height:0;display:grid;grid-template-rows:minmax(0,1fr) 25px;place-items:center;font-weight:bold;background:#fffaf6;box-shadow:none;font-size:16px}
+#troupe canvas{position:static;width:auto;max-width:100%;height:100%;object-fit:contain;border-radius:13px}
+#troupe .runningOrder{display:flex;min-height:88px;height:clamp(88px,12dvh,134px);gap:5px;overflow:auto;padding:4px;border-radius:18px;background:#ecdaed}
+#troupe .runningOrder button{flex:none;width:70px;display:grid;grid-template-rows:minmax(0,1fr) 19px;justify-items:center;font-weight:bold;padding:3px}
+#troupe .mainCue{flex:1;min-height:0;display:grid;grid-template-rows:minmax(0,1fr) auto;justify-items:center;align-items:center;gap:14px;font:bold clamp(22px,2.3vw,34px) serif}
+#troupe .mainCue button{height:100%;min-height:0;max-height:33dvh}
+#troupe .mainCue .friend{width:min(22dvh,28vw)}
+#troupe .marquee{font-size:clamp(65px,11vw,132px)}
+#studio .scene0{--lamp:#ffcd84}
+#studio .scene1{--lamp:#44e3ff}
+#studio .scene2{--lamp:#ff9fd7}
+#studio .scene3{--lamp:#a19aff}
+#studio .scene4{--lamp:#ffb957}
+#studio .scene5{--lamp:#9efeae}
+#stagefx.curtainCall .friend:last-of-type{left:auto;right:2%}
+#stagefx:is(.ovation,.curtainCall) .friend{animation:bowing 1s ease-in-out infinite alternate;transform-origin:center bottom}
+#stagefx.scene0 .friend{animation:upCloud 2s ease-in-out infinite alternate}
+#stagefx.scene1 .friend{animation:singing .65s ease-in-out infinite alternate}
+#stagefx.scene3 .friend{animation:shooting 2s ease-in-out infinite alternate}
+#stagefx.scene4 .friend{animation:bop .4s ease-in-out infinite alternate}
+#stagefx.scene5 .friend{animation:twirl 2.3s ease-in-out infinite alternate}
+#studio.showtime .entry~#pranks{z-index:3}
+#studio.showtime #mirror:has(.entry) #doll{animation:walkIn .75s ease-out}
+#studio.showtime #mirror:has(.opening) #doll{animation:rise 1s ease-out}
+#studio.freeze #mirror *,#studio.freeze #mirror *:before,#studio.freeze #mirror *:after{animation-play-state:paused!important}
+@keyframes rise{from{opacity:.2}}
+@keyframes walkIn{from{filter:brightness(1.13)}}
+@keyframes bowing{to{transform:rotate(9deg) translateY(-12%)}}
+@keyframes upCloud{to{translate:0 -75%}}
+@keyframes singing{to{transform:rotate(-10deg) translateX(11%)}}
+@keyframes shooting{to{transform:rotate(25deg) translateY(-110%)}}
+@keyframes twirl{to{rotate:y 360deg}}
+@media(orientation:portrait){#troupe{width:100%;padding:10px;gap:7px}#troupe .costumeGrid{grid-template-columns:repeat(5,minmax(0,1fr))}#troupe .runningOrder{height:92px}#troupe .mainCue button{max-height:20dvh}}
+@media(prefers-reduced-motion:reduce){#studio.showtime #mirror *,#studio.showtime #mirror *:before,#studio.showtime #mirror *:after{animation:none!important}}
+#studio.showtime #stagefx.opening:before,#studio.showtime #stagefx.opening:after{clip-path:none;opacity:1;inset:0 48% 0 0;background:repeating-linear-gradient(90deg,#65234c,#a63c62 9%,#6d2445 18%);border-right:5px solid #fcd190;animation:openStage 1.15s ease both}
+#studio.showtime #stagefx.opening:after{inset:0 0 0 48%;scale:1;border-right:0;border-left:5px solid #fcd190;animation-name:openRight}
+@keyframes openStage{to{translate:-102% 0}}
+@keyframes openRight{to{translate:102% 0}}
+#stagefx.scene0 .spell i{animation-name:cloudRise}
+#stagefx.scene1 .spell i{animation-name:notes}
+#stagefx.scene2 .spell i{animation-direction:normal}
+#stagefx.scene3 .spell i{animation-name:meteor;animation-direction:normal}
+#stagefx.scene4 .spell i{animation-name:cloudRise;animation-duration:2.7s}
+#stagefx.scene5 .spell i{animation-name:notes;animation-duration:5.4s}
+@keyframes cloudRise{from{top:-10%}50%{translate:12px 0}to{top:105%}}
+@keyframes notes{from{top:-10%}33%{translate:15px 0;rotate:16deg}66%{translate:-13px 0;rotate:-14deg}to{top:110%}}
+@keyframes meteor{from{top:-10%;translate:95px 0}to{top:110%;translate:-70px 0}}
+@media(prefers-reduced-motion:reduce){#studio.showtime #stagefx.opening:before,#studio.showtime #stagefx.opening:after{display:none}}
