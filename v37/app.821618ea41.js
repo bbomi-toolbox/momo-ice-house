@@ -100,7 +100,9 @@ function sanitize(o){
     out.words[w]={stage:clamp(Math.round(num(W.stage,0)),0,3),ok:Math.max(0,num(W.ok,0)),clean:Math.max(0,num(W.clean,0)),miss:Math.max(0,num(W.miss,0)),hint:Math.max(0,num(W.hint,0)),last:Math.max(0,num(W.last,0))}}
   if(o.time&&typeof o.time==='object')for(const d in o.time){if(/^\d{4}-\d{2}-\d{2}$/.test(d))out.time[d]=Math.max(0,num(o.time[d],0))}
   if(o.settings&&typeof o.settings==='object')['voice','sfx','music'].forEach(k=>{if(typeof o.settings[k]==='boolean')out.settings[k]=o.settings[k]});
-  if(o.settings&&(o.settings.voiceKind==='file'||o.settings.voiceKind==='calm'))out.settings.voiceKind=o.settings.voiceKind;
+  /* 세 가지 메뉴 전에 저장된 목소리는 모두 아기 목소리로. 메뉴에서 직접 고른 값(voiceMenu=3)만 남긴다. 'calm' 은 이 메뉴에서만 나올 수 있다 */
+  if(o.settings&&(o.settings.voiceKind==='calm'||(o.settings.voiceMenu===3&&o.settings.voiceKind==='file'))){out.settings.voiceKind=o.settings.voiceKind;out.settings.voiceMenu=3}
+  else if(o.settings&&o.settings.voiceMenu===3)out.settings.voiceMenu=3;
   if(o.lrn&&typeof o.lrn==='object')out.lrn={v:1,at:num(o.lrn.at,0)};
   out.migratedFrom=typeof o.migratedFrom==='string'?o.migratedFrom:null;
   if(o.migratedAt)out.migratedAt=num(o.migratedAt,0);
@@ -151,18 +153,19 @@ const Study={t0:0,
   flush(){if(!this.t0||!S)return;const ms=Math.min(Date.now()-this.t0,30*60e3);this.t0=0;const k=dayKey();S.time[k]=(S.time[k]||0)+Math.round(ms/1000);save()}};
 
 /* ════ 소리 ════ */
-/* 모모 목소리 세 가지(저장값). 기본 '아기 목소리(처음)' = 'device': 첫 판과 같은 기기 읽어주기(유나 우선, 높이 1.25, 기본 속도 .88).
+/* 모모 목소리 세 가지(저장값). 기본 '아기 목소리(처음)' = 'device': V3.4 와 같은 기기 읽어주기(유나 우선, 높이 1.25, 기본 속도 .88, V3.4 대사, 음성 파일 없음).
    '차분한 목소리' = 'calm': 같은 기기 읽어주기, 높이만 1.0.
    '새 목소리' = 문장마다 미리 합성해 둔 파일(VOICE: 문장→주소)을 이어 튼다. 한쪽을 못 쓰면 다른 쪽으로 말한다. */
 const voiceFiles=()=>!!(S&&S.settings.voiceKind==='file');
-/* 한 글자(음절) 목표음은 목소리 선택과 상관없이 미리 만든 파일로 말한다. 기기 읽어주기는 한 글자를 다른 소리로 읽을 때가 있다(실기기에서 '도'가 '투').
+/* 한 글자(음절) 목표음은 '차분한 목소리'와 '새 목소리'에서 미리 만든 파일로 말한다('아기 목소리'는 V3.4 처럼 기기 읽어주기만). 기기 읽어주기는 한 글자를 다른 소리로 읽을 때가 있다(실기기에서 '도'가 '투').
    받아쓰기로 확인하지 못한 글자(V3.5 보고 8절)는 파일을 믿을 수 없어 '새 목소리'에서도 기기 읽어주기로 말한다(기기 읽어주기를 못 쓸 때만 파일). 글자 파일은 그 말을 할 때 받는다(첫 화면에서는 받지 않음). */
 const LETTER_DEVICE='버빵보티누투규뻥';
 const oneLetter=x=>(/^([가-힣])[.?!…]*$/.exec(x)||[])[1]||'';
 const isLetter=x=>!!oneLetter(x)&&!LETTER_DEVICE.includes(oneLetter(x));
 const deviceLetter=x=>!!oneLetter(x)&&LETTER_DEVICE.includes(oneLetter(x));
 /* 이 조각을 파일로 말하나: '새 목소리'는 8글자만 빼고 모두, 다른 목소리는 확인된 글자만 */
-const byFile=x=>voiceFiles()?!deviceLetter(x):isLetter(x);
+const babyVoice=()=>!!S&&S.settings.voiceKind!=='file'&&S.settings.voiceKind!=='calm';
+const byFile=x=>voiceFiles()?!deviceLetter(x):!babyVoice()&&isLetter(x);
 const Voice=(()=>{
   const synth=window.speechSynthesis;let voice=null,token=0,pending=null,nodes=[];
   const V=()=>window.VOICE||{},bufs=new Map(),miss=new Set();
@@ -205,7 +208,7 @@ const Voice=(()=>{
         if(!deviceOk()){if(!other())silent();return}
         limit(est(text)+1500);                                               // 소리가 안 나오는 기기에서도 흐름이 멈추지 않게
         const go=()=>{if(my!==token)return;
-          try{const u=new SpeechSynthesisUtterance(text);u.lang='ko-KR';if(voice)u.voice=voice;u.rate=opt.rate||.88;u.pitch=opt.pitch||pitch();
+          try{const u=new SpeechSynthesisUtterance(babyVoice()?v34Text(text,opt):text);u.lang='ko-KR';if(voice)u.voice=voice;u.rate=opt.rate||.88;u.pitch=opt.pitch||pitch();
             u.onend=()=>done(true);
             u.onerror=e=>{if(my!==token)return;const why=e&&e.error;if(why!=='interrupted'&&why!=='canceled'&&other())return;done(false)};
             synth.speak(u)}catch(e){if(!other())done(true)}};
@@ -264,7 +267,7 @@ function tone(notes,vol=.22){
 }
 const SFX={ding:()=>tone([[880,.15],[1175,.15],[1568,.3]]),soft:()=>tone([[392,.14],[349,.22]],.1),pop:()=>tone([[660,.07],[990,.12]],.16),
   fanfare:()=>tone([[523,.15],[659,.15],[784,.15],[1047,.4],[784,.15],[1047,.5]]),lift:()=>tone([[520,.06]],.08)};
-const praise=()=>['맞았어.','그래, 맞아.','찾았다.'][Math.floor(Math.random()*3)];
+const praise=()=>babyVoice()?V34_PRAISE[Math.floor(Math.random()*4)]:['맞았어.','그래, 맞아.','찾았다.'][Math.floor(Math.random()*3)];
 
 /* ════ 효과(반짝이·종이꽃·날아가는 스티커) — 미리 만들어 둔 조각을 재사용 ════ */
 const Fx={anims:[],
@@ -2284,7 +2287,7 @@ const Gate={a:0,b:0,v:'',
 /* 엄마 화면: 모모 목소리. 새 목소리를 고른 때만 음성 파일을 미리 받는다 */
 const VK={device:'vkDevice',calm:'vkCalm',file:'vkFile'};
 function vkRender(){for(const[k,id]of Object.entries(VK)){const on=S.settings.voiceKind===k,b=$(id);b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)}}
-function vkSet(kind){S.settings.voiceKind=VK[kind]?kind:'device';save();vkRender();
+function vkSet(kind){S.settings.voiceKind=VK[kind]?kind:'device';S.settings.voiceMenu=3;save();vkRender();
   if(navigator.serviceWorker)navigator.serviceWorker.getRegistration().then(r=>{if(r&&r.active)r.active.postMessage(voiceFiles()?'voice':'voicestop')}).catch(()=>{});
   Voice.say('여기 있어.')}
 function parentOpen(){LRN.parent.grant();parentRender();show('sParent');$('rbox').scrollTop=0;$('rpAll').classList.remove('on');cancelT(stTimer);
@@ -2915,6 +2918,93 @@ const SHELF={d:{v:1,words:[]},
     if(S.ui.deco!=='kitchen'||!SHELF.d.words.length)return;
     const e=document.createElement('div');e.className='wallShelf decoShelf';e.innerHTML=SHELF.html({labels:true});sc.prepend(e)},
   lines:()=>Object.values(SHSAY)};
+
+/* ════════════════════════════════════════════════════════════════
+   '아기 목소리(처음)' 말투: 기기 읽어주기에 넘기기 직전에, 지금 대사를 V3.4(app.108b71cd14.js)의 대사(느낌표·'...' 끊김)로 바꾼다.
+   화면의 글은 그대로이고 소리로 읽는 글만 바꾼다. V3.4 에 없던 대사(선반·손님·공주 놀이 등)는 그대로 읽는다.
+   V3.4 의 아이 이름이 든 두 문장은 이름을 빼고 옮긴다.
+   ════════════════════════════════════════════════════════════════ */
+const V34_PRAISE=['딩동댕!','맞았어!','최고야!','반짝반짝 정답!'];
+const V34_SAME=['간식 상자가 잠겼어.','꿀꺽꿀꺽.','우유 맛있다.','데굴데굴 소리가 나.','모모는 배가 고파.','모모는 심심해.','목욕통에 누가 있어.','상자 이름표가 떨어졌어.','옷장이 잠겼어.','창문이 잠겼어.','초대장이 찢어졌어.','맞았어.','천천히 봐도 돼.','여기 있어.','마지막 간식이야.','꽥꽥 소리가 나.','북 뒤에 누가 있어.','상자 속에 쪽지가 있어.','손님이 다 왔어.','음악회 시작.','창가에 누가 왔어.','이불 속에서 바스락.','쿵쿵, 큰 손님이야.',
+  '장난감을 다 찾았어.','신난다.','준비 끝.','친구들이 다 왔어.','큰일이야.','모모랑 나들이 가자.','모모가 먹고 싶은 게 있어.','모모한테 필요한 게 있어.','모모의 선물방이야.','눌러서 같이 놀자.','낱말을 맞히면 여기에 선물이 생겨.','이 선물은 낱말을 맞히면 생겨.',
+  '글자 게임에서 맞히면 스티커가 생겨.','이 스티커는 글자 게임에서 맞히면 생겨.','스티커가 가득 찼어.','손가락으로 옮길 수 있어.','얼음이 녹았어.','잘 듣고 만들어 줘.','잘 듣고 글자를 만들어 줘.','공이다.','던져 줘.','잘 봐.',
+  '이번엔 글자를 만들 거야.','이번엔 방에 카드를 숨겼어.','여기는 모모의 놀이방이야.','물음표 카드를 눌러서 새 글자를 만들어 봐.','이 물건은 꿈나라 침실 얼음을 녹이면 생겨.','이 물건은 달콤 부엌 얼음을 녹이면 생겨.','이 악기는 반짝 음악방 얼음을 녹이면 생겨.','이 옷은 드레스룸 얼음을 녹이면 생겨.'];
+function v34Text(text,opt={}){
+  const E=w=>w+LRN.eulreul(w),H='[가-힣 ]+?';
+  const R=(re,to)=>{t=t.replace(re,to)};
+  let t=String(text);
+  /* 부엌 글자 쿠키·놀이방 */
+  R(/^([가-힣]+)(?:이|가) 먹고 싶어\. (.+) 줘\.$/,(m,w,v)=>`모모는 ${E(w)} 먹고 싶어! ${E(w)} ${v}줘!`);
+  R(/^([가-힣]+)\. 글자 조각을 찾아서 만들어 줘\.$/,(m,w)=>`${w}! 글자 조각을 찾아서 ${E(w)} 만들어 줘!`);
+  R(/^(어제|전에) 배운 (.+?)\. 이번에는 (.+?)에서 해 보자\. (.+) 줘\.$/,'$1 배운 $2! 이번에는 $3에서 해보자! $4줘!');
+  R(/빠진 글자를 찾아서 (.+) 줘\.$/,'빠진 글자를 찾아서 $1줘!');
+  R(/ 찾아서 (.+에 .+) 줘\.$/,' 찾아서 $1줘!');
+  R(/^다시 들어 봐\. ([가-힣]{2})\. ([가-힣])\. ([가-힣])\.$/,'$1! 다시 한 번 들어봐! $2... $3...');
+  R(/^([가-힣])\. ([가-힣])\. (\1\2)\. 만들어 줘\.$/,(m,a,b,w)=>`${w}! ${a}... ${b}... ${E(w)} 만들어 줘!`);
+  R(/^([가-힣])\. ([가-힣])\. (\1\2)\.$/,'$1... $2... $3!');
+  R(/^([가-힣]+)\. 이걸 찾아 줘\.$/,(m,w)=>`${w}! ${E(w)} 찾아줘!`);
+  R(/^([가-힣]+)\. ([가-힣])\. 이 글자부터 시작해\.$/,'$2로 시작하는 $1!');
+  R(/^([가-힣])\. 이 글자를 찾아 봐\.$/,'$1! $1 글자를 찾아봐!');
+  R(/^이건 ([가-힣]+?)(?:이야|야)\. 우리가 찾는 건 ([가-힣]+)\.$/,(m,a,w)=>`이건 ${a}야. ${E(w)} 찾아줘!`);
+  R(/^(?:이건 ([가-힣]+?)(?:이야|야)|([가-힣])\. 이 글자는 아니야)\. ([가-힣]+[을를]) 찾아 줘\.$/,(m,a,b,w)=>`이건 ${a||b}야. ${w} 찾아줘!`);
+  R(/^여기에 놓아 줘\. ([가-힣])\.$/,'여기에 놓아줘! $1!');
+  /* 모모의 부탁·글자 만들기 */
+  R(/^(?:이건 ([가-힣]+?)(?:이야|야)|([가-힣])\. 이 글자는 아니야)\. 다시 들어 봐\.$/,(m,a,b)=>`같이 보자! 이건 ${a||b}! 다시 들어볼까?`);
+  R(/^(?:이건 ([가-힣]+?)(?:이야|야)|([가-힣])\. 이 글자였어)\. 다음에 또 해 보자\.$/,(m,a,b)=>`같이 보자! 정답은 ${a||b}! 다음에 또 만나자`);
+  R(/^우리가 찾는 건 ([가-힣]+)\.$/,'같이 보자! 우리가 찾는 건 $1!');
+  R(/^(.*?)([가-힣]+)\. 같이 볼까\?$/,(m,s,w)=>`${s}${w}! ${E(w)} 같이 볼까?`);
+  R(/^([가-힣]+)\. 모모가 먼저 해 볼게\. 여기 있어\.$/,'$1! 모모가 먼저 보여 줄게. 여기 있어! 같이 찾아봐');
+  R(/^([가-힣]+)\. 같이 읽어 보자\.$/,'$1! 같이 읽어 보자');
+  R(/^다시 들어 봐\. ([가-힣]+)\.$/,(m,w)=>opt.rate===.7?`${w}! 천천히 다시 들어봐`:opt.rate===.65?`${w}! ${w}! 천천히 들어봐`:cur==='sLrn'?`같이 보자! ${w}! 다시 들어봐.`:`${w}! 다시 들어봐!`);
+  R(/^(.*?)([가-힣])\. 이 글자를 만들어 줘\.$/,'$1$2! $2를 만들어 줘!');
+  R(/^천천히 봐도 돼\. ([가-힣]+)\.$/,'천천히 봐도 돼! $1!');
+  R(/^([가-힣])\. 같이 만들었네\.$/,'$1! 같이 만들었다!');
+  R(/^모모랑 같이 해 보자\.$/,'모모가 도와줄게!');
+  /* 보상·선물방·스티커·방 */
+  R(/^냠냠\. (.*)맛있다\.$/,'냠냠! $1맛있다!');
+  R(/스티커를 받았어\.|맛있겠다\./g,m=>m.slice(0,-1)+'!');
+  R(/^([가-힣]+)\. 빈칸에 들어갈 글자는\?$/,'$1! 빈칸에 들어갈 글자는?');
+  R(/^([가-힣])\. 건반에서 찾아 눌러 봐\.$/,(m,w)=>`${w}! 건반에서 ${E(w)} 눌러줘!`);
+  R(/^([가-힣])\. 손가락으로 따라 써 볼까\?$/,(m,w)=>`${w}! 손가락으로 ${E(w)} 따라 써볼까?`);
+  R(/^([가-힣 ]+) 얼음이 녹았어\. 고마워\.$/,'우와! $1 얼음이 녹았어! 고마워!');
+  R('예쁘게 썼네.','우와! 예쁘게 썼어!');
+  R('조금만 더 칠해 볼까? 연한 데를 채우면 돼.','조금만 더 칠해볼까? 연한 글자를 꽉 채워봐!');
+  R('스티커 북이야. 누르면 읽어 줄게.','스티커 북이야! 스티커를 누르면 읽어줄게!');
+  R('스티커를 눌러서 방에 붙여 봐.','스티커를 눌러서 방에 붙여봐!');
+  R('몇 개 떼어 볼까?','몇 개 떼어볼까?');
+  R('그림을 보고 이름표를 찾아 줄래?','그림을 보고 이름표를 찾아줄래?');
+  R('모모가 먼저 해 볼게. 이렇게 놓는 거야.','모모가 먼저 보여줄게! 이렇게 놓는 거야!');
+  R('재밌다. 또 던져 줘.','아~ 재밌다! 또 던져줘!');
+  R('공을 넣었어.','공이 보관함에 쏙!');
+  R(/^([가-힣]+[을를]) 보관함에 넣어 뒀어\. 또 놀자\.$/,'$1 보관함에 넣었어! 다음에 또 꺼내서 놀자!');
+  R(/^([가-힣]+)\. 보관함에서 또 놀 수 있어\.$/,'$1! 보관함에서 또 놀 수 있어!');
+  R(/^([가-힣]+)[은는] 벌써 만들었어\. 보관함에서 꺼내 봐\.$/,(m,w)=>`${w}! ${E(w)} 이미 만들었어! 보관함에서 꺼내 봐!`);
+  R(/^(.+?) 입었어\.$/,'$1, 입었어!');R(/^(.+?) 벗었어\.$/,'$1, 벗었어!');
+  R(/^([가-힣]+)\. 맛있겠다!$/,'냠냠! $1 맛있다!');
+  R(/^([가-힣]+?)(이네|네)\.$/,(m,w,e)=>`와! ${w}${e==='이네'?'이다':'다'}!`);
+  R(/^모모는 ([가-힣]+?)(이|가) 좋아\.$/,(m,w,p)=>`${w}! 모모가 좋아하는 ${w}${p==='이'?'이야':'야'}!`);
+  /* 부탁 문항의 말 */
+  R(/^([가-힣]+)\. 이 이름표를 찾아 줘\.$/,(m,w)=>`${E(w)} 찾아줘! 어느 이름표일까?`);
+  R('편지가 왔어. 뭐라고 쓰여 있을까?','모모가 편지를 받았어. 여기 뭐라고 써 있을까?');
+  R('모모가 잠꼬대를 했어. 뭐라고 했을까?','모모가 잠꼬대를 해! 뭐라고 했는지 찾아줄래?');
+  /* 말이 조금 바뀐 것 */
+  R('모모 장난감이 숨바꼭질을 해. 같이 찾자.','모모의 장난감이 숨바꼭질을 해. 같이 찾자!');
+  R('간식을 다 찾았어. 고마워.','간식을 다 찾았어! 냠냠, 고마워!');
+  R('글자가 방에 숨었어. 들은 글자를 톡 눌러 봐.','글자가 방에 숨었어! 들은 글자를 톡!');
+  R('카드가 방에 숨었어. 들은 낱말을 톡 눌러 봐.','카드가 방에 숨었어! 들은 낱말을 톡!');
+  R(/들은 (글자를|낱말을) 톡 눌러 봐\./,'들은 $1 톡!');
+  R('보관함에서 꺼내서 같이 놀자.','보관함에서 물건을 꺼내서 같이 놀자!');
+  R('오늘은 여기까지야. 같이 놀아 줘서 고마워.','오늘은 여기까지! 같이 놀아 줘서 고마워!');
+  R('이 그림 이름표는 어떤 걸까?','이 그림의 이름표는 어떤 걸까?');
+  R('이 글자 본 적 있지? 모모가 말하는 걸 찾아 줘.','이 글자를 본 적 있지? 모모가 말하는 글자를 찾아줘!');
+  R('이번엔 모모한테 갖다주는 거야. 이렇게 끌면 돼. 잘 봐.','이번엔 나한테 갖다주는 거야. 이렇게 끌어다 줘. 잘 봐!');
+  R(/처음 보는 거네\. ([가-힣]+)\./,'모모가 처음 보는 거야! $1!');
+  R(/^(어제|전에) 배운 ([가-힣]+)\. 기억나\? 같이 해 보자\.$/,'$1 배운 $2! 기억나? 같이 다시 해보자!');
+  R('큰일이야. 눈보라가 인형집을 꽁꽁 얼렸어. 글자를 찾으면 얼음이 녹는대. 같이 해 줄래?','큰일이야! 장난꾸러기 눈보라가 내 인형집을 꽁꽁 얼려버렸어. 방마다 글자 마법을 풀어야 얼음이 녹는대. 도와줄래?');
+  R('인형집이 다 녹았어.','인형집이 다 녹았어!');
+  /* 낱말은 같고 문장 부호만 다른 말 */
+  for(const s of V34_SAME)t=t.split(s).join(s.slice(0,-1)+'!');
+  return t}
 
 /* ════════════════════════════════════════════════════════════════
    V3.5 공주 놀이 공통: 보상 저장(momo_v35) · 전시 선반 · 놀이 진행 · 문항 내기
